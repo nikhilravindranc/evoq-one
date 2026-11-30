@@ -5,6 +5,7 @@ import { BASE, pageCss } from "./hnData";
 import { Journey, Outcomes } from "./HnRouterSections";
 import { AppsTabs } from "./HnApps";
 import { HcAI } from "./HcAI";
+import { HcConnected } from "./HcConnected";
 import { Path } from "./HnPath";
 
 /* The healthcare router: one promise, two doors, the patient journey, the five apps, platform or individual apps, AI, how it starts, common questions and the closing.
@@ -20,6 +21,7 @@ export function HnRouter() {
       <Outcomes />
       <AppsTabs />
       <HcAI />
+      <HcConnected />
       <Close rich title="Request a demo for your clinic or hospital." body="Tell us how you work today, and we will show where EVOQ fits." note="Pricing depends on what you need." where="closing, router" />
     </HnShell>
   );

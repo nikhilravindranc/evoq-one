@@ -4,19 +4,29 @@ import { C } from "./hcData";
 
 export const BASE = "/solutions/healthcare-new";
 
-/* Detail pages of the five apps. Bookings and Billing are product pages, not healthcare pages. */
-export const APPS = [
-  { name: "Practice Management", mark: "Practice Management", href: "/solutions/healthcare/practice-management", line: "Provider schedules, appointments and visit details." },
+/* Two layers (docs/healthcare-terminology-map.md). Solutions are what visitors see in headings and tabs. Products are what is bought and logged into;
+   they appear only in "Powered by" lines and where the offer says what you take. Patient Access & Payments has no page of its own yet, so it
+   opens the Bookings product page for now. */
+export const SOLUTIONS = [
   { name: "Patient Relationships", mark: "CRM", href: "/solutions/healthcare/patient-relationships", line: "Enquiries, referrals and follow ups, each with a named owner." },
-  { name: "Bookings", mark: "Bookings", href: "/products/bookings/appointments", line: "Patients pick an open slot online." },
-  { name: "Billing", mark: "Billing", href: "/products/billing", line: "Invoices raised and payments recorded." },
-  { name: "Campaigns", mark: "Campaigns", href: "/solutions/healthcare/patient-engagement", line: "Email and SMS to patient segments." },
+  { name: "Practice Operations", mark: "Practice Management", href: "/solutions/healthcare/practice-management", line: "Provider schedules, appointments and visit details." },
+  { name: "Patient Engagement", mark: "Campaigns", href: "/solutions/healthcare/patient-engagement", line: "Email and SMS to patient segments." },
+  { name: "Patient Access & Payments", mark: "Bookings", href: "/products/bookings/appointments", line: "Online booking, invoices and payments." },
 ] as const;
 
-export const appByName = (n: string) => APPS.find((a) => a.name === n)!;
+export const PRODUCTS = [
+  { name: "EVOQ CRM", mark: "CRM", href: "/solutions/healthcare/patient-relationships" },
+  { name: "EVOQ Practice Management", mark: "Practice Management", href: "/solutions/healthcare/practice-management" },
+  { name: "EVOQ Bookings", mark: "Bookings", href: "/products/bookings/appointments" },
+  { name: "EVOQ Billing", mark: "Billing", href: "/products/billing" },
+  { name: "EVOQ Campaigns", mark: "Campaigns", href: "/solutions/healthcare/patient-engagement" },
+] as const;
+
+export const solutionByName = (n: string) => SOLUTIONS.find((a) => a.name === n)!;
 
 export const base = `
   .hn-wrap{max-width:1300px;margin:0 auto;padding:0 24px}
+  .hc-wrap{max-width:1300px;margin:0 auto;padding:0 24px}
   .hn-eyebrow{margin:0 0 14px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:${C.CYAN}}
   .hn-h2{margin:0;letter-spacing:-.02em;font-weight:800;color:${C.NAVY};text-wrap:balance}
   .hn-sub{margin:16px 0 0;font-size:16.5px;line-height:1.7;color:${C.SOFT};font-weight:600;max-width:62ch}

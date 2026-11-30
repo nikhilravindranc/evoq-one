@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { appByName } from "./hnData";
+import { PRODUCTS, solutionByName } from "./hnData";
 import { Mark } from "./HcUi";
 import { trackCta } from "@/lib/track";
 
@@ -21,8 +21,20 @@ export function Demo({ label = "Request a demo", where, segment, variant = "prim
   );
 }
 
-export function AppChip({ name, size = 22 }: { name: string; size?: number }) {
-  const a = appByName(name);
+/* A solution name, the way visitors meet it. */
+export function SolutionChip({ name, size = 22 }: { name: string; size?: number }) {
+  const a = solutionByName(name);
+  return (
+    <a href={a.href} className="hn-chip">
+      <Mark name={a.mark} size={size} />
+      <span>{a.name}</span>
+    </a>
+  );
+}
+
+/* A product name, for the places that say what you buy. */
+export function ProductChip({ name, size = 22 }: { name: string; size?: number }) {
+  const a = PRODUCTS.find((x) => x.name === name)!;
   return (
     <a href={a.href} className="hn-chip">
       <Mark name={a.mark} size={size} />
@@ -46,10 +58,9 @@ export function Head({ eyebrow, title, sub, max = 820 }: { eyebrow: string; titl
 const DOTS = ["#2064B6", "#18B8D1", "#6DCCC3", "#2064B6", "#18B8D1"];
 const CHIPS = [
   { app: "Patient Relationships", pos: { left: -18, top: 40 } },
-  { app: "Practice Management", pos: { right: -14, top: 96 } },
-  { app: "Billing", pos: { left: 4, bottom: 120 } },
-  { app: "Bookings", pos: { right: 10, bottom: 64 } },
-  { app: "Campaigns", pos: { left: 40, bottom: 14 } },
+  { app: "Practice Operations", pos: { right: -14, top: 104 } },
+  { app: "Patient Access & Payments", pos: { left: 4, bottom: 96 } },
+  { app: "Patient Engagement", pos: { right: 10, bottom: 28 } },
 ];
 
 export function Close({ title, body, note, where, extra, rich = false }: { title: string; body?: string; note?: string; where: string; extra?: ReactNode; rich?: boolean }) {

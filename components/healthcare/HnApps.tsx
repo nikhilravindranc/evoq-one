@@ -5,11 +5,12 @@ import { C } from "./hcData";
 import { Mark } from "./HcUi";
 import { Ico, type IconName } from "./HnIcons";
 import { Arrow, Head } from "./HnUi";
-import { APPS } from "./hnData";
+import { PRODUCTS } from "./hnData";
 
-/* The solutions section, in the pattern of Tebra's: a row of pill tabs, one large card per solution with a short description, four ticked points,
-   a "Learn more" button and a small drawn view, and the next card peeking in from the right. Picking a tab slides to its card; swiping or scrolling
-   the row updates the tab. The sample names and figures in the drawn views are made up. */
+/* The solutions section, in the pattern of Tebra's: a row of pill tabs, one large card per solution with a short description, four ticked points
+   and a small drawn view, and the next card peeking in from the right. Picking a tab slides to its card; swiping or scrolling the row updates
+   the tab. Visitors meet solution names; the products behind them sit in a small "Powered by" line (docs/healthcare-terminology-map.md). The
+   sample names and figures in the drawn views are made up. */
 
 type Mock = () => ReactNode;
 
@@ -47,7 +48,8 @@ const CRM: Mock = () => (
   </div>
 );
 
-const BK: Mock = () => (
+/* Booking and invoices, shown together because one solution holds both jobs. */
+const BKc: Mock = () => (
   <div className="hm">
     <div className="hm-top"><b>Book an appointment</b><span>Dr. Shah, 30 min</span></div>
     <div className="hm-days">
@@ -56,21 +58,18 @@ const BK: Mock = () => (
       ))}
     </div>
     <div className="hm-slots">
-      {["09:00", "09:30", "10:00", "10:30", "11:00", "11:30"].map((t, i) => <span key={t} className={i === 3 ? "on" : i === 1 ? "off" : ""}>{t}</span>)}
+      {["09:30", "10:00", "10:30"].map((t, i) => <span key={t} className={i === 2 ? "on" : i === 0 ? "off" : ""}>{t}</span>)}
     </div>
-    <div className="hm-btn">Confirm booking</div>
-    <p className="hm-note">A reminder goes out by SMS and email.</p>
   </div>
 );
 
-const BL: Mock = () => (
+const BLc: Mock = () => (
   <div className="hm">
     <div className="hm-top"><b>Invoices</b><span>This week</span></div>
     {[
       ["INV 1042", "Anika Rao", "2,400.00", "Paid", "ok"],
       ["INV 1043", "Vikram Nair", "1,200.00", "Due", "due"],
       ["INV 1038", "Sara Thomas", "3,600.00", "Overdue", "late"],
-      ["INV 1044", "Rahul Menon", "850.00", "Paid", "ok"],
     ].map(([i, n, a, s, k]) => (
       <div key={i} className="hm-row plain">
         <span className="hm-grow"><b>{n}</b><small>{i}</small></span>
@@ -92,21 +91,52 @@ const CP: Mock = () => (
   </div>
 );
 
-const DATA: { tab: string; ic: IconName; app: string; desc: string; points: string[]; mock: Mock }[] = [
-  { tab: "Enquiries and referrals", ic: "message", app: "Patient Relationships", desc: "Record every enquiry and referral with the conversation, so nothing depends on someone remembering it. Give each follow up a due date and an owner.", points: ["Enquiries and referrals recorded with the conversation", "Source recorded for each enquiry", "Next steps with a due date", "Follow ups with a named owner"], mock: CRM },
-  { tab: "Appointments and providers", ic: "clock", app: "Practice Management", desc: "Keep provider schedules and visit details in one place. The front desk and the providers work from the same day.", points: ["Appointments organized by provider", "Visit details recorded by the provider", "The day's schedule in one place", "Schedules across departments and locations"], mock: PM },
-  { tab: "Online booking", ic: "calendar", app: "Bookings", desc: "Let patients pick an open slot online, based on provider availability. Reminders and deposits are there when you use them.", points: ["Provider availability shown", "Reminders", "Deposits where you use them", "Waitlists"], mock: BK },
-  { tab: "Billing and payments", ic: "receipt", app: "Billing", desc: "Raise invoices for visits and treatments, and record the payments against them. Overdue invoices are followed up.", points: ["Invoices raised for visits and treatments", "Payments recorded against them", "Overdue invoices followed up", "Payments and invoices in one list"], mock: BL },
-  { tab: "Patient communication", ic: "bell", app: "Campaigns", desc: "Send email and SMS reminders and campaigns to patient segments. Track the results, and reach patients who are due back.", points: ["Reminders and campaigns", "Patient segments", "Results tracked", "Messages to patients who are due back"], mock: CP },
+type Link = { label: string; href: string; aria: string };
+
+const SOLUTION_CARDS: { tab: string; ic: IconName; desc: string; points: string[]; views: Mock[]; powered: string[]; links: Link[] }[] = [
+  {
+    tab: "Patient Relationships", ic: "message",
+    desc: "Record every enquiry and referral with the conversation, so nothing depends on someone remembering it. Give each follow up a due date and an owner.",
+    points: ["Enquiries and referrals recorded with the conversation", "Source recorded for each enquiry", "Next steps with a due date", "Follow ups with a named owner"],
+    views: [CRM], powered: ["EVOQ CRM"],
+    links: [{ label: "Learn more", href: "/solutions/healthcare/patient-relationships", aria: "Learn more about Patient Relationships" }],
+  },
+  {
+    tab: "Practice Operations", ic: "clock",
+    desc: "Keep provider schedules and visit details in one place. The front desk and the providers work from the same day.",
+    points: ["Appointments organized by provider", "Visit details recorded by the provider", "The day's schedule in one place", "Schedules across departments and locations"],
+    views: [PM], powered: ["EVOQ Practice Management"],
+    links: [{ label: "Learn more", href: "/solutions/healthcare/practice-management", aria: "Learn more about Practice Operations" }],
+  },
+  {
+    tab: "Patient Engagement", ic: "bell",
+    desc: "Send email and SMS reminders and campaigns to patient segments. Track the results, and reach patients who are due back.",
+    points: ["Reminders and campaigns", "Patient segments", "Results tracked", "Messages to patients who are due back"],
+    views: [CP], powered: ["EVOQ Campaigns"],
+    links: [{ label: "Learn more", href: "/solutions/healthcare/patient-engagement", aria: "Learn more about Patient Engagement" }],
+  },
+  {
+    tab: "Patient Access & Payments", ic: "card",
+    desc: "Let patients pick an open slot online, and raise invoices for visits with the payments recorded against them.",
+    points: ["Provider availability shown for online booking", "Reminders, deposits and waitlists", "Invoices raised for visits and treatments", "Payments recorded and overdue invoices followed up"],
+    views: [BKc, BLc], powered: ["EVOQ Bookings", "EVOQ Billing"],
+    links: [
+      { label: "Explore Bookings", href: "/products/bookings/appointments", aria: "Explore EVOQ Bookings" },
+      { label: "Explore Billing", href: "/products/billing", aria: "Explore EVOQ Billing" },
+    ],
+  },
 ];
+
+const markOf = (name: string) => PRODUCTS.find((p) => p.name === name)!.mark;
 
 export function AppsTabs() {
   const [tab, setTab] = useState(0);
+  const [rel, setRel] = useState<number[]>([]);
   const track = useRef<HTMLDivElement>(null);
   const cards = useRef<(HTMLDivElement | null)[]>([]);
   const lock = useRef(0);
 
-  const goTo = useCallback((n: number) => {
+  const goTo = useCallback((n: number, instant = false) => {
     setTab(n);
     const t = track.current;
     const c = cards.current[n];
@@ -116,9 +146,23 @@ export function AppsTabs() {
     const pad = parseFloat(getComputedStyle(t).paddingLeft) || 0;
     // snapping is switched off for the slide so the browser does not re-aim it, then restored
     t.style.scrollSnapType = "none";
-    t.scrollTo({ left: c.offsetLeft - t.offsetLeft - pad, behavior: calm ? "auto" : "smooth" });
+    t.scrollTo({ left: c.offsetLeft - t.offsetLeft - pad, behavior: calm || instant ? "auto" : "smooth" });
     window.setTimeout(() => { t.style.scrollSnapType = ""; }, 850);
   }, []);
+
+  // an outcome card selects the first solution behind it and marks the others as related
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const el = (e.target as HTMLElement).closest("[data-solutions]");
+      if (!el) return;
+      const idx = (el.getAttribute("data-solutions") || "").split(",").map(Number).filter((n) => n >= 0 && n < SOLUTION_CARDS.length);
+      if (!idx.length) return;
+      setRel(idx);
+      goTo(idx[0], true);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [goTo]);
 
   // swiping or scrolling the row updates the tab
   useEffect(() => {
@@ -148,7 +192,8 @@ export function AppsTabs() {
     const k = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
     if (!k) return;
     e.preventDefault();
-    const n = (tab + k + DATA.length) % DATA.length;
+    const n = (tab + k + SOLUTION_CARDS.length) % SOLUTION_CARDS.length;
+    setRel([]);
     goTo(n);
     (e.currentTarget.querySelectorAll("button")[n] as HTMLElement | undefined)?.focus();
   };
@@ -157,33 +202,35 @@ export function AppsTabs() {
     <section id="solutions" className="hn-sec scroll-mt-24" style={{ background: "#fff" }}>
       <style>{css}</style>
       <div className="hn-wrap">
-        <Head eyebrow="Solutions" title="Solutions for each step of the journey." sub="Use them together as a platform, or one at a time." />
+        <Head eyebrow="Solutions" title="Choose where to start." sub="Use them together as a platform, or one at a time." />
         <div className="hs-tabs" role="tablist" aria-label="Solutions" onKeyDown={onKey}>
-          {DATA.map((d, n) => (
-            <button key={d.tab} type="button" role="tab" id={`hs-tab-${n}`} aria-selected={n === tab} aria-controls={`hs-card-${n}`} tabIndex={n === tab ? 0 : -1} className={`hs-tab${n === tab ? " on" : ""}`} onClick={() => goTo(n)}>
+          {SOLUTION_CARDS.map((d, n) => (
+            <button key={d.tab} type="button" role="tab" id={`hs-tab-${n}`} aria-selected={n === tab} aria-controls={`hs-card-${n}`} tabIndex={n === tab ? 0 : -1} className={`hs-tab${n === tab ? " on" : ""}${rel.includes(n) && n !== tab ? " rel" : ""}`} onClick={() => { setRel([]); goTo(n); }}>
               <Ico n={d.ic} size={20} />{d.tab}
             </button>
           ))}
         </div>
       </div>
       <div className="hs-track" ref={track}>
-        {DATA.map((d, n) => {
-          const app = APPS.find((a) => a.name === d.app)!;
-          return (
-            <div key={d.tab} id={`hs-card-${n}`} role="tabpanel" aria-labelledby={`hs-tab-${n}`} ref={(el) => { cards.current[n] = el; }} className={`hs-card${n === tab ? " on" : ""}`}>
-              <div className="hs-text">
-                <div className="hs-title"><span><Ico n={d.ic} size={22} /></span><h3>{d.tab}</h3></div>
-                <p>{d.desc}</p>
-                <ul>{d.points.map((p) => <li key={p}><span><Ico n="tick" size={14} sw={3} /></span>{p}</li>)}</ul>
-                <div className="hs-act">
-                  <a href={app.href} className="hn-btn primary" aria-label={`Learn more about ${d.tab}`} tabIndex={n === tab ? 0 : -1}>Learn more<Arrow /></a>
-                  <span className="hs-app"><Mark name={app.mark} size={22} />{app.name}</span>
-                </div>
+        {SOLUTION_CARDS.map((d, n) => (
+          <div key={d.tab} id={`hs-card-${n}`} role="tabpanel" aria-labelledby={`hs-tab-${n}`} ref={(el) => { cards.current[n] = el; }} className={`hs-card${n === tab ? " on" : ""}`}>
+            <div className="hs-text">
+              <div className="hs-title"><span><Ico n={d.ic} size={22} /></span><h3>{d.tab}</h3></div>
+              <p>{d.desc}</p>
+              <ul>{d.points.map((p) => <li key={p}><span><Ico n="tick" size={14} sw={3} /></span>{p}</li>)}</ul>
+              <div className="hs-act">
+                {d.links.map((l, i) => (
+                  <a key={l.href} href={l.href} className={`hn-btn ${i === 0 ? "primary" : "ghost"}`} aria-label={l.aria} tabIndex={n === tab ? 0 : -1}>{l.label}<Arrow /></a>
+                ))}
               </div>
-              <div className="hs-vis" aria-hidden="true">{d.mock()}</div>
+              <p className="hs-app">
+                {d.powered.map((p) => <Mark key={p} name={markOf(p)} size={20} />)}
+                <span>Powered by {d.powered.join(" and ")}</span>
+              </p>
             </div>
-          );
-        })}
+            <div className={`hs-vis${d.views.length > 1 ? " two" : ""}`} aria-hidden="true">{d.views.map((V, i) => <V key={i} />)}</div>
+          </div>
+        ))}
       </div>
     </section>
   );
@@ -196,6 +243,8 @@ const css = `
   .hs-tab.on{background:#E6F0FD;border-color:${C.BLUE};color:${C.NAVY}}
   .hs-tab.on svg{color:${C.BLUE}}
   .hs-tab:focus-visible{outline:3px solid ${C.BLUE};outline-offset:2px}
+  .hs-tab.rel{border-color:${C.BLUE};background:${C.TINT}}
+  .hs-tab.rel::after{content:"";width:7px;height:7px;border-radius:50%;background:${C.BLUE}}
 
   .hs-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:24px;padding:6px max(24px, calc((100% - 1300px) / 2 + 24px)) 24px;scroll-padding-left:max(24px, calc((100% - 1300px) / 2 + 24px))}
   .hs-track::-webkit-scrollbar{display:none}
@@ -210,9 +259,11 @@ const css = `
   .hs-text ul{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:11px}
   .hs-text li{display:flex;align-items:flex-start;gap:12px;font-size:15.5px;line-height:1.5;font-weight:600;color:${C.INK}}
   .hs-text li > span{flex:none;display:flex;align-items:center;justify-content:center;width:22px;height:22px;margin-top:1px;border-radius:50%;background:${C.BLUE};color:#fff}
-  .hs-act{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:28px}
-  .hs-app{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;color:${C.SOFT}}
+  .hs-act{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:28px}
+  .hs-act .hn-btn{padding:12px 22px}
+  .hs-text p.hs-app{display:flex;align-items:center;gap:9px;margin:16px 0 0;font-size:13.5px;line-height:1.4;font-weight:600;color:${C.SOFT}}
   .hs-vis{display:flex;justify-content:center;padding:26px;border-radius:24px;background:#fff;box-shadow:0 30px 56px -40px rgba(16,42,67,.5)}
+  .hs-vis.two{flex-direction:column;align-items:center;gap:14px}
 
   .hm{width:100%;max-width:360px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px rgba(16,42,67,.08);padding:16px 16px 14px;font-size:13px;color:${C.INK}}
   .hm-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid ${C.LINE}}
@@ -246,8 +297,6 @@ const css = `
   .hm-slots span{padding:8px 0;border-radius:10px;text-align:center;border:1px solid ${C.LINE};font-size:12.5px;font-weight:700;color:${C.NAVY}}
   .hm-slots .on{background:${C.BLUE};border-color:${C.BLUE};color:#fff}
   .hm-slots .off{opacity:.4;text-decoration:line-through}
-  .hm-btn{margin-top:12px;padding:10px 0;border-radius:999px;background:${C.NAVY};color:#fff;text-align:center;font-size:13px;font-weight:700}
-  .hm-note{margin:10px 0 0;text-align:center;font-size:11.5px;color:${C.SOFT}}
   .hm-seg{display:inline-block;margin-top:12px;padding:4px 12px;border-radius:999px;background:#E6F0FD;color:${C.BLUE};font-size:12px;font-weight:700}
   .hm-bub{margin-top:12px;padding:12px 14px;border-radius:16px 16px 16px 4px;background:${C.TINT};font-size:13px;line-height:1.5;color:${C.INK}}
   .hm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}

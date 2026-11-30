@@ -1,7 +1,7 @@
 import { C } from "./hcData";
 import { HnShell } from "./HnShell";
-import { AppChip, Arrow, Close, Demo, Head } from "./HnUi";
-import { APPS, BASE, pageCss, stepsCss } from "./hnData";
+import { SolutionChip, ProductChip, Arrow, Close, Demo, Head } from "./HnUi";
+import { PRODUCTS, BASE, pageCss, stepsCss } from "./hnData";
 
 /* Hospitals page (docs/healthcare-microsite-plan.md): EVOQ works beside the system a hospital already runs. Hero, standards, what changes, the
    app for each problem, the rollout, platform or individual apps, settings, closing. Nothing here is clinic content. */
@@ -10,16 +10,16 @@ const SEGMENTS = ["Hospitals", "Diagnostic centres", "Multi-location groups", "O
 
 const CHANGES = [
   { t: "Referrals are tracked", d: "Referrals and enquiries from departments and locations are recorded with the conversation and the next step.", apps: ["Patient Relationships"] },
-  { t: "Schedules are coordinated", d: "Provider schedules and appointments are organized across departments and locations.", apps: ["Practice Management"] },
+  { t: "Schedules are coordinated", d: "Provider schedules and appointments are organized across departments and locations.", apps: ["Practice Operations"] },
   { t: "Locations share records", d: "Practices and locations run on the same patient and appointment records.", apps: [] as string[] },
 ];
 
 const PROBLEMS: { p: string; apps: string[] }[] = [
   { p: "Referrals get lost between departments", apps: ["Patient Relationships"] },
-  { p: "Schedules clash across departments", apps: ["Practice Management"] },
-  { p: "Patients cannot find an open slot", apps: ["Bookings"] },
-  { p: "Payments are chased by hand", apps: ["Billing"] },
-  { p: "Patients miss follow up visits", apps: ["Campaigns"] },
+  { p: "Schedules clash across departments", apps: ["Practice Operations"] },
+  { p: "Patients cannot find an open slot", apps: ["Patient Access & Payments"] },
+  { p: "Payments are chased by hand", apps: ["Patient Access & Payments"] },
+  { p: "Patients miss follow up visits", apps: ["Patient Engagement"] },
 ];
 
 const STEPS = [
@@ -41,7 +41,7 @@ export function HnHospitals() {
 
       <section id="standards" className="hn-sec scroll-mt-24">
         <div className="hn-wrap">
-          <Head eyebrow="Standards" title="Connects through health data standards." sub="HL7, FHIR and APIs for exchanging health information with the system you already run, with privacy and data protection requirements checked against your organization." max={900} />
+          <Head eyebrow="Your existing system" title="Connects through health data standards." sub="HL7, FHIR and APIs for exchanging health information with the system you already run, with privacy and data protection requirements checked against your organization." max={900} />
           <div className="hn-std" role="group" aria-label="EVOQ Healthcare beside your existing hospital system">
             <div className="hn-sbox"><b>Your hospital system</b><span>The system you already run</span></div>
             <div className="hn-sbridge" aria-hidden="true">
@@ -63,7 +63,7 @@ export function HnHospitals() {
                 <span className="hn-num">{String(i + 1).padStart(2, "0")}</span>
                 <h3>{c.t}</h3>
                 <p>{c.d}</p>
-                {c.apps.length ? <div className="hn-cc">{c.apps.map((a) => <AppChip key={a} name={a} size={20} />)}</div> : null}
+                {c.apps.length ? <div className="hn-cc">{c.apps.map((a) => <SolutionChip key={a} name={a} size={20} />)}</div> : null}
               </div>
             ))}
           </div>
@@ -72,13 +72,13 @@ export function HnHospitals() {
 
       <section id="gap" className="hn-sec scroll-mt-24" style={{ paddingTop: 0 }}>
         <div className="hn-wrap">
-          <Head eyebrow="Which app" title="Which part of your hospital needs help first?" />
+          <Head eyebrow="Where to start" title="Which part of your hospital needs help first?" />
           <div className="hn-rows">
             {PROBLEMS.map((r, i) => (
               <div key={r.p} className="hn-row">
                 <span className="hn-rn">{String(i + 1).padStart(2, "0")}</span>
                 <b>{r.p}</b>
-                <div className="hn-rc">{r.apps.map((a) => <AppChip key={a} name={a} size={22} />)}</div>
+                <div className="hn-rc">{r.apps.map((a) => <SolutionChip key={a} name={a} size={22} />)}</div>
               </div>
             ))}
           </div>
@@ -105,12 +105,12 @@ export function HnHospitals() {
 
       <section id="ways" className="hn-sec scroll-mt-24" style={{ paddingTop: 0 }}>
         <div className="hn-wrap">
-          <Head eyebrow="Ways to get EVOQ" title="Get the platform, or start with one app." />
+          <Head eyebrow="Your options" title="Get the platform, or start with one app." />
           <div className="hn-ways">
             <div className="hn-way">
               <h3>Individual apps</h3>
               <p>Take one app or several. Suits hospitals that want to pilot a department first.</p>
-              <div className="hn-cc">{APPS.map((a) => <AppChip key={a.name} name={a.name} size={20} />)}</div>
+              <div className="hn-cc">{PRODUCTS.map((a) => <ProductChip key={a.name} name={a.name} size={20} />)}</div>
             </div>
             <div className="hn-way">
               <h3>EVOQ Healthcare platform</h3>
@@ -126,7 +126,7 @@ export function HnHospitals() {
 
       <section id="settings" className="hn-sec scroll-mt-24" style={{ paddingTop: 0 }}>
         <div className="hn-wrap">
-          <Head eyebrow="Settings" title="Your setting." />
+          <Head eyebrow="Who it's for" title="Your setting." />
           <div className="hn-three hn-set">
             {SETTINGS.map((s) => (
               <div key={s.k} className="hn-sc">
