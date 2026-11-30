@@ -1,20 +1,24 @@
 import type { Metadata } from "next";
-import { Figtree, DM_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import "./sections.css";
 import { RegionProvider } from "@/components/shared/RegionContext";
 import { PAGES, SITE, SiteJsonLd } from "@/lib/seo";
 
-const figtree = Figtree({
+/* Fonts are hosted in the project (app/fonts, variable woff2, latin subset, SIL Open Font License) so builds and the dev server never depend on
+   downloading them from Google. Same families, weights and CSS variables as before. */
+const figtree = localFont({
+  src: "./fonts/Figtree-latin.woff2",
   variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: "400 800",
+  display: "swap",
 });
 
-const dmSans = DM_Sans({
+const dmSans = localFont({
+  src: "./fonts/DMSans-latin.woff2",
   variable: "--font-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "400 700",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
