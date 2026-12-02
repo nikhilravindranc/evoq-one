@@ -6,6 +6,7 @@ import { Footer } from "@/components/sections/Footer";
 import { HealthcareLogo } from "./HealthcareLogo";
 import { HnEnquiry } from "./HnForm";
 import { HnMenu, type MenuKey } from "./HnMenu";
+import { HnStickyNav } from "./HnStickyNav";
 import { BASE, base } from "./hnData";
 
 /* The frame every page of the segment first microsite shares: header with one call to action ("Request a demo", which opens the healthcare
@@ -28,6 +29,7 @@ export function HnShell({ active, hero, children, segments, segmentLabel = "Type
         </div>
         {hero}
       </HeroShell>
+      <HnStickyNav active={MENU_OF[active]} />
       {children}
       <Footer background="#1F62B3" />
     </div>
