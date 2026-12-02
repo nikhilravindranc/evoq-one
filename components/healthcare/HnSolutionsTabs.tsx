@@ -1,13 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import Link from "next/link";
 import { Ico, type IconName } from "./HnIcons";
-import { Arrow, Head } from "./HnUi";
+import { Head } from "./HnUi";
 import { AnalyticsScreen, TodayScreen } from "./HnScreens";
 import { BillingScreen, CampaignsScreen, EnquiriesBoardScreen } from "./HnScreensMore";
 import { SOLUTION_BACKDROPS } from "./hnImages";
-import { BASE } from "./hnData";
 import { SURFACE } from "./hnTheme";
 import { C } from "./hcData";
 
@@ -143,9 +141,6 @@ export function HnSolutionsTabs() {
         ))}
       </div>
       </div>
-      <div className="hn-wrap ht-more">
-        <Link href={`${BASE}/solutions`} className="hn-btn primary">Explore solutions<Arrow /></Link>
-      </div>
     </section>
   );
 }
@@ -190,7 +185,6 @@ const css = `
   .ht-screen .sk-qs .sk-q:nth-of-type(n+2){display:none}
   .ht-screen .sk-rows li:nth-child(n+4),.ht-screen .sk-inv li:nth-child(n+4){display:none}
   .ht-screen .sk-more{display:none}
-  .ht-more{display:flex;justify-content:center;margin-top:8px}
 
   @media (max-width:1100px){.ht-vis{padding:22px 16px}.ht-card{grid-template-columns:1fr;gap:24px;align-content:start;padding:28px;flex-basis:min(760px, 90%)}.ht-track::after{flex-basis:max(1px, calc(100% - min(760px, 90%) - 20px))}}
   @media (max-width:860px){
@@ -202,7 +196,6 @@ const css = `
     .ht-track::after{flex-basis:max(1px, calc(100% - 92% - 14px))}
     .ht-card .ht-title h3{font-size:22px!important}
     .ht-vis{padding:16px 8px;border-radius:20px}
-    .ht-more .hn-btn{width:100%}
     .ht-head{align-items:flex-start;flex-direction:column;gap:16px}
   }
   @media (max-width:860px){.ht-stage{--pad:20px;--cw:calc((100% - 40px) * .92)}.ht-arrow{width:40px;height:40px;margin-top:-20px}.ht-arrow.prev{left:calc(var(--pad) + 4px)}.ht-arrow.next{left:calc(var(--pad) + var(--cw) - 44px)}}

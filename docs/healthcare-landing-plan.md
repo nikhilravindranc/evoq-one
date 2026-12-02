@@ -312,6 +312,7 @@ Build order: Run 1 is Phases 1 to 8 (main page and Solutions page). Run 2 is Pha
 - [ ] Remove the sixth tab and the AI section, and any product names or product chips from solution content (solution icons stay).
 
 **Phase 6. Solutions page**
+- [ ] **Parked (by request):** the route `/solutions/healthcare-new/solutions`, its menu link, its SEO entry and the main page's Explore solutions button are removed. `HnSolutionsPage.tsx` and `HnSolutionsClose.tsx` stay for later; to bring the page back, add `app/solutions/healthcare-new/solutions/page.tsx` (shell with `HnSolutionsHero`, `HnSolutionsPage`, `HnSolutionsClose`), the Solutions link in `HnMenu`, the SEO entry and the tabs button.
 - [x] Built for review at `/solutions/healthcare-new/solutions` (`HnSolutionsPage.tsx`): hero, five at a glance, five anchored sections (patient-relationships, practice-operations, patient-engagement, patient-access-payments, growth-and-insights), Connected, closing, Request a demo buttons with source tracking. Hero copy is a first proposal awaiting approval.
 - [ ] Remove the individual solution pages and redirect their old addresses to the matching sections at go live; sitemap and noindex for the review route; menu and tab button links.
 

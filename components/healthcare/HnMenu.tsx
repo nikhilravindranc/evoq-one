@@ -6,11 +6,11 @@ import Image from "next/image";
 import { BASE } from "./hnData";
 import { T } from "./hnTheme";
 
-/* The healthcare sub menu (docs/healthcare-landing-plan.md, section 3): Overview, Who we're for (a panel), Solutions (a plain link to the
-   Solutions page). Resources and Pricing stay out until they exist. Until the Clinics and Hospitals pages are rebuilt, their cards link to
+/* The healthcare sub menu (docs/healthcare-landing-plan.md, section 3): Overview and Who we're for (a panel). The Solutions page is
+   parked: its components stay in the project (HnSolutionsPage, HnSolutionsClose) and its menu link and route return when it is wanted. Resources and Pricing stay out until they exist. Until the Clinics and Hospitals pages are rebuilt, their cards link to
    the current review pages; the type, role and size links join the Clinics card with that page. */
 
-export type MenuKey = "overview" | "who" | "solutions";
+export type MenuKey = "overview" | "who";
 
 const Chev = ({ open }: { open: boolean }) => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ transition: "transform .2s", transform: open ? "rotate(180deg)" : "none" }}><path d="M6 9l6 6 6-6" /></svg>
@@ -55,7 +55,6 @@ export function HnMenu({ active }: { active: MenuKey }) {
         <button ref={btn} type="button" className={`hn-mi hmn-btn${active === "who" ? " on" : ""}${open ? " open" : ""}`} aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((o) => !o)}>
           <span>Who we&apos;re for</span><Chev open={open} />
         </button>
-        <Link href={`${BASE}/solutions`} className={`hn-mi${active === "solutions" ? " on" : ""}`} aria-current={active === "solutions" ? "page" : undefined}>Solutions</Link>
       </nav>
 
       {open ? (
