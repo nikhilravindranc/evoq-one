@@ -1,5 +1,7 @@
 # EVOQ Healthcare microsite plan
 
+> Current plan for the main page, the Solutions page, the feature section and the Clinics page: `healthcare-landing-plan.md`. Where the two differ, that plan wins (five solutions, a dedicated Solutions page, AI as a feature, no "Powered by" lines, clinic filters). All review pages stay `noindex` and out of the sitemap until go live.
+
 Status: copy approved and all three pages built for review at `/solutions/healthcare-new` (router), `/solutions/healthcare-new/clinics` and `/solutions/healthcare-new/hospitals`, all noindex and out of the sitemap. Remaining: your review of the hospitals page, then go-live (section 8, step 6).
 
 Decisions taken after the first version of this plan: the router has three sections and no trust line; the sub-menu is Overview, For clinics, For hospitals and Request a demo (no app links); Billing and Campaigns are on the hospitals problem table; the multi-specialty line is option A; hospitals may be told information is exchanged "with the system you already run"; clinical records are not part of the offer.
