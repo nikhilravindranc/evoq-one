@@ -15,7 +15,7 @@ export const Arrow = ({ size = 15 }: { size?: number }) => (
 /* A button that opens the enquiry form, optionally with the type pre-selected, and records which button was used. */
 export function Demo({ label = "Request a demo", where, segment, variant = "primary", className = "" }: { label?: string; where: string; segment?: string; variant?: "primary" | "ghost" | "white" | "outline"; className?: string }) {
   return (
-    <a href="#" data-enquiry="" {...(segment ? { "data-enquiry-segment": segment } : {})} className={`hn-btn ${variant} ${className}`} onClick={() => trackCta(label, where)}>
+    <a href="#" data-enquiry="" data-enquiry-where={where} {...(segment ? { "data-enquiry-segment": segment } : {})} className={`hn-btn ${variant} ${className}`} onClick={() => trackCta(label, where)}>
       {label}<Arrow />
     </a>
   );
@@ -43,10 +43,10 @@ export function ProductChip({ name, size = 22 }: { name: string; size?: number }
   );
 }
 
-export function Head({ eyebrow, title, sub, max = 820 }: { eyebrow: string; title: ReactNode; sub?: ReactNode; max?: number }) {
+export function Head({ eyebrow, title, sub, max = 820 }: { eyebrow?: string; title: ReactNode; sub?: ReactNode; max?: number }) {
   return (
     <div style={{ maxWidth: max }}>
-      <p className="hn-eyebrow">{eyebrow}</p>
+      {eyebrow ? <p className="hn-eyebrow">{eyebrow}</p> : null}
       <h2 className="hn-h2">{title}</h2>
       {sub ? <p className="hn-sub">{sub}</p> : null}
     </div>
@@ -77,7 +77,6 @@ export function Close({ title, body, note, where, extra, rich = false }: { title
               {note ? <p className="hn-note">{note}</p> : null}
               <div className="hn-cbtns">
                 <Demo where={where} variant="white" />
-                {rich ? <Demo label="Talk to an expert" where={`${where}, expert`} variant="outline" /> : null}
                 {extra}
               </div>
             </div>

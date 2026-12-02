@@ -241,7 +241,9 @@ function darkHex(c?: string) {
   return lum < 0.5 ? c : undefined;
 }
 
-export function Topbar({ darkCTA = true, constrained = false, light = false, ctaColor, theme, showRegion = true, mobileMenu = true }: { darkCTA?: boolean; constrained?: boolean; light?: boolean; ctaColor?: string; theme?: TopbarTheme; showRegion?: boolean; mobileMenu?: boolean }) {
+/* enquiry: the header button opens the page's own enquiry form (any element with data-enquiry) instead of the general Get Started form,
+   and takes ctaLabel as its text. Used by the healthcare pages so there is a single call to action. */
+export function Topbar({ darkCTA = true, constrained = false, light = false, ctaColor, theme, showRegion = true, mobileMenu = true, enquiry = false, ctaLabel }: { darkCTA?: boolean; constrained?: boolean; light?: boolean; ctaColor?: string; theme?: TopbarTheme; showRegion?: boolean; mobileMenu?: boolean; enquiry?: boolean; ctaLabel?: string }) {
   const [open, setOpen] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
   const [subOpen, setSubOpen] = useState(false);
@@ -653,7 +655,8 @@ export function Topbar({ darkCTA = true, constrained = false, light = false, cta
 
         <button
           type="button"
-          onClick={() => { trackCta("get_started", "header"); setShowGetStarted(true); }}
+          {...(enquiry ? { "data-enquiry": "", "data-enquiry-where": "header" } : {})}
+          onClick={() => { trackCta(enquiry ? (ctaLabel ?? "Request a demo") : "get_started", "header"); if (!enquiry) setShowGetStarted(true); }}
           style={theme ? { background: theme.ctaBg, color: theme.ctaFg } : ctaColor ? { background: ctaColor } : undefined}
           className={`${mobileMenu ? "max-lg:hidden " : ""}inline-flex cursor-pointer items-center gap-3 rounded-full border-0 py-3 pl-[22px] pr-3.5 text-sm font-semibold transition-all hover:-translate-y-px ${
             theme
@@ -665,7 +668,7 @@ export function Topbar({ darkCTA = true, constrained = false, light = false, cta
               : "bg-white text-[#4747E0] shadow-[0_10px_30px_-12px_rgba(31,36,48,0.4)]"
           }`}
         >
-          <span>Get Started</span>
+          <span>{ctaLabel ?? "Get Started"}</span>
           <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/18">
             <ArrowRight color="currentColor" />
           </span>
@@ -721,10 +724,11 @@ export function Topbar({ darkCTA = true, constrained = false, light = false, cta
             <Link href="/login" onClick={() => setMobOpen(false)} className="py-3 text-sm font-semibold text-white no-underline">Log in</Link>
             <button
               type="button"
-              onClick={() => { trackCta("get_started", "header"); setMobOpen(false); setShowGetStarted(true); }}
+              {...(enquiry ? { "data-enquiry": "", "data-enquiry-where": "header, mobile menu" } : {})}
+              onClick={() => { trackCta(enquiry ? (ctaLabel ?? "Request a demo") : "get_started", "header"); setMobOpen(false); if (!enquiry) setShowGetStarted(true); }}
               className="cursor-pointer border-0 bg-transparent py-3 font-[inherit] text-sm font-semibold text-white"
             >
-              Get Started →
+              {ctaLabel ?? "Get Started"} →
             </button>
           </div>
         </div>
