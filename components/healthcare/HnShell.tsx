@@ -12,8 +12,8 @@ import { BASE, base } from "./hnData";
 /* The frame every page of the segment first microsite shares: header with one call to action ("Request a demo", which opens the healthcare
    form), the sub menu (Overview, Who we're for, Solutions), the page's hero, its body and the footer. */
 
-type Active = "overview" | "clinics" | "hospitals" | "solutions";
-const MENU_OF: Record<Active, MenuKey> = { overview: "overview", clinics: "who", hospitals: "who", solutions: "solutions" };
+type Active = "overview" | "clinics" | "hospitals";
+const MENU_OF: Record<Active, MenuKey> = { overview: "overview", clinics: "who", hospitals: "who" };
 
 export function HnShell({ active, hero, children, segments, segmentLabel = "Type of organization", heroBg }: { active: Active; hero: ReactNode; children: ReactNode; segments: string[]; segmentLabel?: string; heroBg?: CSSProperties }) {
   return (
