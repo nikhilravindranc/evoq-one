@@ -7,7 +7,7 @@ import { cloneElement, isValidElement, type ReactElement, type ReactNode } from 
 
 export type Dict = [string, string][];
 
-export type SampleTheme = "default" | "dental" | "solo";
+export type SampleTheme = "default" | "dental" | "solo" | "general" | "provider" | "derm" | "physio" | "aesthetics";
 
 const DENTAL: Dict = [
   ["Hyaluronic acid filler, 6 ml remaining", "Composite resin, 4 tubes remaining"],
@@ -26,6 +26,7 @@ const DENTAL: Dict = [
   ["Refresh your skin this autumn", "Time for your check up"],
   ["we are offering a skin consultation this autumn.", "it is time for your next check up."],
   ["Winter wellness check", "Winter hygiene visit"],
+  ["It does not diagnose or recommend treatment, placement or dosage.", "It does not diagnose or recommend treatment."],
 ];
 
 /* A solo practice has one provider. */
@@ -35,7 +36,72 @@ const SOLO: Dict = [
   ["Tom Reyes", "Dr. Patel"],
 ];
 
-const THEMES: Record<SampleTheme, Dict> = { default: [], dental: DENTAL, solo: SOLO };
+
+/* A general clinic: consultations, follow ups and reviews. */
+const GENERAL: Dict = [
+  ["Hyaluronic acid filler, 6 ml remaining", "Gloves, 4 boxes remaining"],
+  ["Forehead and eye-area programme", "Care plan"],
+  ["Maintenance treatment", "Follow up"],
+  ["Physiotherapy & dental", "General practice"],
+  ["Medical aesthetics", "General practice"],
+  ["Dermatology", "General practice"],
+  ["Injectable treatment", "Vaccination"],
+  ["Physiotherapy session", "Blood pressure check"],
+  ["Skin consultation", "Health check"],
+  ["Dental consultation", "Medication review"],
+  ["Skin: Sensitive skin", "Allergy: Latex"],
+  ["Injectables", "Vaccinations"],
+  ["Autumn skin refresh", "Autumn health check reminder"],
+  ["Refresh your skin this autumn", "Time for your check up"],
+  ["we are offering a skin consultation this autumn.", "it is time for your next check up."],
+  ["Winter wellness check", "Winter health check"],
+  ["It does not diagnose or recommend treatment, placement or dosage.", "It does not diagnose or recommend treatment."],
+];
+
+/* A provider sees only their own appointments, so the other providers become the same one. */
+const PROVIDER: Dict = [...GENERAL, ...SOLO];
+
+const DERM: Dict = [
+  ["Hyaluronic acid filler, 6 ml remaining", "Sunscreen samples, 20 remaining"],
+  ["Forehead and eye-area programme", "Skin treatment plan"],
+  ["Maintenance treatment", "Review visit"],
+  ["Physiotherapy & dental", "Dermatology"],
+  ["Medical aesthetics", "Dermatology"],
+  ["Injectable treatment", "Skin check"],
+  ["Physiotherapy session", "Review visit"],
+  ["Dental consultation", "Mole check"],
+  ["Injectables", "Skin checks"],
+  ["Winter wellness check", "Winter skin check"],
+  ["It does not diagnose or recommend treatment, placement or dosage.", "It does not diagnose or recommend treatment."],
+];
+
+const PHYSIO: Dict = [
+  ["Hyaluronic acid filler, 6 ml remaining", "Resistance bands, 12 remaining"],
+  ["Forehead and eye-area programme", "Shoulder programme"],
+  ["Maintenance treatment", "Review session"],
+  ["Physiotherapy & dental", "Physiotherapy"],
+  ["Medical aesthetics", "Physiotherapy"],
+  ["Dermatology", "Physiotherapy"],
+  ["Injectable treatment", "Session"],
+  ["Skin consultation", "Assessment"],
+  ["Dental consultation", "Reassessment"],
+  ["Skin: Sensitive skin", "Note: Lower back"],
+  ["Injectables", "Sessions"],
+  ["Autumn skin refresh", "Autumn movement check"],
+  ["Refresh your skin this autumn", "Keep moving this autumn"],
+  ["we are offering a skin consultation this autumn.", "we are offering an assessment this autumn."],
+  ["Winter wellness check", "Winter mobility check"],
+  ["It does not diagnose or recommend treatment, placement or dosage.", "It does not diagnose or recommend treatment."],
+];
+
+/* An aesthetics clinic keeps its own words. The dental and physiotherapy items of the shared set become aesthetics and wellness services. */
+const AESTHETICS: Dict = [
+  ["Physiotherapy & dental", "Wellness"],
+  ["Physiotherapy session", "Facial treatment"],
+  ["Dental consultation", "Wellness consultation"],
+];
+
+const THEMES: Record<SampleTheme, Dict> = { default: [], dental: DENTAL, solo: SOLO, general: GENERAL, provider: PROVIDER, derm: DERM, physio: PHYSIO, aesthetics: AESTHETICS };
 
 function swap(s: string, dict: Dict): string {
   let out = s;

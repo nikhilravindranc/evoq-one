@@ -1,70 +1,13 @@
+import { P, PICK, S, type View, type ViewId } from "./hnClinicsKit";
 import type { IconName } from "./HnIcons";
-import type { SampleTheme } from "./hnSampleTheme";
+import { MORE_VIEWS } from "./hnClinicsMore";
 
-/* The Clinics page content (docs/healthcare-clinics-microsite-plan.md, section 8). One page, many views; the view is kept in the URL as ?for=<id>.
-   Pilot views are written (dental, solo, front-desk). The other views appear in the panel but are not built yet, so they open the overview.
-   Every line follows the voice rules and the logic review (7b). */
+export * from "./hnClinicsKit";
 
-export type ViewId =
-  | "overview" | "new" | "solo" | "small" | "group"
-  | "general" | "dental" | "aesthetics" | "dermatology" | "physiotherapy" | "multi-specialty" | "more-specialties"
-  | "owner" | "practice-manager" | "provider" | "front-desk" | "marketing";
+/* The Clinics page content (docs/healthcare-clinics-microsite-plan.md and docs/healthcare-clinics-remaining-views-plan.md). One page, many views; the view
+   is kept in the URL as ?for=<id>. The three pilots (dental, solo, front-desk) are written out below; the other views are in hnClinicsMore.ts. */
 
-export type ScreenKey = "today" | "calendar" | "record" | "booking" | "billing" | "followups" | "enquiries" | "campaigns" | "audience" | "agents" | "flow" | "analytics" | "conversion";
-export type SolutionName = "Patient Relationships" | "Practice Operations" | "Patient Engagement" | "Patient Access & Payments" | "Growth and Insights";
-
-export const SOLUTION_ICON: Record<SolutionName, IconName> = {
-  "Patient Relationships": "message", "Practice Operations": "clock", "Patient Engagement": "bell", "Patient Access & Payments": "card", "Growth and Insights": "chart",
-};
-
-export type Feature = { name: string; line: string; screen: ScreenKey };
-export type Group = { solution: SolutionName; mark?: "begin" | "later"; chips: string[]; features: Feature[] };
-export type Tone = "wait" | "visit" | "arr" | "sch";
-/* A small piece of real app UI laid over a step photo. Each one is drawn from the screen named in `go`. */
-export type FlowUi =
-  | { kind: "slots"; title: string; sub: string; day: string; slots: string[]; on: number }
-  | { kind: "plan"; title: string; sub: string; done: number; total: number; next: string }
-  | { kind: "list"; title: string; sub: string; rows: { n: string; d: string }[] }
-  | { kind: "status"; title: string; sub: string; pill: string; tone: Tone; note: string };
-/* One step of the visit. The photo fills the view's flowRatio, so each source has that shape. */
-export type FlowStep = { step: string; t: string; d: string; img: string; alt: string; pos?: string; ui: FlowUi; go: [number, number]; more: string };
-
-export type View = {
-  id: ViewId;
-  kind: "type" | "specialty" | "role";
-  label: string;
-  metaTitle: string;
-  metaDescription: string;
-  eyebrow: string;
-  headline: string;
-  line: string;
-  chips: string[];
-  photo: { src: string; alt: string; pos?: string; ratio?: string };
-  /* the real Today card laid over the hero photo (new layout) */
-  heroCard?: { title: string; sub: string; rows: { t: string; n: string; s: string; st: string; tone: Tone }[] };
-  icons: IconName[];
-  theme: SampleTheme;
-  singleProvider?: boolean;
-  outcomesTitle: string;
-  /* the visit as one stepper */
-  flow: FlowStep[];
-  flowRatio?: string;
-  /* the three real screens in the closing banner */
-  collage: [ScreenKey, ScreenKey, ScreenKey];
-  explorer: { title: string; line: string; groups: Group[] };
-  beside?: { title: string; line: string; lists?: { title: string; items: string[] }[] };
-  accessPanel?: { title: string; line: string; items?: string[] };
-  qaTitle: string;
-  qaLine?: string;
-  qa: { q: string; a: string }[];
-  next: { title: string; cards: { label: string; line?: string; to: ViewId }[] };
-  closing: { title: string; line: string };
-};
-
-const P = (n: string) => `/healthcare/hn/${n}.webp`;
-const PICK = "Pick a solution, then a feature, and the screen changes with it.";
-
-export const VIEWS: Partial<Record<ViewId, View>> = {
+const PILOTS: Partial<Record<ViewId, View>> = {
   dental: {
     id: "dental", kind: "specialty", label: "Dental",
     metaTitle: "EVOQ for dental clinics | Dental care, from the check up to the recall",
@@ -176,7 +119,7 @@ export const VIEWS: Partial<Record<ViewId, View>> = {
       { t: "11:30", n: "Marcus Lee", s: "Consultation · Dr. Patel", st: "Scheduled", tone: "sch" },
     ] },
     icons: ["person", "calendar", "receipt"],
-    theme: "solo", singleProvider: true,
+    theme: "provider", singleProvider: true,
     collage: ["today", "calendar", "booking"],
     flowRatio: "16/9",
     outcomesTitle: "How your day runs in EVOQ.",
@@ -259,7 +202,7 @@ export const VIEWS: Partial<Record<ViewId, View>> = {
       { t: "11:00", n: "Marcus Lee", s: "Consultation · Dr. Rao", st: "Scheduled", tone: "sch" },
     ] },
     icons: ["users", "calendar", "tick"],
-    theme: "default",
+    theme: "general",
     collage: ["today", "calendar", "followups"],
     flowRatio: "3/2",
     outcomesTitle: "How a visit runs at your front desk.",
@@ -324,6 +267,8 @@ export const VIEWS: Partial<Record<ViewId, View>> = {
   },
 };
 
+export const VIEWS: Partial<Record<ViewId, View>> = { ...PILOTS, ...MORE_VIEWS };
+
 /* The "Who it's for" panel. Views without content yet are listed but not linked (built: false). */
 export type PanelItem = { id: ViewId; label: string; line?: string; icon?: IconName; face?: string };
 export const PANEL: { title: string; items: PanelItem[] }[] = [
@@ -356,7 +301,13 @@ export const CARD_IMG: Partial<Record<ViewId, { src: string; alt: string; tall?:
   solo: { src: P("clinic-general"), alt: "A practitioner at a desk with a patient" },
   dental: { src: P("dn-hero"), alt: "A dentist talking with a patient in the chair" },
   "front-desk": { src: P("card-frontdesk"), alt: "A receptionist at the clinic desk", tall: true },
-  small: { src: P("card-small"), alt: "Two clinicians from one small team", tall: true, wide: { src: P("out-fd-2"), alt: "Two clinicians reviewing a sheet at a reception counter" } },
+  aesthetics: { src: P("clinic-aesthetics"), alt: "A practitioner talking with a client in a treatment chair" },
+  dermatology: { src: S("pm-tile-derm"), alt: "A dermatologist examining a patient's skin" },
+  physiotherapy: { src: P("clinic-physio"), alt: "A physiotherapist treating a patient's shoulder" },
+  general: { src: S("hc-header-circle"), alt: "A doctor talking with an older man on a sofa" },
+  "multi-specialty": { src: P("hero-team"), alt: "A team of clinic staff smiling together" },
+  "more-specialties": { src: P("hero-eye"), alt: "An eye specialist examining a patient" },
+  small: { src: P("card-small"), alt: "Two clinicians from one small team", tall: true, wide: { src: S("org-team"), alt: "Two clinic team members talking in a bright corridor" } },
   group: { src: P("card-group"), alt: "Practice managers meeting over laptops" },
   new: { src: P("next-new"), alt: "A new treatment room with a desk and chairs" },
   "practice-manager": { src: P("next-manager"), alt: "Two clinicians looking at a tablet" },

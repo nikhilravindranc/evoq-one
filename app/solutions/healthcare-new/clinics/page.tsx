@@ -28,7 +28,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SP }): 
   };
 }
 
-const SEGMENTS = ["General clinic", "Dental", "Aesthetics and wellness", "Dermatology", "Physiotherapy", "Multi specialty clinic", "Other healthcare"];
+const SEGMENTS = ["General clinic", "Dental", "Aesthetics and wellness", "Dermatology", "Physiotherapy", "Multi specialty clinic", "Eye care", "ENT", "Pediatrics", "Women's health and fertility", "Orthopedics and chiropractic", "Mental health and therapy", "Ayurveda and traditional medicine", "Other healthcare"];
 
 export default async function HealthcareClinics({ searchParams }: { searchParams: SP }) {
   const q = await searchParams;

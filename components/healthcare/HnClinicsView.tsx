@@ -6,12 +6,13 @@ import { useSearchParams } from "next/navigation";
 import { Ico } from "./HnIcons";
 import { Arrow, Demo } from "./HnUi";
 import { Face, TodayScreen, EnquiriesFlowScreen, AnalyticsScreen } from "./HnScreens";
-import { AskEviScreen, BillingScreen, CalendarScreen, CampaignAudienceScreen, CampaignsScreen, ConversionScreen, EnquiriesBoardScreen, FollowUpsScreen, OnlineBookingScreen, PatientRecordScreen } from "./HnScreensMore";
+import { AskEviScreen, RolesScreen, BillingScreen, CalendarScreen, CampaignAudienceScreen, CampaignsScreen, ConversionScreen, EnquiriesBoardScreen, FollowUpsScreen, OnlineBookingScreen, PatientRecordScreen } from "./HnScreensMore";
 import { retheme } from "./hnSampleTheme";
 import { C } from "./hcData";
 import { T, SURFACE } from "./hnTheme";
-import { CARD_IMG, PANEL, SOLUTION_ICON, VIEWS, isBuilt, resolveView, type FlowUi, type Group, type ScreenKey, type View, type ViewId } from "./hnClinicsViews";
+import { CARD_IMG, PANEL, SOLUTION_ICON, VIEWS, isBuilt, resolveView, type FlowUi, type Group, type HeroCard, type ScreenKey, type View, type ViewId } from "./hnClinicsViews";
 import { goView, viewHref } from "./hnClinicsLinks";
+import { trackCta } from "@/lib/track";
 
 /* The Clinics page body (docs/healthcare-clinics-microsite-plan.md, sections 5 to 8). One template; the view comes from ?for=<id>. Every section
    changes with the view, and the explorer goes one level below the solutions, to the features inside each. */
@@ -21,7 +22,7 @@ const SCREENS: Record<ScreenKey, () => ReactNode> = {
   today: TodayScreen, calendar: CalendarScreen, record: PatientRecordScreen, booking: OnlineBookingScreen,
   billing: BillingScreen, followups: FollowUpsScreen, enquiries: EnquiriesBoardScreen, campaigns: CampaignsScreen,
   audience: CampaignAudienceScreen, agents: AskEviScreen, flow: EnquiriesFlowScreen, analytics: AnalyticsScreen,
-  conversion: ConversionScreen,
+  conversion: ConversionScreen, roles: RolesScreen,
 };
 
 const OVERVIEW = {
@@ -74,7 +75,7 @@ export function ClinicsHero() {
         {v?.heroCard ? (
           <div className="cx-vis2">
             <div className="cx-photo2" style={{ aspectRatio: v.photo.ratio ?? "4/3" }}><Image src={d.photo.src} alt={d.photo.alt} fill priority unoptimized sizes="(max-width:1000px) 92vw, 620px" style={{ objectFit: "cover" }} /></div>
-            <TodayCard card={v.heroCard} />
+            <HeroCardView card={v.heroCard} />
           </div>
         ) : (
         <div className="cx-vis">
@@ -91,11 +92,23 @@ export function ClinicsHero() {
 
 /* ---------- small pieces of real app UI ---------- */
 
-function TodayCard({ card }: { card: NonNullable<View["heroCard"]> }) {
+function HeroCardView({ card }: { card: HeroCard }) {
+  const label = `${card.title} in the EVOQ app, sample data: ${card.sub}`;
+  const head = <div className="cx-tch"><b>{card.title}</b><small>{card.sub}</small></div>;
+  if (card.kind === "figures") return <div className="cx-tc" role="img" aria-label={label}>{head}<div className="cx-tfig">{card.figs.map(([n, l]) => <span key={l}><b>{n}</b>{l}</span>)}</div></div>;
+  if (card.kind === "list") return <div className="cx-tc" role="img" aria-label={label}>{head}<ul className="cx-tlist">{card.items.map((x) => <li key={x}>{x}</li>)}</ul></div>;
+  if (card.kind === "table") {
+    return (
+      <div className="cx-tc" role="img" aria-label={label}>
+        {head}
+        <table className="cx-ttbl"><thead><tr>{card.cols.map((c) => <th key={c}>{c}</th>)}</tr></thead><tbody>{card.rows.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i}>{c}</td>)}</tr>)}</tbody></table>
+      </div>
+    );
+  }
   return (
-    <div className="cx-tc" role="img" aria-label={`The Today list in the EVOQ app, sample data: ${card.sub}`}>
-      <div className="cx-tch"><b>{card.title}</b><small>{card.sub}</small></div>
-      <ul>
+    <div className="cx-tc" role="img" aria-label={label}>
+      {head}
+      <ul className="cx-trows">
         {card.rows.map((x) => (
           <li key={x.n}>
             <time>{x.t}</time><Face name={x.n} s={30} />
@@ -301,6 +314,17 @@ function OverviewBody() {
 function ViewBody({ v }: { v: View }) {
   return (
     <>
+      {v.specialties ? (
+        <section className="cx-sec cx-specsec">
+          <div className="cx-wrap">
+            <p className="cx-k">Your specialty</p>
+            <div className="cx-specs">
+              {v.specialties.map((x) => <a key={x} href="#" data-enquiry="" data-enquiry-where="specialty, clinics" data-enquiry-segment={x} className="cx-sp" onClick={() => trackCta(x, "specialty, clinics")}>{x}</a>)}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       <section id="outcomes" className="cx-sec tint scroll-mt-24">
         <div className="cx-wrap">
           <h2 className="cx-h2">{v.outcomesTitle}</h2>
@@ -561,13 +585,29 @@ export const clinicsCss = `
   .cx-tc{position:absolute;left:0;bottom:0;width:min(370px,72%);padding:14px 14px 8px;border-radius:20px;background:#fff;box-shadow:0 26px 50px -22px rgba(16,42,67,.45),0 0 0 1px rgba(16,42,67,.06)}
   .cx-tch{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 2px 10px;border-bottom:1px solid ${C.LINE}}
   .cx-tch b{font-size:15px;color:${C.NAVY}}.cx-tch small{font-size:12px;color:${C.SOFT}}
-  .cx-tc ul{list-style:none;margin:0;padding:0}
-  .cx-tc li{display:grid;grid-template-columns:38px 30px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 2px;border-bottom:1px solid #EEF2F5}
-  .cx-tc li:last-child{border-bottom:0}
+  .cx-trows{list-style:none;margin:0;padding:0}
+  .cx-trows li{display:grid;grid-template-columns:38px 30px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 2px;border-bottom:1px solid #EEF2F5}
+  .cx-trows li:last-child{border-bottom:0}
   .cx-tc time{font-size:12px;font-weight:600;color:${C.SOFT}}
-  .cx-tc li span{display:grid;min-width:0}.cx-tc li b{font-size:12.5px;color:${C.NAVY};white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cx-tc li small{font-size:11px;color:${C.SOFT};white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cx-trows li span{display:grid;min-width:0}.cx-trows li b{font-size:12.5px;color:${C.NAVY};white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cx-trows li small{font-size:11px;color:${C.SOFT};white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .cx-tc em{font-style:normal;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
   .cx-tc em.wait{background:#FDF0DC;color:#9A5B0B}.cx-tc em.visit{background:#E6F0FD;color:#1E5BB0}.cx-tc em.arr{background:#DDF3E6;color:#1E7B47}.cx-tc em.sch{background:#F1F5F7;color:#5A6B7B}
+
+  .cx-tfig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px 2px 8px}
+  .cx-tfig span{display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:#F4F8FC;font-size:12px;color:${C.SOFT}}
+  .cx-tfig b{font-family:var(--font-display),system-ui,sans-serif;font-size:22px;line-height:1.1;color:${C.NAVY}}
+  .cx-tlist{list-style:none;margin:0;padding:6px 2px 8px}
+  .cx-tlist li{position:relative;padding:8px 2px 8px 18px;border-bottom:1px solid #EEF2F5;font-size:12.5px;line-height:1.4;color:${C.NAVY}}
+  .cx-tlist li:last-child{border-bottom:0}
+  .cx-tlist li::before{content:"";position:absolute;left:2px;top:14px;width:8px;height:8px;border-radius:50%;background:#E8A33D}
+  .cx-ttbl{width:100%;border-collapse:collapse;font-size:12px;margin:2px 0 6px}
+  .cx-ttbl th{padding:6px 4px;text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:${C.SOFT}}
+  .cx-ttbl td{padding:7px 4px;border-top:1px solid #EEF2F5;color:${C.NAVY};font-variant-numeric:tabular-nums}
+  .cx-ttbl th:not(:first-child),.cx-ttbl td:not(:first-child){text-align:right}
+  .cx-specsec{padding:40px 0 8px}
+  .cx-specs{display:flex;flex-wrap:wrap;gap:10px}
+  .cx-sp{padding:10px 16px;border-radius:999px;background:#fff;border:1px solid ${C.LINE};font-size:14.5px;font-weight:600;color:${C.NAVY};text-decoration:none;transition:border-color .2s,color .2s}
+  .cx-sp:hover{border-color:${C.BLUE};color:${C.BLUE}}.cx-sp:focus-visible{outline:3px solid ${C.BLUE};outline-offset:3px}
 
   /* the features explorer */
   .cx-ex{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;margin-top:36px;align-items:start}

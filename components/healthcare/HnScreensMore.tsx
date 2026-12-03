@@ -15,16 +15,16 @@ const Head = ({ title, sub, chips }: { title: string; sub: string; chips?: [stri
 type Card = { n: string; s: string; src: string; next: string; od?: boolean; who: string; act: string; booked?: boolean };
 const COLS: { t: string; c: number; d: string; cards: Card[] }[] = [
   { t: "New", c: 12, d: "Waiting for first contact", cards: [
-    { n: "Owen Reeves", s: "General enquiry", src: "Website form · Oct 6", next: "Make first contact · Oct 8", who: "MI", act: "Mark contacted" },
-    { n: "Maya Jensen", s: "Dental consultation", src: "Campaign · Oct 6", next: "Make first contact · Oct 6 (overdue)", od: true, who: "MI", act: "Mark contacted" },
+    { n: "Owen Reeves", s: "General enquiry", src: "Website form · Oct 6", next: "Make first contact · Oct 8", who: "Meera Iyer", act: "Mark contacted" },
+    { n: "Maya Jensen", s: "Dental consultation", src: "Campaign · Oct 6", next: "Make first contact · Oct 6 (overdue)", od: true, who: "Meera Iyer", act: "Mark contacted" },
   ] },
   { t: "Contacted", c: 15, d: "In conversation", cards: [
-    { n: "Caleb Frost", s: "Consultation", src: "Walk-in · Oct 6", next: "Follow up on questions · Oct 5 (overdue)", od: true, who: "MI", act: "Book" },
-    { n: "Liam Larsen", s: "Physiotherapy session", src: "Campaign · Oct 6", next: "Follow up on questions · Oct 10", who: "MI", act: "Book" },
+    { n: "Caleb Frost", s: "Consultation", src: "Walk-in · Oct 6", next: "Follow up on questions · Oct 5 (overdue)", od: true, who: "Meera Iyer", act: "Book" },
+    { n: "Liam Larsen", s: "Physiotherapy session", src: "Campaign · Oct 6", next: "Follow up on questions · Oct 10", who: "Meera Iyer", act: "Book" },
   ] },
   { t: "Appointment booked", c: 11, d: "Won", cards: [
-    { n: "Caleb Quinn", s: "Dental consultation", src: "Campaign · Oct 6", next: "Patient", who: "MI", act: "View appointment", booked: true },
-    { n: "Sofia Larsen", s: "General enquiry", src: "Campaign · Oct 2", next: "Patient", who: "TR", act: "View appointment", booked: true },
+    { n: "Caleb Quinn", s: "Dental consultation", src: "Campaign · Oct 6", next: "Patient", who: "Meera Iyer", act: "View appointment", booked: true },
+    { n: "Sofia Larsen", s: "General enquiry", src: "Campaign · Oct 2", next: "Patient", who: "Tom Reyes", act: "View appointment", booked: true },
   ] },
 ];
 
@@ -44,7 +44,7 @@ export function EnquiriesBoardScreen() {
               <article key={k.n} className={`sk-card${i ? " second" : ""}`}>
                 <b>{k.n}</b><span>{k.s}</span><small>{k.src}</small>
                 <p className={k.od ? "od" : k.booked ? "ok" : ""}>{k.next}</p>
-                <div><i className="sk-ini">{k.who}</i><em className={`sk-act${k.act === "Book" ? " primary" : ""}`}>{k.act}</em></div>
+                <div><Face name={k.who} s={26} /><em className={`sk-act${k.act === "Book" ? " primary" : ""}`}>{k.act}</em></div>
               </article>
             ))}
           </section>
@@ -337,7 +337,7 @@ const AGENTS: [string, string][] = [
   ["Visit Preparation Agent", "14 upcoming visits to prepare"],
   ["Practice Insights Agent", "4 observations from today's activity"],
   ["No-show Agent", "1 no-show today"],
-  ["Recall Agent", "0 patients due to return"],
+  ["Recall Agent", "6 patients due to return"],
 ];
 
 export function AskEviScreen() {
@@ -369,11 +369,55 @@ export function AskEviScreen() {
   );
 }
 
+/* ---------- Roles and permissions (settings) ---------- */
+const ROLES: [string, string, string][] = [
+  ["Priya Menon", "Owner", "Full access"],
+  ["Rahul Verma", "Practice manager", "Set by the owner"],
+  ["Dr. Patel", "Provider", "Set by the owner"],
+  ["Emily Carter", "Front desk", "Set by the owner"],
+  ["Olivia Bennett", "Marketing", "No patient or appointment access"],
+];
+const AREAS = ["Patient data", "Clinical notes", "Photos", "Financials", "Refunds", "Inventory", "Reports", "Exports", "Settings", "AI actions", "Enquiries", "Bookings", "Campaigns"];
+
+export function RolesScreen() {
+  return (
+    <Frame page="Settings" user="Priya Menon" label="Roles and permissions in the EVOQ app, redrawn with sample data: the roles, who holds them, the areas access can be set for, and the audit log of settings changes.">
+      <Head title="Roles and permissions" sub="Choose what a role can see" />
+      <div className="sk-two eq">
+        <section className="sk-panel" aria-label="Roles">
+          <h4>Roles</h4>
+          <ul className="sk-roles">{ROLES.map(([n, r, a]) => <li key={r}><Face name={n} s={30} /><span><b>{r}</b><small>{n}</small></span><em className={r === "Owner" ? "own" : r === "Marketing" ? "no" : ""}>{a}</em></li>)}</ul>
+        </section>
+        <div className="sk-stack">
+          <section className="sk-panel" aria-label="Access areas">
+            <h4>Access areas</h4>
+            <p className="sk-sub">Owners set these for the other roles.</p>
+            <div className="sk-areas">{AREAS.map((a) => <span key={a}>{a}</span>)}</div>
+          </section>
+          <section className="sk-panel" aria-label="Audit log">
+            <h4>Audit log</h4>
+            <p className="sk-sub">Settings changes are written to an audit log.</p>
+            <p className="sk-line"><b>Roles updated</b> · Priya Menon · today, 9:14 AM</p>
+          </section>
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
 export function AllScreenStyles() {
   return <><ScreenStyles /><style>{css}</style></>;
 }
 
 const css = `
+  .sk-roles{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .sk-roles li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 0;border-top:1px solid ${T.line}}
+  .sk-roles li:first-child{border-top:0}
+  .sk-roles span{display:grid}.sk-roles b{font-size:13.5px}.sk-roles small{font-size:12px;color:${T.soft}}
+  .sk-roles em{font-style:normal;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#F1F5F7;color:${T.soft};text-align:right}
+  .sk-roles em.own{background:#DDF3E6;color:#1E7B47}.sk-roles em.no{background:#FDF0DC;color:#9A5B0B}
+  .sk-areas{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .sk-areas span{padding:5px 10px;border-radius:999px;background:#EEF3F7;font-size:12px;font-weight:600;color:${T.slate}}
   .sk-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:14px;box-shadow:inset 0 0 0 1px ${T.line};overflow:hidden}
   .sk-stats div{display:grid;gap:2px;padding:12px 14px;border-left:1px solid ${T.line}}.sk-stats div:first-child{border:0}
   .sk-stats b{font-family:var(--font-display),system-ui,sans-serif;font-size:22px;line-height:1.1}.sk-stats b.od{color:#B23A0E}
@@ -387,7 +431,6 @@ const css = `
   .sk-card b{font-size:13.5px}.sk-card>span{font-size:12.5px}.sk-card small{font-size:12px;color:${T.soft}}
   .sk-card p{margin:4px 0 0;font-size:12px;color:${T.soft}}.sk-card p.od{color:#B23A0E}.sk-card p.ok{color:#0F6B60;font-weight:700}
   .sk-card>div{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
-  .sk-ini{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#E8EEF3;font-style:normal;font-size:12px;font-weight:700;color:${T.slate}}
   .sk-act{font-style:normal;padding:6px 11px;border-radius:9px;background:${T.blueMist};color:${T.blue};font-size:12px;font-weight:700;white-space:nowrap}
   .sk-act.primary{background:${T.blue};color:#fff}
   .sk-camp,.sk-inv{list-style:none;margin:0;padding:0;border:1px solid ${T.line};border-radius:14px;overflow:hidden}

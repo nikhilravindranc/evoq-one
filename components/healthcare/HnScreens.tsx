@@ -10,7 +10,7 @@ import { T } from "./hnTheme";
 const FACE: Record<string, string> = {
   "Sarah Johnson": "sarah", "David Wilson": "james", "Michael Thomas": "noah", "Priya Menon": "priya", "Marcus Lee": "rohan",
   "Caleb Frost": "daniel", "Henry Larsen": "liam", "Nina Frost": "sophia", "Dr. Patel": "emily", "Maya Okafor": "ava-b",
-  "Anita Shah": "sophia", "Grace Nguyen": "emma-b", "Olivia Bennett": "olivia", "Rahul Verma": "rohan", "Daniel Cooper": "daniel", "Emily Carter": "emily",
+  "Anita Shah": "sophia", "Grace Nguyen": "emma-b", "Olivia Bennett": "olivia", "Rahul Verma": "rohan", "Daniel Cooper": "daniel", "Emily Carter": "emily", "Meera Iyer": "olivia", "Tom Reyes": "james",
 };
 export function Face({ name, s = 30 }: { name: string; s?: number }) {
   return <Image src={`/healthcare/avatars/${FACE[name] ?? "emily"}.jpg`} alt="" width={s} height={s} className="sk-face" style={{ width: s, height: s }} />;
