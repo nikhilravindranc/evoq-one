@@ -2,24 +2,24 @@ import { C } from "./hcData";
 
 /* Plain data and CSS shared by the segment first healthcare pages. Kept out of HnUi, which is a client module, so server components can read it. */
 
-export const BASE = "/solutions/healthcare-new";
+export const BASE = "/solutions/healthcare";
 
 /* Two layers (docs/healthcare-terminology-map.md). Solutions are what visitors see in headings and tabs. Products are what is bought and logged into;
    they appear only in "Powered by" lines and where the offer says what you take. Patient Access & Payments has no page of its own yet, so it
    opens the Bookings product page for now. */
 export const SOLUTIONS = [
-  { name: "Patient Relationships", mark: "CRM", href: "/solutions/healthcare/patient-relationships", line: "Enquiries, referrals and follow ups, each with a named owner." },
-  { name: "Practice Operations", mark: "Practice Management", href: "/solutions/healthcare/practice-management", line: "Provider schedules, appointments and visit details." },
-  { name: "Patient Engagement", mark: "Campaigns", href: "/solutions/healthcare/patient-engagement", line: "Email and SMS to patient segments." },
+  { name: "Patient Relationships", mark: "CRM", href: "/solutions/healthcare/clinics", line: "Enquiries, referrals and follow ups, each with a named owner." },
+  { name: "Practice Operations", mark: "Practice Management", href: "/solutions/healthcare/clinics", line: "Provider schedules, appointments and visit details." },
+  { name: "Patient Engagement", mark: "Campaigns", href: "/solutions/healthcare/clinics", line: "Email and SMS to patient segments." },
   { name: "Patient Access & Payments", mark: "Bookings", href: "/products/bookings/appointments", line: "Online booking, invoices and payments." },
 ] as const;
 
 export const PRODUCTS = [
-  { name: "EVOQ CRM", mark: "CRM", href: "/solutions/healthcare/patient-relationships" },
-  { name: "EVOQ Practice Management", mark: "Practice Management", href: "/solutions/healthcare/practice-management" },
+  { name: "EVOQ CRM", mark: "CRM", href: "/solutions/healthcare/clinics" },
+  { name: "EVOQ Practice Management", mark: "Practice Management", href: "/solutions/healthcare/clinics" },
   { name: "EVOQ Bookings", mark: "Bookings", href: "/products/bookings/appointments" },
   { name: "EVOQ Billing", mark: "Billing", href: "/products/billing" },
-  { name: "EVOQ Campaigns", mark: "Campaigns", href: "/solutions/healthcare/patient-engagement" },
+  { name: "EVOQ Campaigns", mark: "Campaigns", href: "/solutions/healthcare/clinics" },
 ] as const;
 
 export const solutionByName = (n: string) => SOLUTIONS.find((a) => a.name === n)!;

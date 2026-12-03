@@ -62,9 +62,8 @@ export function Footer({ background, darkText = false, socialHover }: { backgrou
           <h6>Solutions</h6>
           <ul>
             <li><a href="/solutions/healthcare">Healthcare</a></li>
-            <li><a href="/solutions/healthcare/patient-relationships">Patient Relationships</a></li>
-            <li><a href="/solutions/healthcare/practice-management">Practice Management</a></li>
-            <li><a href="/solutions/healthcare/patient-engagement">Patient Engagement</a></li>
+            <li><a href="/solutions/healthcare/clinics">For clinics</a></li>
+            <li><a href="/solutions/healthcare/hospitals">For hospitals</a></li>
             <li><a href="/solutions/manufacturing">Manufacturing</a></li>
             <li><a href="/solutions/construction-engineering-real-estate">Construction, Engineering &amp; Real Estate</a></li>
             <li><a href="/solutions/field-service-facilities-maintenance">Field Service, Facilities &amp; Maintenance</a></li>

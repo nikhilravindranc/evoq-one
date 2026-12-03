@@ -11,7 +11,7 @@ const PILOTS: Partial<Record<ViewId, View>> = {
   dental: {
     id: "dental", kind: "specialty", label: "Dental",
     metaTitle: "EVOQ for dental clinics | Dental care, from the check up to the recall",
-    metaDescription: "EVOQ Healthcare offers online booking with your dentists, treatment plans on the patient record and a list of patients due back. Draft for approval.",
+    metaDescription: "EVOQ Healthcare offers online booking with your dentists, treatment plans on the patient record and a list of patients due back.",
     eyebrow: "Dental clinics",
     headline: "Dental care, from the check up to the recall.",
     line: "EVOQ Healthcare offers online booking with your dentists, treatment plans on the patient record and a list of patients due back.",
@@ -106,7 +106,7 @@ const PILOTS: Partial<Record<ViewId, View>> = {
   solo: {
     id: "solo", kind: "type", label: "Solo practice",
     metaTitle: "EVOQ for solo practices | A calendar, a booking page and follow ups",
-    metaDescription: "Start with the day: appointments, who is waiting and who is next. Enquiries, campaigns and reports can be added when you want them. Draft for approval.",
+    metaDescription: "Start with the day: appointments, who is waiting and who is next. Enquiries, campaigns and reports can be added when you want them.",
     eyebrow: "Solo practice",
     headline: "A calendar, a booking page and follow ups, built for a solo practitioner.",
     line: "Start with the day: appointments, who is waiting and who is next. Enquiries, campaigns and reports can be added when you want them.",
@@ -189,7 +189,7 @@ const PILOTS: Partial<Record<ViewId, View>> = {
   "front-desk": {
     id: "front-desk", kind: "role", label: "Front desk",
     metaTitle: "EVOQ for the front desk | Check in, call patients and check out",
-    metaDescription: "In EVOQ Healthcare your front desk works from the day's flow, the schedule and the follow up list, with access set by role. Draft for approval.",
+    metaDescription: "In EVOQ Healthcare your front desk works from the day's flow, the schedule and the follow up list, with access set by role.",
     eyebrow: "For the front desk",
     headline: "Check in, call patients and check out from Today.",
     line: "In EVOQ Healthcare your front desk works from the day's flow, the schedule and the follow up list, with access set by role.",

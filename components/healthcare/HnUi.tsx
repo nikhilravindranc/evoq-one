@@ -6,7 +6,7 @@ import { Mark } from "./HcUi";
 import { trackCta } from "@/lib/track";
 
 /* Shared pieces for the segment first healthcare microsite (docs/healthcare-microsite-plan.md): the router, the clinics page and, next, the
-   hospitals page. BASE is the one place to change when the pages move from /solutions/healthcare-new to /solutions/healthcare. */
+   hospitals page. BASE is the one place to change if the pages move. */
 
 export const Arrow = ({ size = 15 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>

@@ -156,9 +156,8 @@ const SOLUTIONS: {
     sub: "Connected care workflows",
     href: "/solutions/healthcare",
     children: [
-      { name: "Patient Relationships", href: "/solutions/healthcare/patient-relationships" },
-      { name: "Practice Management", href: "/solutions/healthcare/practice-management" },
-      { name: "Patient Engagement", href: "/solutions/healthcare/patient-engagement" },
+      { name: "For clinics", href: "/solutions/healthcare/clinics" },
+      { name: "For hospitals", href: "/solutions/healthcare/hospitals" },
     ],
   },
   {

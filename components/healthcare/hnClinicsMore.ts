@@ -52,7 +52,7 @@ function make(s: Spec): View {
   return {
     id: s.id, kind: s.kind, label: s.label,
     metaTitle: `EVOQ for ${s.meta} | ${s.headline}`,
-    metaDescription: `${s.line} Draft for approval.`,
+    metaDescription: `${s.line}`,
     eyebrow: s.eyebrow, headline: s.headline, line: s.line, chips: [],
     photo: s.photo, heroCard: s.heroCard, specialties: s.specialties, icons: s.icons, theme: s.theme, singleProvider: s.singleProvider,
     outcomesTitle: s.flowTitle, flow: flowOf(s.id, s.groups, s.steps), flowRatio: s.flowRatio, collage: s.collage,

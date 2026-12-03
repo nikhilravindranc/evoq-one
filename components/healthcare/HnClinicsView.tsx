@@ -27,7 +27,7 @@ const SCREENS: Record<ScreenKey, () => ReactNode> = {
 
 const OVERVIEW = {
   metaTitle: "EVOQ for clinics | Find the view for your clinic",
-  metaDescription: "Choose a practice type, a specialty or a role, and the page shows the features, screens and questions that fit. Request a demo. Draft for approval.",
+  metaDescription: "Choose a practice type, a specialty or a role, and the page shows the features, screens and questions that fit. Request a demo.",
   eyebrow: "Clinics",
   headline: "Find the view for your clinic.",
   line: "Choose a practice type, a specialty or a role, and the page shows the features, screens and questions that fit.",

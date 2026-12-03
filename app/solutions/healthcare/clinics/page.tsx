@@ -11,7 +11,7 @@ import { pageMeta } from "@/lib/seo";
 /* One Clinics page. The view is kept in the address as ?for=<id> (docs/healthcare-clinics-microsite-plan.md). The page reads it on the server, so a
    shared link opens on the right view with the right title, and the browser then changes views in place. */
 
-const PATH = "/solutions/healthcare-new/clinics";
+const PATH = "/solutions/healthcare/clinics";
 type SP = Promise<Record<string, string | string[] | undefined>>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 

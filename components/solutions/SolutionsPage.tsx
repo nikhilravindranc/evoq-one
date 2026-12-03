@@ -53,11 +53,10 @@ const INDUSTRIES: Industry[] = [
   { name: "Financial Services", short: "Financial services", icon: "bank", body: "Organize client relationships, manage follow-ups, coordinate communications and handle ongoing client service requests.", link: "Explore financial services", href: "/solutions/financial-services", img: U("1714974528737-3e6c7e4d11af") },
 ];
 
-/* Routes: /solutions/healthcare/patient-relationships, /practice-management and /patient-engagement. */
+/* Routes: /solutions/healthcare/clinics and /solutions/healthcare/hospitals. */
 const HEALTHCARE: { name: string; body: string; link?: string; href?: string }[] = [
-  { name: "Patient Relationships", body: "Organize patient enquiries, manage follow-ups and maintain visibility into patient relationships.", link: "Explore Patient Relationships", href: "/solutions/healthcare/patient-relationships" },
-  { name: "Practice Management", body: "Coordinate appointments, patient visits and day-to-day practice activities.", link: "Explore Practice Management", href: "/solutions/healthcare/practice-management" },
-  { name: "Patient Engagement", body: "Support patient communication and engagement through relevant EVOQ products.", link: "Explore Patient Engagement", href: "/solutions/healthcare/patient-engagement" },
+  { name: "For clinics", body: "Appointments, enquiries, patient records and follow ups for the way your clinic works, from a solo practice to a group of clinics.", link: "Explore for clinics", href: "/solutions/healthcare/clinics" },
+  { name: "For hospitals", body: "Referral and scheduling tools that work beside the system a hospital already runs. For hospitals, diagnostic centres and multi location groups.", link: "Explore for hospitals", href: "/solutions/healthcare/hospitals" },
 ];
 
 const APPS: [string, string][] = [
@@ -173,21 +172,19 @@ function Healthcare() {
         <div data-rv="0" style={{ maxWidth: 780 }}>
           <Eyebrow>Featured solutions</Eyebrow>
           <h2 style={{ margin: 0, letterSpacing: "-.025em", fontWeight: 600, color: DEEP }}>Explore healthcare solutions</h2>
-          <p style={{ margin: "16px 0 0", fontSize: 16, lineHeight: 1.7, color: "#4B5563" }}>From the first patient enquiry to practice operations and ongoing engagement, EVOQ offers dedicated solutions for key parts of the healthcare journey.</p>
+          <p style={{ margin: "16px 0 0", fontSize: 16, lineHeight: 1.7, color: "#4B5563" }}>EVOQ Healthcare has a page for clinics and a page for hospitals. Pick the one that matches how your organization works.</p>
         </div>
         <div className="sl-journey" style={{ position: "relative", marginTop: 56 }}>
-          <span aria-hidden="true" className="sl-jline" style={{ position: "absolute", left: "16.6%", right: "16.6%", top: 22, borderTop: `2px dashed ${SAPPHIRE}`, opacity: 0.35 }} />
-          <div className="sl-g3">
+          <div className="sl-g3 sl-g2">
             {HEALTHCARE.map((h, i) => {
               const inner = (
                 <>
-                  <span aria-hidden="true" className="sl-node" style={{ position: "absolute", left: 26, top: -22, width: 44, height: 44, borderRadius: "50%", background: SAPPHIRE, color: "#fff", fontSize: 14, fontWeight: 700, display: "inline-flex", alignItems: "center", justifyContent: "center", boxShadow: "0 0 0 6px #E8F1FE, 0 12px 22px -10px rgba(37,99,235,.9)" }}>{String(i + 1).padStart(2, "0")}</span>
-                  <h3 style={{ margin: "14px 0 0", fontWeight: 600, letterSpacing: "-.015em", color: DEEP }}>{h.name}</h3>
+                  <h3 style={{ margin: 0, fontWeight: 600, letterSpacing: "-.015em", color: DEEP }}>{h.name}</h3>
                   <span style={{ margin: "10px 0 0", fontSize: 14.5, lineHeight: 1.7, color: "#4B5563", flex: 1 }}>{h.body}</span>
                   {h.link && <span style={{ marginTop: 20, display: "inline-flex", alignItems: "center", gap: 8, fontSize: 14, fontWeight: 600, color: SAPPHIRE }}>{h.link} <Arrow /></span>}
                 </>
               );
-              const st: CSSProperties = { position: "relative", display: "flex", flexDirection: "column", background: "#fff", border: `1px solid ${MIST}`, borderRadius: 20, padding: "38px 28px 28px", textDecoration: "none", color: INK, boxShadow: "0 24px 50px -36px rgba(30,58,138,.6)" };
+              const st: CSSProperties = { position: "relative", display: "flex", flexDirection: "column", background: "#fff", border: `1px solid ${MIST}`, borderRadius: 20, padding: "30px 28px 28px", textDecoration: "none", color: INK, boxShadow: "0 24px 50px -36px rgba(30,58,138,.6)" };
               return h.href
                 ? <a key={h.name} href={h.href} data-rv={String(i)} className="sl-card" style={st}>{inner}</a>
                 : <div key={h.name} data-rv={String(i)} style={st}>{inner}</div>;
@@ -267,6 +264,7 @@ export function SolutionsPage() {
         .sl-allrow{margin-top:44px;padding:26px 30px;border-radius:16px;background:#F4F7FD;border:1px solid #DCE6F7;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
         .sl-oneline{white-space:nowrap}
         .sl-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 22px}
+        .sl-g2{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
         .sl-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
         .sl-apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-bottom:14px!important}
         .sl-card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
