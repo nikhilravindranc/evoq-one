@@ -3,7 +3,6 @@ import { redirect } from "next/navigation";
 import { HnShell } from "@/components/healthcare/HnShell";
 import { HERO_BG } from "@/components/healthcare/HnHero";
 import { AllScreenStyles } from "@/components/healthcare/HnScreensMore";
-import { HnClinicsNav } from "@/components/healthcare/HnClinicsNav";
 import { ClinicsBody, ClinicsHero } from "@/components/healthcare/HnClinicsView";
 import { VIEWS, legacyView, resolveView } from "@/components/healthcare/hnClinicsViews";
 import { viewHref } from "@/components/healthcare/hnClinicsLinks";
@@ -38,7 +37,7 @@ export default async function HealthcareClinics({ searchParams }: { searchParams
     if (old) redirect(viewHref(old));
   }
   return (
-    <HnShell active="clinics" segments={SEGMENTS} segmentLabel="Type of clinic" nav={<HnClinicsNav />} hero={<ClinicsHero />} heroBg={HERO_BG}>
+    <HnShell segments={SEGMENTS} segmentLabel="Type of clinic" hero={<ClinicsHero />} heroBg={HERO_BG}>
       <AllScreenStyles />
       <ClinicsBody />
     </HnShell>

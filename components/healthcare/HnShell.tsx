@@ -1,28 +1,18 @@
 import type { CSSProperties, ReactNode } from "react";
-import Link from "next/link";
 import { Topbar } from "@/components/hero/Topbar";
 import { HeroShell } from "@/components/shared/HeroShell";
 import { Footer } from "@/components/sections/Footer";
-import { HealthcareLogo } from "./HealthcareLogo";
 import { HnEnquiry } from "./HnForm";
-import { HnMenu, type MenuKey } from "./HnMenu";
+import { HnHeader } from "./HnHeader";
 import { HnStickyNav } from "./HnStickyNav";
-import { BASE, base } from "./hnData";
+import { base } from "./hnData";
 
 /* The frame every page of the segment first microsite shares: header with one call to action ("Request a demo", which opens the healthcare
-   form), the sub menu (Overview, Who we're for, Solutions), the page's hero, its body and the footer. */
+   form), the Healthcare menu (HnHeader, the same on every page), the page's hero, its body and the footer. */
 
-type Active = "overview" | "clinics" | "hospitals";
-const MENU_OF: Record<Active, MenuKey> = { overview: "overview", clinics: "who", hospitals: "who" };
-
-export function HnShell({ active, hero, children, segments, segmentLabel = "Type of organization", heroBg, nav }: { active: Active; hero: ReactNode; children: ReactNode; segments: string[]; segmentLabel?: string; heroBg?: CSSProperties; nav?: ReactNode }) {
-  /* The menu row under the site header. A page can bring its own (the Clinics page does); it is used in the hero and again in the sticky copy. */
-  const menu = nav ?? (
-    <>
-      <Link href={BASE} className="hn-sticky-logo shrink-0 no-underline"><HealthcareLogo /></Link>
-      <HnMenu active={MENU_OF[active]} />
-    </>
-  );
+export function HnShell({ hero, children, segments, segmentLabel = "Type of organization", heroBg }: { hero: ReactNode; children: ReactNode; segments: string[]; segmentLabel?: string; heroBg?: CSSProperties }) {
+  /* The menu row under the site header, used in the hero and again in the sticky copy. */
+  const menu = <HnHeader />;
   return (
     <div className="hs-root" style={{ minHeight: "100vh", background: "var(--white)", fontFamily: "var(--font-sans), system-ui, sans-serif" }}>
       <HnEnquiry segments={segments} segmentLabel={segmentLabel} placeholder="Tell us how you work today..." />

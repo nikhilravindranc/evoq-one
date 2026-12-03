@@ -2,6 +2,7 @@ import { C } from "./hcData";
 import { HnShell } from "./HnShell";
 import { SolutionChip, ProductChip, Arrow, Close, Demo, Head } from "./HnUi";
 import { PRODUCTS, BASE, pageCss, stepsCss } from "./hnData";
+import { HOSPITAL_SETTINGS } from "./hnNav";
 
 /* Hospitals page (docs/healthcare-microsite-plan.md): EVOQ works beside the system a hospital already runs. Hero, standards, what changes, the
    app for each problem, the rollout, platform or individual apps, settings, closing. Nothing here is clinic content. */
@@ -28,15 +29,12 @@ const STEPS = [
   { t: "Connect", d: "Bring more locations onto the same records." },
 ];
 
-const SETTINGS = [
-  { k: "Hospitals", seg: "Hospitals", photo: "care-hospitals-2.jpg", pos: "50% 40%", d: "Referrals and provider schedules across departments." },
-  { k: "Diagnostic centres", seg: "Diagnostic centres", photo: "care-diagnostics-2.jpg", pos: "50% 40%", d: "Referrals tracked until the test is booked and paid." },
-  { k: "Multi-location groups", seg: "Multi-location groups", photo: "care-multilocation.jpg", pos: "50% 40%", d: "Locations run on the same patient and appointment records." },
-];
+const SETTING_PHOTOS = ["care-hospitals-2.jpg", "care-diagnostics-2.jpg", "care-multilocation.jpg"];
+const SETTINGS = HOSPITAL_SETTINGS.map((s, i) => ({ k: s.k, seg: s.k, photo: SETTING_PHOTOS[i], pos: "50% 40%", d: s.d }));
 
 export function HnHospitals() {
   return (
-    <HnShell active="hospitals" segments={SEGMENTS} hero={<Hero />}>
+    <HnShell segments={SEGMENTS} hero={<Hero />}>
       <style>{pageCss + stepsCss + css}</style>
 
       <section id="standards" className="hn-sec scroll-mt-24">

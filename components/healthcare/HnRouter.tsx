@@ -16,7 +16,7 @@ const SEGMENTS = ["Clinics", "Dental", "Aesthetics and wellness", "Multi-special
 
 export function HnRouter() {
   return (
-    <HnShell active="overview" segments={SEGMENTS} hero={<HnHero />} heroBg={HERO_BG}>
+    <HnShell segments={SEGMENTS} hero={<HnHero />} heroBg={HERO_BG}>
       <style>{pageCss}</style>
       <AllScreenStyles />
       <HnJourney />
