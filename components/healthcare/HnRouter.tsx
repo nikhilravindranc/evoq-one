@@ -24,7 +24,7 @@ export function HnRouter() {
       <HnSolutionsTabs />
       <HnFeatures />
       <HnConnected />
-      <Close rich title="Request a demo for your clinic or hospital." body="Tell us how your practice runs today, and we will walk through it in EVOQ Healthcare." note="Pricing depends on what you need." where="closing, main page" />
+      <Close rich title="Request a demo for your clinic or hospital." body="Tell us how your practice runs today, and we will walk through it in EVOQ Healthcare." where="closing, main page" />
     </HnShell>
   );
 }

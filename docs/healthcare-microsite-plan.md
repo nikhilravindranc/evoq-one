@@ -26,7 +26,7 @@ A healthcare microsite where a clinic owner or a hospital buyer understands in u
 | Apps (five) | Practice Management, Patient Relationships (CRM), Bookings, Billing, Campaigns. Surveys and Loyalty are not built yet and are folded into Campaigns for now. Campaigns copy mentions email and SMS only. |
 | Clinics | Full platform is the default offer, because new clinics may have no system. Individual apps are the secondary route. |
 | Hospitals | EVOQ works beside the existing system and does not replace it. Default start is one app as a pilot; the platform is the option for every department. |
-| Pricing | None on the site. Demo on request. One line: "Pricing depends on what you need. Request a demo and we will go through it with you." |
+| Pricing | None on the site. Demo on request. No pricing line. |
 | Hospital rollout | Pilot a department, extend, connect locations (confirmed). |
 | CRM name | Patient Relationships (confirmed). |
 

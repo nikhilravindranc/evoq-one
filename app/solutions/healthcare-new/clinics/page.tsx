@@ -1,35 +1,46 @@
-import type { CSSProperties } from "react";
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { HnShell } from "@/components/healthcare/HnShell";
-import { Close } from "@/components/healthcare/HnUi";
-import { pageCss } from "@/components/healthcare/hnData";
+import { HERO_BG } from "@/components/healthcare/HnHero";
 import { AllScreenStyles } from "@/components/healthcare/HnScreensMore";
-import { ClinicsProvider } from "@/components/healthcare/HnClinicsCtx";
-import { ClinicsDemo, ClinicsGaps, ClinicsHero, ClinicsHospitalsLink, ClinicsInYourClinic, ClinicsPlatform, ClinicsTeam } from "@/components/healthcare/HnClinicsPage";
-import { clinicsCss, css } from "@/components/healthcare/hnClinicsCss";
+import { HnClinicsNav } from "@/components/healthcare/HnClinicsNav";
+import { ClinicsBody, ClinicsHero } from "@/components/healthcare/HnClinicsView";
+import { VIEWS, legacyView, resolveView } from "@/components/healthcare/hnClinicsViews";
+import { viewHref } from "@/components/healthcare/hnClinicsLinks";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta("/solutions/healthcare-new/clinics");
+/* One Clinics page. The view is kept in the address as ?for=<id> (docs/healthcare-clinics-microsite-plan.md). The page reads it on the server, so a
+   shared link opens on the right view with the right title, and the browser then changes views in place. */
+
+const PATH = "/solutions/healthcare-new/clinics";
+type SP = Promise<Record<string, string | string[] | undefined>>;
+const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
+
+export async function generateMetadata({ searchParams }: { searchParams: SP }): Promise<Metadata> {
+  const base = pageMeta(PATH);
+  const v = VIEWS[resolveView(one((await searchParams).for))];
+  if (!v) return base;
+  return {
+    ...base,
+    title: { absolute: v.metaTitle },
+    description: v.metaDescription,
+    openGraph: { ...base.openGraph, title: v.metaTitle, description: v.metaDescription },
+    twitter: { ...base.twitter, title: v.metaTitle, description: v.metaDescription },
+  };
+}
 
 const SEGMENTS = ["General clinic", "Dental", "Aesthetics and wellness", "Dermatology", "Physiotherapy", "Multi specialty clinic", "Other healthcare"];
 
-/* The hero's full width photograph under a light overlay, from the very top of the page. */
-const HERO_BG: CSSProperties = {
-  background: "linear-gradient(90deg,rgba(244,251,250,.97) 0%,rgba(244,251,250,.93) 40%,rgba(244,251,250,.6) 72%,rgba(238,246,255,.4) 100%), url(/healthcare/hn/clinic-hero.webp) center / cover no-repeat",
-};
-
-export default function HealthcareClinics() {
+export default async function HealthcareClinics({ searchParams }: { searchParams: SP }) {
+  const q = await searchParams;
+  if (!one(q.for)) {
+    const old = legacyView({ type: one(q.type), size: one(q.size), role: one(q.role) });
+    if (old) redirect(viewHref(old));
+  }
   return (
-    <ClinicsProvider>
-      <HnShell active="clinics" segments={SEGMENTS} segmentLabel="Type of clinic" hero={<ClinicsHero />} heroBg={HERO_BG}>
-        <style>{pageCss + clinicsCss + css}</style>
-        <AllScreenStyles />
-        <ClinicsInYourClinic />
-        <ClinicsTeam />
-        <ClinicsPlatform />
-        <ClinicsGaps />
-        <ClinicsDemo />
-        <Close rich title="Show us how your clinic runs today." body="Tell us your clinic type, its size and who uses the platform, and we will walk through EVOQ Healthcare with that in mind." note="Pricing depends on what you need." where="closing, clinics page" extra={<ClinicsHospitalsLink />} />
-      </HnShell>
-    </ClinicsProvider>
+    <HnShell active="clinics" segments={SEGMENTS} segmentLabel="Type of clinic" nav={<HnClinicsNav />} hero={<ClinicsHero />} heroBg={HERO_BG}>
+      <AllScreenStyles />
+      <ClinicsBody />
+    </HnShell>
   );
 }

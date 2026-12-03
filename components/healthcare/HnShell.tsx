@@ -15,28 +15,32 @@ import { BASE, base } from "./hnData";
 type Active = "overview" | "clinics" | "hospitals";
 const MENU_OF: Record<Active, MenuKey> = { overview: "overview", clinics: "who", hospitals: "who" };
 
-export function HnShell({ active, hero, children, segments, segmentLabel = "Type of organization", heroBg }: { active: Active; hero: ReactNode; children: ReactNode; segments: string[]; segmentLabel?: string; heroBg?: CSSProperties }) {
+export function HnShell({ active, hero, children, segments, segmentLabel = "Type of organization", heroBg, nav }: { active: Active; hero: ReactNode; children: ReactNode; segments: string[]; segmentLabel?: string; heroBg?: CSSProperties; nav?: ReactNode }) {
+  /* The menu row under the site header. A page can bring its own (the Clinics page does); it is used in the hero and again in the sticky copy. */
+  const menu = nav ?? (
+    <>
+      <Link href={BASE} className="hn-sticky-logo shrink-0 no-underline"><HealthcareLogo /></Link>
+      <HnMenu active={MENU_OF[active]} />
+    </>
+  );
   return (
     <div className="hs-root" style={{ minHeight: "100vh", background: "var(--white)", fontFamily: "var(--font-sans), system-ui, sans-serif" }}>
       <HnEnquiry segments={segments} segmentLabel={segmentLabel} placeholder="Tell us how you work today..." />
-      <style>{base + nav}</style>
+      <style>{base + navCss}</style>
       <HeroShell bg={heroBg ?? { background: "linear-gradient(180deg,#F1F5F7 0%,#F8FAFB 100%)" }} topbar={<Topbar darkCTA={false} light ctaColor="#2064B6" enquiry ctaLabel="Request a demo" />}>
         <div className="hn-nav">
-          <div className="hn-navin">
-            <Link href={BASE} className="shrink-0 no-underline"><HealthcareLogo /></Link>
-            <HnMenu active={MENU_OF[active]} />
-          </div>
+          <div className="hn-navin">{menu}</div>
         </div>
         {hero}
       </HeroShell>
-      <HnStickyNav active={MENU_OF[active]} />
+      <HnStickyNav>{menu}</HnStickyNav>
       {children}
       <Footer background="#1F62B3" />
     </div>
   );
 }
 
-const nav = `
+const navCss = `
   .hn-nav{position:relative;border-bottom:1px solid rgba(16,42,67,.08)}
   .hn-navin{max-width:1300px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:28px}
   .hn-menu{display:flex;align-items:center;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none}

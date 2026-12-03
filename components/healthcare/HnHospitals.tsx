@@ -118,7 +118,7 @@ export function HnHospitals() {
             </div>
           </div>
           <div className="hn-wfoot">
-            <p>Pricing depends on what you need. Request a demo and we will go through it with you.</p>
+            <p>Request a demo and we will go through it with you.</p>
             <Demo where="ways, hospitals" />
           </div>
         </div>
@@ -144,7 +144,6 @@ export function HnHospitals() {
 
       <Close
         title="Tell us how your hospital is organized, and we will show where EVOQ fits."
-        note="Pricing depends on what you need."
         where="closing, hospitals"
         extra={<a href={`${BASE}/clinics`} className="hn-clink">Run a clinic? See EVOQ for clinics</a>}
       />
