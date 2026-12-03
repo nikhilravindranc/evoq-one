@@ -34,12 +34,12 @@ const INDUSTRIES: { name: string; tag: string; body: string; apps: string[]; img
 ];
 
 const FEATURED: { name: string; tag: string; body: string; href: string; img: string }[] = [
-  { name: "Healthcare", tag: "Healthcare", body: "Coordinate patient enquiries, practice operations and patient engagement with solutions tailored to healthcare providers.", href: "/solutions/healthcare", img: "/healthcare/stock/hc-cta-team.jpg" },
-  { name: "Manufacturing", tag: "Production", body: "Address operational needs across product configuration, order management, inventory and production-related processes with relevant EVOQ products.", href: "/solutions/manufacturing", img: U("1717386255773-1e3037c81788") },
-  { name: "Construction, Engineering & Real Estate", tag: "Built environment", body: "Support project delivery, engineering coordination, property enquiries and related operations with products suited to the needs of the industry.", href: "/solutions/construction-engineering-real-estate", img: U("1778074762022-c33cc42f79ae") },
-  { name: "Field Service, Facilities & Maintenance", tag: "Service", body: "Support service operations, work orders, asset maintenance and facility-related activities with relevant EVOQ products.", href: "/solutions/field-service-facilities-maintenance", img: U("1660330589827-da8ab7dd3c02") },
-  { name: "Hospitality, Travel & F&B", tag: "Hospitality", body: "Address operational needs across hospitality and related service activities with relevant EVOQ products.", href: "/solutions/hospitality-travel-food-and-beverage", img: U("1730367019960-9906d9cbbf05") },
-  { name: "Financial Services", tag: "Finance", body: "Client enquiries logged, service requests tracked, reviews and renewals scheduled, history in front of every adviser.", href: "/solutions/financial-services", img: U("1714974528737-3e6c7e4d11af") },
+  { name: "Healthcare", tag: "Healthcare", body: "For clinics, and for hospitals that run their own system. EVOQ Healthcare covers enquiries, the day's schedule, patient messages and online booking.", href: "/solutions/healthcare", img: "/healthcare/stock/hc-cta-team.jpg" },
+  { name: "Manufacturing", tag: "Production", body: "From the first enquiry and the configured quote to delivery and the service visit after it ships, in the order a sale moves.", href: "/solutions/manufacturing", img: U("1717386255773-1e3037c81788") },
+  { name: "Construction, Engineering & Real Estate", tag: "Built environment", body: "For contractors, engineering firms, real estate agencies, developers and property operations.", href: "/solutions/construction-engineering-real-estate", img: U("1778074762022-c33cc42f79ae") },
+  { name: "Field Service, Facilities & Maintenance", tag: "Service", body: "For field service teams, facilities managers and maintenance teams, from the logged request to the visit and the service history by asset.", href: "/solutions/field-service-facilities-maintenance", img: U("1660330589827-da8ab7dd3c02") },
+  { name: "Hospitality, Travel & F&B", tag: "Hospitality", body: "For hotels, restaurants and travel operators, from the reservation and the guest request to the return visit.", href: "/solutions/hospitality-travel-food-and-beverage", img: U("1730367019960-9906d9cbbf05") },
+  { name: "Financial Services", tag: "Finance", body: "For banks and lenders, insurers and brokers, and wealth managers and advisers, from the client enquiry to the follow up.", href: "/solutions/financial-services", img: U("1714974528737-3e6c7e4d11af") },
 ];
 
 const ALL: { name: string; tag: string; body: string; img: string; href?: string }[] = [...FEATURED, ...INDUSTRIES];

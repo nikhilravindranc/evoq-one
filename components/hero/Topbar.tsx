@@ -153,7 +153,7 @@ const SOLUTIONS: {
 }[] = [
   {
     name: "Healthcare",
-    sub: "Connected care workflows",
+    sub: "For clinics and hospitals",
     href: "/solutions/healthcare",
     children: [
       { name: "For clinics", href: "/solutions/healthcare/clinics" },

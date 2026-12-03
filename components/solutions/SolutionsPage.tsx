@@ -45,18 +45,18 @@ const BRAND: Record<string, { fg: string; deep: string; tint: string }> = {
 
 type Industry = { name: string; short: string; icon: string; body: string; link: string; href: string; img: string };
 const INDUSTRIES: Industry[] = [
-  { name: "Healthcare", short: "Healthcare", icon: "heart", body: "Coordinate patient enquiries, practice operations and patient engagement with solutions tailored to healthcare providers.", link: "Explore healthcare", href: "/solutions/healthcare", img: "/healthcare/stock/hc-cta-team.jpg" },
-  { name: "Manufacturing", short: "Manufacturing", icon: "gear", body: "Address operational needs across product configuration, order management, inventory and production-related processes with relevant EVOQ products.", link: "Explore manufacturing", href: "/solutions/manufacturing", img: U("1717386255773-1e3037c81788") },
-  { name: "Construction, Engineering & Real Estate", short: "Construction", icon: "building", body: "Support project delivery, engineering coordination, property enquiries and related operations with products suited to the needs of the industry.", link: "Explore construction", href: "/solutions/construction-engineering-real-estate", img: U("1778074762022-c33cc42f79ae") },
-  { name: "Field Service, Facilities & Maintenance", short: "Field service", icon: "wrench", body: "Support service operations, work orders, asset maintenance and facility-related activities with relevant EVOQ products.", link: "Explore field service", href: "/solutions/field-service-facilities-maintenance", img: U("1660330589827-da8ab7dd3c02") },
-  { name: "Hospitality, Travel & F&B", short: "Hospitality", icon: "hotel", body: "Address operational needs across hospitality and related service activities with relevant EVOQ products.", link: "Explore hospitality", href: "/solutions/hospitality-travel-food-and-beverage", img: U("1730367019960-9906d9cbbf05") },
-  { name: "Financial Services", short: "Financial services", icon: "bank", body: "Organize client relationships, manage follow-ups, coordinate communications and handle ongoing client service requests.", link: "Explore financial services", href: "/solutions/financial-services", img: U("1714974528737-3e6c7e4d11af") },
+  { name: "Healthcare", short: "Healthcare", icon: "heart", body: "For clinics, and for hospitals that run their own system. EVOQ Healthcare covers enquiries, the day's schedule, patient messages and online booking.", link: "Explore healthcare", href: "/solutions/healthcare", img: "/healthcare/stock/hc-cta-team.jpg" },
+  { name: "Manufacturing", short: "Manufacturing", icon: "gear", body: "From the first enquiry and the configured quote to delivery and the service visit after it ships, in the order a sale moves.", link: "Explore manufacturing", href: "/solutions/manufacturing", img: U("1717386255773-1e3037c81788") },
+  { name: "Construction, Engineering & Real Estate", short: "Construction", icon: "building", body: "For contractors, engineering firms, real estate agencies, developers and property operations.", link: "Explore construction", href: "/solutions/construction-engineering-real-estate", img: U("1778074762022-c33cc42f79ae") },
+  { name: "Field Service, Facilities & Maintenance", short: "Field service", icon: "wrench", body: "For field service teams, facilities managers and maintenance teams, from the logged request to the visit and the service history by asset.", link: "Explore field service", href: "/solutions/field-service-facilities-maintenance", img: U("1660330589827-da8ab7dd3c02") },
+  { name: "Hospitality, Travel & F&B", short: "Hospitality", icon: "hotel", body: "For hotels, restaurants and travel operators, from the reservation and the guest request to the return visit.", link: "Explore hospitality", href: "/solutions/hospitality-travel-food-and-beverage", img: U("1730367019960-9906d9cbbf05") },
+  { name: "Financial Services", short: "Financial services", icon: "bank", body: "For banks and lenders, insurers and brokers, and wealth managers and advisers, from the client enquiry to the follow up.", link: "Explore financial services", href: "/solutions/financial-services", img: U("1714974528737-3e6c7e4d11af") },
 ];
 
 /* Routes: /solutions/healthcare/clinics and /solutions/healthcare/hospitals. */
 const HEALTHCARE: { name: string; body: string; link?: string; href?: string }[] = [
   { name: "For clinics", body: "Appointments, enquiries, patient records and follow ups for the way your clinic works, from a solo practice to a group of clinics.", link: "Explore for clinics", href: "/solutions/healthcare/clinics" },
-  { name: "For hospitals", body: "Referral and scheduling tools that work beside the system a hospital already runs. For hospitals, diagnostic centres and multi location groups.", link: "Explore for hospitals", href: "/solutions/healthcare/hospitals" },
+  { name: "For hospitals", body: "Referral and scheduling tools that work beside the system a hospital runs. For hospitals, diagnostic centres and multi location groups.", link: "Explore for hospitals", href: "/solutions/healthcare/hospitals" },
 ];
 
 const APPS: [string, string][] = [

@@ -14,9 +14,9 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] as Easing },
 });
 
-/* One industry solution at a time, each in its own palette: the apps it includes on the left, and on the right
-   the apps lining up and filling a board together (SolutionApps). The visual moves the tabs on as each loop
-   ends, until the visitor picks a tab. Data and copy live in solutionsData.ts. */
+/* One industry solution at a time, each in its own page palette. On the left: the page's title, the types of business it opens with and some of its
+   solutions, each with the app behind it. On the right: an app screen for that industry (SolutionScreens), or the apps by team for "All industries"
+   (SolutionApps). The visual moves the tabs on as each loop ends, until the visitor picks a tab. Data and copy live in solutionsData.ts. */
 
 /* Smallest width at which each tab label wraps to two lines at most (measured at 14px, weight 600, plus padding). */
 const TAB_W: Record<string, number> = { healthcare: 103, manufacturing: 127, "field-service": 181, hospitality: 113, finance: 88, construction: 190, all: 96 };
@@ -63,11 +63,10 @@ export function SectionSolutions() {
           <motion.div className="evoq-section-head sol-head" {...fadeUp(0)}>
             <Eyebrow>Solutions</Eyebrow>
             <h2 className="evoq-h2">
-              Industry solutions, built from <span className="accent">the apps your teams use.</span>
+              Industry solutions, <span className="accent">chosen by the type of business you run.</span>
             </h2>
             <p className="evoq-sub sol-sub">
-              Each solution combines EVOQ apps around how that industry works. Choose yours to see which
-              apps are included and what each covers.
+              Pick an industry to see the types of business it covers, and the work EVOQ organizes for them on apps that work together.
             </p>
           </motion.div>
         </div>
@@ -130,20 +129,32 @@ export function SectionSolutions() {
                     ))
                   : null}
               </ul>
-              {x.key !== "all" && (
-                <div className="sa-chips">
-                  <span className="sa-chips-k">Apps in this solution</span>
-                  <div>
-                    {x.rows.map((r) => (
-                      <span key={r.app} className="sa-chip" title={r.job}><AppIcon app={r.app} size={18} />{APPS[r.app].name}</span>
-                    ))}
-                  </div>
+              {x.types.length > 0 && (
+                <p className="sol-types">
+                  <b>Types of business</b>
+                  {x.types.map((t) => <span key={t}>{t}</span>)}
+                </p>
+              )}
+              {x.solutions.length > 0 && (
+                <div className="sol-solutions">
+                  <span className="sol-k">Solutions</span>
+                  <ul>
+                    {x.solutions.map((n) => <li key={n}>{n}</li>)}
+                  </ul>
                 </div>
               )}
-              <a href={x.href} className="sol-cta" style={{ background: x.btn ?? x.color }}>
-                {x.cta}
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-              </a>
+              <div className="sol-ctas">
+                <a href={x.href} className="sol-cta" style={{ background: x.btn ?? x.color }}>
+                  {x.cta}
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                </a>
+                {x.cta2 && (
+                  <a href={x.cta2.href} className="sol-cta sol-cta2" style={{ color: x.color, boxShadow: `inset 0 0 0 1.5px ${x.color}` }}>
+                    {x.cta2.label}
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  </a>
+                )}
+              </div>
             </div>
 
             {hasScreen(x.key) ? <SolutionScreen s={x} onLoop={next} /> : <SolutionApps s={x} onLoop={next} />}

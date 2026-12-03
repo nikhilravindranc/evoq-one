@@ -5,15 +5,13 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ProductBadge } from "@/components/shared/ProductBadge";
 import { ALL_APPS, ALL_STEPS, APPS, PICK, type AppKey, type Solution } from "./solutionsData";
 
-/* The right side of the Solutions section, after Monday's "Get more done with agents".
-   Industry tabs: the solution's apps line up as cards, dock into the sidebar of an EVOQ window, and a board fills
-   app by app while EVI's panel ticks off a step for each. "All industries" shows every app by team, and EVI
-   points to where to start. Drawn on a fixed 680x500 canvas and scaled to the column; narrow columns get a
-   stacked version without the board. */
+/* The right side of the Solutions section for "All industries" (the industry tabs show an app screen, see SolutionScreens):
+   every app by team, and EVI points to where to start. Drawn on a fixed 680x500 canvas and scaled to the column;
+   narrow columns get a stacked version without the board. */
 
 const W = 680, H = 500;
 const ease = [0.22, 1, 0.36, 1] as const;
-const GREEN = "#1FA971", AMBER = "#E8A21B";
+const GREEN = "#1FA971";
 
 export function AppIcon({ app, size }: { app: AppKey; size: number }) {
   const a = APPS[app];
@@ -27,15 +25,10 @@ export function AppIcon({ app, size }: { app: AppKey; size: number }) {
   );
 }
 
-/* The beats, in seconds, for a board with `n` apps and a request of `chars` characters. */
-function beats(n: number, chars: number, all: boolean) {
-  if (all) {
-    const req = 1.9, s0 = req + chars / 30 + 0.4;
-    return { out: 0, board: 0.15, req, s0, step: 0.75, end: s0 + 3 * 0.75 + 0.2, loop: s0 + 3 * 0.75 + 3.4 };
-  }
-  const out = 1.5 + n * 0.12 + 0.9, board = out + 0.35, req = board + 0.3, s0 = req + chars / 30 + 0.4, step = 0.72;
-  const end = s0 + n * step + 0.2;
-  return { out, board, req, s0, step, end, loop: end + 2.6 };
+/* The beats, in seconds, for a request of `chars` characters. */
+function beats(chars: number) {
+  const req = 1.9, s0 = req + chars / 30 + 0.4;
+  return { out: 0, board: 0.15, req, s0, step: 0.75, end: s0 + 3 * 0.75 + 0.2, loop: s0 + 3 * 0.75 + 3.4 };
 }
 
 /* Seconds into the loop; `onLoop` runs each time it completes. Reduced motion holds the finished board. */
@@ -81,24 +74,10 @@ const Tick = ({ c = GREEN, s = 14 }: { c?: string; s?: number }) => (
 );
 const Spin = () => <span aria-hidden className="sa-spin" />;
 
-function Cell({ v, on, c }: { v: string; on: boolean; c: string }) {
-  const warn = v.startsWith("!");
-  return (
-    <motion.span
-      className="sa-cell"
-      initial={false}
-      animate={{ backgroundColor: on ? (warn ? AMBER : GREEN) : "#F0F1F5", color: on ? "#fff" : "rgba(0,0,0,0)", scale: on ? [0.86, 1.06, 1] : 1 }}
-      transition={{ duration: 0.4, ease }}
-      style={{ "--sol-c": c } as CSSProperties}
-    >
-      {warn ? v.slice(1) : v}
-    </motion.span>
-  );
-}
-
 /* EVI's panel: the request, then a step per app, then the result. */
 function Panel({ s, t, b, steps, icons, reduce }: { s: Solution; t: number; b: ReturnType<typeof beats>; steps: string[]; icons: (AppKey | null)[]; reduce: boolean }) {
-  const typedN = reduce ? s.request.length : Math.max(0, Math.min(s.request.length, Math.floor((t - b.req) * 30)));
+  const request = s.request ?? "";
+  const typedN = reduce ? request.length : Math.max(0, Math.min(request.length, Math.floor((t - b.req) * 30)));
   return (
     <div className="sa-panel">
       <div className="sa-panel-h">
@@ -108,9 +87,9 @@ function Panel({ s, t, b, steps, icons, reduce }: { s: Solution; t: number; b: R
         <span>AI agent</span>
       </div>
       <motion.div className="sa-ask" initial={false} animate={{ opacity: t >= b.req ? 1 : 0, y: t >= b.req ? 0 : 6 }} transition={{ duration: 0.35, ease }}>
-        <span>{s.request.slice(0, typedN)}{typedN < s.request.length && <i className="sa-caret" />}</span>
+        <span>{request.slice(0, typedN)}{typedN < request.length && <i className="sa-caret" />}</span>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`/characters/${s.person}.webp`} alt="" />
+        <img src={`/characters/${s.person ?? "dana"}.webp`} alt="" />
       </motion.div>
       <div className="sa-steps">
         {steps.map((st, k) => {
@@ -152,62 +131,12 @@ function Window({ s, t, b, sideApps, children }: { s: Solution; t: number; b: Re
           <div className="sa-top">
             <b>{s.place}</b>
             <span className="sa-tabs"><em style={{ borderColor: s.color, color: s.color }}>Main table</em><em>Kanban</em></span>
-            <span className="sa-count" style={{ background: s.soft, color: s.color }}>{s.key === "all" ? "13 apps" : `${s.rows.length} apps`}</span>
+            <span className="sa-count" style={{ background: s.soft, color: s.color }}>13 apps</span>
           </div>
           <div className="sa-body">{children}</div>
         </div>
       </div>
     </div>
-  );
-}
-
-function IndustryCanvas({ s, t, b, reduce }: { s: Solution; t: number; b: ReturnType<typeof beats>; reduce: boolean }) {
-  const lineup = t < b.out;
-  const active = s.rows.findIndex((_, k) => t >= b.s0 + k * b.step && t < b.s0 + (k + 1) * b.step);
-  return (
-    <Window s={s} t={t} b={b} sideApps={s.rows.map((r) => r.app)}>
-      {/* the apps line up first */}
-      <motion.div className="sa-lineup" initial={false} animate={{ opacity: lineup ? 1 : 0, scale: lineup ? 1 : 0.95 }} transition={{ duration: 0.4, ease }}>
-        {s.rows.map((r, i) => {
-          const on = t >= 0.2 + i * 0.12;
-          return (
-            <motion.div key={r.app} className="sa-card" initial={false} animate={{ opacity: on ? 1 : 0, y: on ? 0 : 18, scale: on ? 1 : 0.92 }} transition={{ duration: 0.45, ease }} style={{ background: `linear-gradient(170deg, ${s.soft}, #fff 78%)` }}>
-              <AppIcon app={r.app} size={46} />
-              <b>{APPS[r.app].name}</b>
-              <span>{r.job}</span>
-            </motion.div>
-          );
-        })}
-      </motion.div>
-
-      {/* then the board and EVI */}
-      <motion.div className="sa-work" initial={false} animate={{ opacity: t >= b.board ? 1 : 0 }} transition={{ duration: 0.4, ease }}>
-        <div className="sa-board">
-          <div className="sa-th">
-            <span>App</span>
-            {s.records.map((rec) => <span key={rec} className="sa-rec"><i style={{ background: s.soft, color: s.color }}>{rec[0]}</i>{rec}</span>)}
-          </div>
-          {s.rows.map((r, k) => {
-            const start = b.s0 + k * b.step;
-            return (
-              <motion.div key={r.app} className="sa-tr" initial={false} animate={{ opacity: t >= b.board + k * 0.05 ? 1 : 0, backgroundColor: active === k ? s.soft : "rgba(255,255,255,0)" }} transition={{ duration: 0.3 }}>
-                <span className="sa-app"><AppIcon app={r.app} size={20} /><span><b>{APPS[r.app].name}</b><em>{r.job}</em></span></span>
-                {r.cells.map((v, j) => <span key={j} className="sa-td"><Cell v={v} on={t >= start + 0.22 + j * 0.12} c={s.color} /></span>)}
-              </motion.div>
-            );
-          })}
-          {/* EVI's marker on the row being worked */}
-          {!reduce && (
-            <motion.span className="sa-marker" initial={false} animate={{ opacity: active >= 0 ? 1 : 0, top: 30 + Math.max(active, 0) * 40 + 9 }} transition={{ top: { duration: 0.45, ease }, opacity: { duration: 0.25 } }}>
-              <svg width="15" height="15" viewBox="0 0 20 20" fill="none"><path d="M3 2.5 15.5 8.8 9.8 10.3 8 16.2 3 2.5Z" fill={s.color} stroke="#fff" strokeWidth="1.3" strokeLinejoin="round" /></svg>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/characters/evi.webp" alt="" />
-            </motion.span>
-          )}
-        </div>
-        <Panel s={s} t={t} b={b} steps={s.rows.map((r) => r.step)} icons={s.rows.map((r) => r.app)} reduce={reduce} />
-      </motion.div>
-    </Window>
   );
 }
 
@@ -244,8 +173,8 @@ function AllCanvas({ s, t, b, reduce }: { s: Solution; t: number; b: ReturnType<
 
 /* Stacked version for narrow columns: the apps, then EVI's finished steps. */
 function Narrow({ s }: { s: Solution }) {
-  const apps: { app: AppKey; job?: string }[] = s.key === "all" ? ALL_APPS.flatMap((g) => g.apps.map((app) => ({ app, job: g.team }))) : s.rows;
-  const steps = s.key === "all" ? ALL_STEPS : s.rows.map((r) => r.step);
+  const apps: { app: AppKey; job?: string }[] = ALL_APPS.flatMap((g) => g.apps.map((app) => ({ app, job: g.team })));
+  const steps = ALL_STEPS;
   return (
     <div className="sa-narrow">
       <div className="sa-narrow-apps">
@@ -275,8 +204,7 @@ function Narrow({ s }: { s: Solution }) {
 }
 
 export function SolutionApps({ s, onLoop }: { s: Solution; onLoop?: () => void }) {
-  const all = s.key === "all";
-  const b = beats(s.rows.length, s.request.length, all);
+  const b = beats((s.request ?? "").length);
   const { t, reduce } = useLoop(b.loop, b.end + 0.1, onLoop);
   const { ref, w } = useFit();
   const narrow = w !== null && w < 540;
@@ -285,7 +213,7 @@ export function SolutionApps({ s, onLoop }: { s: Solution; onLoop?: () => void }
     <div ref={ref} className="sa-wrap" aria-hidden="true" style={narrow ? undefined : { height: H * scale }}>
       {narrow ? <Narrow s={s} /> : (
         <div className="sa-canvas" style={{ width: W, height: H, transform: `scale(${scale})`, ["--sol-c" as string]: s.color, ["--sol-soft" as string]: s.soft } as CSSProperties}>
-          {all ? <AllCanvas s={s} t={t} b={b} reduce={reduce} /> : <IndustryCanvas s={s} t={t} b={b} reduce={reduce} />}
+          <AllCanvas s={s} t={t} b={b} reduce={reduce} />
         </div>
       )}
     </div>

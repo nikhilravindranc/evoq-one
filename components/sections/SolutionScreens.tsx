@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { AppIcon } from "./SolutionApps";
-import { APPS, type AppKey, type Solution } from "./solutionsData";
+import type { Solution } from "./solutionsData";
 
 /* The Solutions section's right side: the screen each industry works in, so every tab looks different.
    Healthcare a clinic day calendar, manufacturing a product configurator, hospitality a room board, field service a
@@ -49,12 +48,11 @@ function Pill({ c, children, solid }: { c: string; children: string; solid?: boo
   );
 }
 
-/* A floating note that names the app behind a change. */
-function Toast({ on, app, text, style }: { on: boolean; app: AppKey; text: string; style: CSSProperties }) {
+/* A floating note that names a change. */
+function Toast({ on, text, style }: { on: boolean; text: string; style: CSSProperties }) {
   return (
     <motion.div initial={false} animate={{ opacity: on ? 1 : 0, y: on ? 0 : 10, scale: on ? 1 : 0.96 }} transition={{ duration: 0.4, ease }}
-      style={{ position: "absolute", zIndex: 4, display: "flex", alignItems: "center", gap: 8, padding: "8px 12px 8px 8px", borderRadius: 12, background: "#fff", boxShadow: "0 16px 30px -14px rgba(20,24,60,.55), 0 0 0 1px rgba(31,36,48,.06)", ...style }}>
-      <AppIcon app={app} size={20} />
+      style={{ position: "absolute", zIndex: 4, display: "flex", alignItems: "center", gap: 8, padding: "8px 12px", borderRadius: 12, background: "#fff", boxShadow: "0 16px 30px -14px rgba(20,24,60,.55), 0 0 0 1px rgba(31,36,48,.06)", ...style }}>
       <span style={tx(11.5, 700)}>{text}</span>
       <span style={{ width: 16, height: 16, borderRadius: "50%", background: GREEN, display: "grid", placeItems: "center" }}>
         <svg width="9" height="9" viewBox="0 0 16 16" fill="none"><path d="M3 8.5 6.5 12 13 4.5" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -65,13 +63,14 @@ function Toast({ on, app, text, style }: { on: boolean; app: AppKey; text: strin
 
 /* ------------------------------------------------------------------ Healthcare: the clinic's day */
 function Healthcare({ t }: { t: number }) {
-  const cols = ["Dr. Patel", "Dr. Rao", "Nurse Lee"];
+  /* Providers and patients are the sample names the EVOQ app and the Healthcare pages use (Today and Calendar). */
+  const cols = ["Dr. Patel", "Dr. Rao", "Dr. Mehta"];
   const y = (h: number) => 34 + (h - 9) * 86;
   const cw = 172, x0 = 52;
   const appts: [number, number, number, string, string, string][] = [
-    [0, 9, 0.5, "Sarah J.", "Check up", "#0F766E"], [0, 10, 1, "Lena P.", "Treatment", "#0F766E"], [0, 12, 0.5, "Marcus L.", "Review", "#0F766E"],
-    [1, 9.5, 0.5, "David W.", "Physio", "#0E8FA5"], [1, 10.5, 0.5, "Priya M.", "Consult", "#0E8FA5"],
-    [2, 9, 1, "Vaccinations", "Clinic", "#7C4DDB"], [2, 11, 0.5, "Tom B.", "Dressing", "#7C4DDB"], [2, 12, 0.5, "Ana S.", "Bloods", "#7C4DDB"],
+    [0, 9, 0.5, "Sarah Johnson", "Injectable treatment", "#2064B6"], [0, 10, 1, "Priya Menon", "Treatment review", "#2064B6"], [0, 12, 0.5, "Emily Carter", "Post-treatment", "#2064B6"],
+    [1, 9.5, 0.5, "Michael Thomas", "Follow-up", "#0E8FA5"], [1, 10.5, 0.5, "Daniel Cooper", "Treatment continuation", "#0E8FA5"],
+    [2, 9, 1, "David Wilson", "Physiotherapy session", "#5B4BD5"], [2, 11, 0.5, "Caleb Frost", "Consultation", "#5B4BD5"],
   ];
   const booked = t >= 2.2;
   const block = (c: number, h: number, d: number, n: string, s: string, col: string, extra?: ReactNode, hi?: boolean) => (
@@ -91,12 +90,12 @@ function Healthcare({ t }: { t: number }) {
         </div>
       ))}
       {appts.map(([c, h, d, n, s, col]) => (
-        <div key={n}>{block(c, h, d, n, s, col, n === "Sarah J." ? <Pill c={GREEN} solid={t >= 1}>{t >= 1 ? "Arrived" : "Due"}</Pill> : undefined)}</div>
+        <div key={n}>{block(c, h, d, n, s, col, n === "Sarah Johnson" ? <Pill c={GREEN} solid={t >= 1}>{t >= 1 ? "Arrived" : "Due"}</Pill> : undefined)}</div>
       ))}
       <motion.div initial={false} animate={{ opacity: booked ? 1 : 0, scale: booked ? 1 : 0.9, y: booked ? 0 : -8 }} transition={{ duration: 0.45, ease }} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
-        {block(1, 11.5, 0.5, "Omar K.", "Follow up", "#0E8FA5", <AppIcon app="booking-engine" size={16} />, true)}
+        {block(1, 11.5, 0.5, "Maya Okafor", "Follow-up", "#0E8FA5", undefined, true)}
       </motion.div>
-      <Toast on={t >= 3.6} app="campaigns" text="Reminder sent to Omar K." style={{ right: 16, bottom: 14 }} />
+      <Toast on={t >= 3.6} text="Reminder sent to Maya Okafor" style={{ right: 16, bottom: 14 }} />
     </div>
   );
 }
@@ -152,7 +151,7 @@ function Manufacturing({ t }: { t: number }) {
           </motion.span>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 10px", borderRadius: 10, background: "#F4F6FA" }}>
-          <AppIcon app="inventory" size={18} /><span style={tx(11, 600)}>40 in stock, ships Oct 9</span>
+          <span style={tx(11, 600)}>40 in stock, ships Oct 9</span>
         </div>
         <div style={{ marginTop: "auto", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div>
@@ -162,7 +161,7 @@ function Manufacturing({ t }: { t: number }) {
           <span style={{ padding: "9px 14px", borderRadius: 10, background: "#2563EB", ...tx(12, 700, "#fff") }}>Create quote</span>
         </div>
       </div>
-      <Toast on={quoted} app="configx" text="Quote Q118 added to Northgate's deal" style={{ left: 24, bottom: 16 }} />
+      <Toast on={quoted} text="Quote Q118 added to Northgate's deal" style={{ left: 24, bottom: 16 }} />
     </div>
   );
 }
@@ -206,8 +205,8 @@ function Hospitality({ t }: { t: number }) {
       <div style={{ display: "flex", gap: 12, marginTop: 6 }}>
         {Object.values(ST).map(([l, c]) => <span key={l} style={{ display: "flex", alignItems: "center", gap: 5, ...tx(10, 600, MUTE) }}><i style={{ width: 8, height: 8, borderRadius: 3, background: c }} />{l}</span>)}
       </div>
-      <Toast on={t >= 1.4 && t < 2.8} app="desk" text="Room 204 cleaned and ready" style={{ right: 16, bottom: 16 }} />
-      <Toast on={t >= 2.8} app="bookings" text="Elena R. checked in, Room 204" style={{ right: 16, bottom: 16 }} />
+      <Toast on={t >= 1.4 && t < 2.8} text="Room 204 cleaned and ready" style={{ right: 16, bottom: 16 }} />
+      <Toast on={t >= 2.8} text="Elena R. checked in, Room 204" style={{ right: 16, bottom: 16 }} />
     </div>
   );
 }
@@ -252,7 +251,7 @@ function FieldService({ t }: { t: number }) {
           </div>
         ))}
         <motion.div initial={false} animate={{ opacity: assigned ? 1 : 0 }} style={{ marginTop: 10, display: "flex", alignItems: "center", gap: 8, padding: "8px 10px", borderRadius: 10, background: "#F4F6FA" }}>
-          <AppIcon app="inventory" size={18} /><span style={tx(11, 600)}>Lift sensor reserved for #1044</span>
+          <span style={tx(11, 600)}>Lift sensor reserved for #1044</span>
         </motion.div>
       </div>
     </div>
@@ -261,8 +260,8 @@ function FieldService({ t }: { t: number }) {
 
 /* --------------------------------------------------------- Financial services: a client review pack */
 function Finance({ t }: { t: number }) {
-  const items: [AppKey, string, string][] = [
-    ["crm", "Client record and holdings", "CRM"], ["desk", "Open requests", "1 closed this week"], ["projects", "Review meeting", "Thursday, 10:00"], ["campaigns", "Market update", "Drafted"], ["surveys", "Last feedback", "Very satisfied"],
+  const items: [string, string][] = [
+    ["Client record and holdings", "Notes and holdings"], ["Open requests", "1 closed this week"], ["Review meeting", "Thursday, 10:00"], ["Market update", "Drafted"], ["Last feedback", "Very satisfied"],
   ];
   const done = (i: number) => t >= 1 + i * 0.7;
   const ready = t >= 1 + items.length * 0.7;
@@ -282,9 +281,8 @@ function Finance({ t }: { t: number }) {
       <div style={{ flex: "none", width: 236, borderLeft: `1px solid ${LINE}`, padding: 14, background: "#FAFBFC" }}>
         <span style={tx(11, 700, MUTE)}>Review pack</span>
         <div style={{ ...tx(15, 800), margin: "2px 0 12px" }}>Harper</div>
-        {items.map(([app, label, sub], i) => (
+        {items.map(([label, sub], i) => (
           <motion.div key={label} initial={false} animate={{ opacity: done(i) ? 1 : 0.45 }} style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 0", borderBottom: `1px solid ${LINE}` }}>
-            <AppIcon app={app} size={18} />
             <span style={{ flex: 1, display: "flex", flexDirection: "column" }}><span style={tx(11, 700)}>{label}</span><span style={tx(9.5, 500, MUTE)}>{sub}</span></span>
             <motion.span initial={false} animate={{ backgroundColor: done(i) ? GREEN : "#E1E4EC" }} style={{ width: 16, height: 16, borderRadius: "50%", display: "grid", placeItems: "center" }}>
               <svg width="9" height="9" viewBox="0 0 16 16" fill="none"><path d="M3 8.5 6.5 12 13 4.5" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -328,19 +326,19 @@ function Construction({ t }: { t: number }) {
         </div>
       ))}
       <motion.span initial={false} animate={{ backgroundColor: passed ? GREEN : "#fff", borderColor: passed ? GREEN : "#B4533C" }} style={{ position: "absolute", left: x0 + 5 * cw - 7, top: 52 + 46, width: 14, height: 14, border: "2px solid", transform: "rotate(45deg)", borderRadius: 3 }} />
-      <Toast on={passed} app="projects" text="Tower B framing inspection passed" style={{ left: 30, bottom: 16 }} />
-      <Toast on={t >= 5} app="inventory" text="Steel for Riverside delivered" style={{ right: 16, bottom: 16 }} />
+      <Toast on={passed} text="Tower B framing inspection passed" style={{ left: 30, bottom: 16 }} />
+      <Toast on={t >= 5} text="Steel for Riverside delivered" style={{ right: 16, bottom: 16 }} />
     </div>
   );
 }
 
-const SCREENS: Record<string, { app: AppKey; view: string; draw: (p: { t: number }) => ReactNode }> = {
-  healthcare: { app: "practice", view: "Day view", draw: Healthcare },
-  manufacturing: { app: "configx", view: "Configure product", draw: Manufacturing },
-  hospitality: { app: "bookings", view: "Room board", draw: Hospitality },
-  "field-service": { app: "serviceops", view: "Dispatch", draw: FieldService },
-  finance: { app: "crm", view: "Client reviews", draw: Finance },
-  construction: { app: "projects", view: "Site timeline", draw: Construction },
+const SCREENS: Record<string, { view: string; draw: (p: { t: number }) => ReactNode }> = {
+  healthcare: { view: "Day view", draw: Healthcare },
+  manufacturing: { view: "Configure product", draw: Manufacturing },
+  hospitality: { view: "Room board", draw: Hospitality },
+  "field-service": { view: "Dispatch", draw: FieldService },
+  finance: { view: "Client reviews", draw: Finance },
+  construction: { view: "Site timeline", draw: Construction },
 };
 export const hasScreen = (key: string) => key in SCREENS;
 
@@ -365,17 +363,11 @@ export function SolutionScreen({ s, onLoop }: { s: Solution; onLoop?: () => void
             <div className="sa-side">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/symbol-color.png" alt="" className="sa-logo" />
-              {s.rows.map((r) => (
-                <span key={r.app} style={{ opacity: r.app === sc.app ? 1 : 0.55, borderRadius: 8, boxShadow: r.app === sc.app ? `0 0 0 2px ${s.color}` : "none" }}>
-                  <AppIcon app={r.app} size={24} />
-                </span>
-              ))}
             </div>
             <div className="sa-main">
               <div className="sa-top">
                 <b>{s.place}</b>
                 <span className="sa-tabs"><em style={{ borderColor: s.color, color: s.color }}>{sc.view}</em></span>
-                <span className="sa-count" style={{ display: "inline-flex", alignItems: "center", gap: 6, background: s.soft, color: s.color }}><AppIcon app={sc.app} size={14} />{APPS[sc.app].name}</span>
               </div>
               <div className="sa-body"><Draw t={t} /></div>
             </div>

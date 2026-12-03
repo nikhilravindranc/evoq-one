@@ -1,6 +1,7 @@
-/* Home Solutions section: the EVOQ apps in each industry solution, and the sample board each one fills.
-   App lists follow each industry's own solution page. Names, records and statuses are sample data.
-   Voice rules: no dashes or hyphens, no "one", no unsupported claims. */
+/* Home Solutions section: one tab for each industry solution page. A tab shows the page's own title, the types of business the page
+   opens with, and some of its solutions, each with the app behind it. Every name here is read from that page's data (components/healthcare,
+   manufacturing, construction, field-service, hospitality and finance), so change the page first and then this file.
+   "All industries" still shows the apps by team. Voice rules: no dashes or hyphens, no "one", no unsupported claims. */
 
 export type AppKey =
   | "crm" | "campaigns" | "configx" | "serviceops" | "projects" | "desk" | "hrms" | "skillberry"
@@ -28,136 +29,95 @@ export const APPS: Record<AppKey, { name: string; badge?: string; glyph?: string
   loyalty: { name: "Loyalty", glyph: "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z", tint: "#D9468F" },
 };
 
-/* A board row: the app, what it covers, the status it leaves on each record ("!" marks one that still needs
-   a person), and the step EVI reports for it. */
-export type AppRow = { app: AppKey; job: string; cells: [string, string, string]; step: string };
-
 export type Solution = {
   key: string; tab: string; name: string;
   lead: string; accent: string; desc: string;
+  /* the types of business the page opens with */
+  types: string[];
   href: string; cta: string;
+  /* a second page button, for Healthcare (clinics and hospitals) */
+  cta2?: { label: string; href: string };
   color: string; soft: string; btn?: string;
-  place: string; records: [string, string, string];
-  person: string; request: string; done: string;
-  rows: AppRow[];
+  place: string;
+  /* the EVI board is drawn for "All industries" only; the industries show an app screen */
+  records?: [string, string, string];
+  person?: string; request?: string; done?: string;
+  /* some of the page's own solution names */
+  solutions: string[];
 };
 
+/* Tab order follows the footer, the site menu and /solutions. */
 export const SOLUTIONS: Solution[] = [
   {
     key: "healthcare", tab: "Healthcare", name: "Healthcare",
-    lead: "Referrals, visits and follow ups. ", accent: "Seven apps share the patient journey.",
-    desc: "Each app takes a part of the journey, from the first referral to the return visit. Start with the apps your practice needs and add the others when you are ready.",
-    href: "/solutions/healthcare", cta: "Explore healthcare",
-    color: "#0F766E", soft: "#DDF5F0",
-    place: "Brightwell Clinic · Friday", records: ["Sarah J.", "Omar K.", "Lena P."],
-    person: "mia", request: "Get Friday's patients ready", done: "Ready for your review",
-    rows: [
-      { app: "crm", job: "Referrals", cells: ["Referred", "Referred", "Enquiry"], step: "Referrals checked" },
-      { app: "booking-engine", job: "Appointments", cells: ["Fri 10:00", "Fri 11:30", "Fri 14:00"], step: "Slots confirmed" },
-      { app: "practice", job: "Visits and notes", cells: ["Notes ready", "Notes ready", "!Intake due"], step: "Notes prepared" },
-      { app: "campaigns", job: "Reminders", cells: ["Drafted", "Drafted", "Drafted"], step: "Reminders drafted" },
-      { app: "surveys", job: "Feedback", cells: ["Queued", "Queued", "Queued"], step: "Surveys queued" },
-      { app: "loyalty", job: "Return visits", cells: ["6 visits", "2 visits", "New"], step: "Visits counted" },
-      { app: "billing", job: "Invoices", cells: ["Paid", "Drafted", "!Claim due"], step: "Invoices drafted" },
-    ],
+    lead: "Appointments booked, the day organized, ", accent: "patients kept coming back.",
+    desc: "For clinics, and for hospitals that run their own system. EVOQ Healthcare covers enquiries, the day's schedule, patient messages and online booking.",
+    types: ["Clinics", "Dental", "Aesthetics and wellness", "Multi specialty clinics", "Hospitals", "Diagnostic centres", "Multi location groups"],
+    href: "/solutions/healthcare/clinics", cta: "For clinics", cta2: { label: "For hospitals", href: "/solutions/healthcare/hospitals" },
+    color: "#2064B6", soft: "#E8F1FB",
+    place: "Brightwell Clinic · Friday",
+    solutions: ["Patient Relationships", "Practice Operations", "Patient Engagement", "Patient Access & Payments"],
   },
   {
     key: "manufacturing", tab: "Manufacturing", name: "Manufacturing",
-    lead: "Quotes, orders, stock and service. ", accent: "Each team works in its own app.",
-    desc: "Sales, planning, the warehouse and service each have an app for their stage of the order, from the first enquiry to the service visit after installation.",
+    lead: "Consistent quotes, clear delivery commitments, ", accent: "service that follows the product.",
+    desc: "From the first enquiry and the configured quote to delivery and the service visit after it ships, in the order a sale moves.",
+    types: ["Industrial manufacturing", "Equipment manufacturers", "Fabrication and metalworking companies", "Electrical and electronics manufacturers"],
     href: "/solutions/manufacturing", cta: "Explore manufacturing",
-    color: "#2563EB", soft: "#DBEAFE",
-    place: "Orders · October", records: ["Northgate", "Bluepeak", "Alder"],
-    person: "marcus", request: "Where do this month's orders stand?", done: "Ready for your review",
-    rows: [
-      { app: "crm", job: "Enquiries", cells: ["Won", "Won", "!Open"], step: "Deals checked" },
-      { app: "configx", job: "Quotes", cells: ["Q118", "Q121", "!Draft"], step: "Quotes matched" },
-      { app: "inventory", job: "Stock", cells: ["Reserved", "Reserved", "!Low stock"], step: "Stock reserved" },
-      { app: "projects", job: "Delivery", cells: ["Oct 9", "Oct 14", "Oct 20"], step: "Deliveries planned" },
-      { app: "serviceops", job: "Service visits", cells: ["Booked", "Booked", "Planned"], step: "Visits planned" },
-      { app: "desk", job: "Support", cells: ["Clear", "!1 open", "Clear"], step: "Tickets checked" },
-      { app: "billing", job: "Invoices", cells: ["Invoiced", "Paid", "Drafted"], step: "Invoices drafted" },
-    ],
-  },
-  {
-    key: "hospitality", tab: "Hospitality, Travel & F&B", name: "Hospitality, Travel & F&B",
-    lead: "Reservations, requests and repeat visits. ", accent: "An app for each part of the stay.",
-    desc: "Hotels, restaurants and travel operators pick the apps they need, from the reservation and guest requests to the bill, the feedback and the offer for the next visit.",
-    href: "/solutions/hospitality-travel-food-and-beverage", cta: "Explore hospitality",
-    color: "#14532D", soft: "#F7F1E3",
-    place: "The Terrace · Today", records: ["Elena R.", "James O.", "Tom B."],
-    person: "sam", request: "Prepare today's arrivals", done: "Ready for your review",
-    rows: [
-      { app: "crm", job: "Guest profiles", cells: ["Returning", "New", "Returning"], step: "Profiles checked" },
-      { app: "bookings", job: "Reservations", cells: ["Room 214", "Table 8", "Suite 3"], step: "Bookings confirmed" },
-      { app: "desk", job: "Guest requests", cells: ["Noted", "!Late arrival", "Noted"], step: "Requests assigned" },
-      { app: "inventory", job: "Supplies", cells: ["Stocked", "Stocked", "!Low"], step: "Supplies checked" },
-      { app: "billing", job: "Bills", cells: ["Prepaid", "Open", "Prepaid"], step: "Bills opened" },
-      { app: "surveys", job: "Feedback", cells: ["Queued", "Queued", "Queued"], step: "Surveys queued" },
-      { app: "loyalty", job: "Rewards", cells: ["Gold", "Joined", "Silver"], step: "Rewards updated" },
-      { app: "campaigns", job: "Offers", cells: ["Drafted", "Drafted", "Drafted"], step: "Offers drafted" },
-    ],
-  },
-  {
-    key: "field-service", tab: "Field Service, Facilities & Maintenance", name: "Field Service, Facilities & Maintenance",
-    lead: "Requests, technicians, parts and invoices. ", accent: "On the same job.",
-    desc: "The request is logged in Desk, dispatched in ServiceOps, the parts come from Inventory and the invoice from Billing. Skillberry keeps technician certifications current.",
-    href: "/solutions/field-service-facilities-maintenance", cta: "Explore field service",
-    color: "#1777F0", soft: "#DBEAFE",
-    place: "Today's jobs", records: ["WO1042", "WO1043", "WO1044"],
-    person: "sam", request: "Plan today's jobs", done: "Waiting for your approval",
-    rows: [
-      { app: "desk", job: "Requests", cells: ["Leak", "Cooling", "Lift"], step: "Requests read" },
-      { app: "serviceops", job: "Dispatch", cells: ["Arjun", "Priya", "!Unassigned"], step: "Technicians matched" },
-      { app: "inventory", job: "Parts", cells: ["2 filters", "Valve", "!Order part"], step: "Parts reserved" },
-      { app: "skillberry", job: "Certifications", cells: ["Certified", "Certified", "!Renew"], step: "Certifications checked" },
-      { app: "billing", job: "Invoices", cells: ["On close", "On close", "On close"], step: "Invoices set up" },
-    ],
-  },
-  {
-    key: "finance", tab: "Financial Services", name: "Financial Services",
-    lead: "Enquiries, requests and reviews. ", accent: "Answered in turn.",
-    desc: "Advisers keep client records in CRM, service requests go through Desk, reviews are planned in Projects, and Campaigns and Surveys handle client updates and feedback.",
-    href: "/solutions/financial-services", cta: "Explore financial services",
-    color: "#1B7F8C", soft: "#E7F3EE", btn: "#0B2D4F",
-    place: "Client reviews · This week", records: ["Harper", "Orion", "Brightpath"],
-    person: "dana", request: "Get this week's client reviews ready", done: "Ready for your review",
-    rows: [
-      { app: "crm", job: "Clients", cells: ["Renewal", "New", "Active"], step: "Client records read" },
-      { app: "desk", job: "Service requests", cells: ["Closed", "!Open", "Closed"], step: "Requests checked" },
-      { app: "projects", job: "Reviews", cells: ["Thu", "Mon", "!To book"], step: "Reviews scheduled" },
-      { app: "campaigns", job: "Client updates", cells: ["Drafted", "Drafted", "Drafted"], step: "Updates drafted" },
-      { app: "surveys", job: "Feedback", cells: ["Replied", "Sent", "Replied"], step: "Feedback summarised" },
-    ],
+    color: "#1F2933", soft: "#F1F5F9",
+    place: "Orders · October",
+    solutions: ["Enquiries and customer relationships", "Configuration and quotes", "Production and delivery", "Installation and service"],
   },
   {
     key: "construction", tab: "Construction, Engineering & Real Estate", name: "Construction, Engineering & Real Estate",
-    lead: "Bids, sites, crews and invoices. ", accent: "Run from the apps each team uses.",
-    desc: "Bids are won in CRM, sites are planned in Projects, materials come from Inventory and crews from HRMS, and progress invoices go out from Billing.",
+    lead: "Enquiries followed up, projects coordinated, ", accent: "properties maintained.",
+    desc: "For contractors, engineering firms, real estate agencies, developers and property operations. Pick your type of business on the page to see its solutions.",
+    types: ["Construction companies and contractors", "Engineering firms", "Real estate agencies and brokers", "Developers and builders", "Property operations"],
     href: "/solutions/construction-engineering-real-estate", cta: "Explore construction",
     color: "#B4533C", soft: "#F6E9E3",
-    place: "Sites · This week", records: ["Tower B", "Riverside", "Elm Court"],
-    person: "marcus", request: "Where do our sites stand this week?", done: "Ready for your review",
-    rows: [
-      { app: "crm", job: "Bids", cells: ["Won", "Won", "!Bid due"], step: "Bids checked" },
-      { app: "projects", job: "Site plans", cells: ["Phase 2", "Phase 1", "Planning"], step: "Plans read" },
-      { app: "inventory", job: "Materials", cells: ["Delivered", "!Short", "Ordered"], step: "Materials checked" },
-      { app: "hrms", job: "Crews", cells: ["12 crew", "8 crew", "!Hiring"], step: "Crews counted" },
-      { app: "skillberry", job: "Safety training", cells: ["Trained", "!2 due", "Trained"], step: "Training checked" },
-      { app: "serviceops", job: "Site visits", cells: ["Tue", "Wed", "Fri"], step: "Visits booked" },
-      { app: "desk", job: "Snags", cells: ["3 open", "Clear", "Clear"], step: "Snags listed" },
-      { app: "billing", job: "Progress invoices", cells: ["Stage 2", "Stage 1", "Drafted"], step: "Invoices drafted" },
-    ],
+    place: "Sites · This week",
+    solutions: ["Project coordination", "Tender and client enquiries", "Site requests and snags", "Handover and maintenance"],
+  },
+  {
+    key: "field-service", tab: "Field Service, Facilities & Maintenance", name: "Field Service, Facilities & Maintenance",
+    lead: "Service requests logged, work assigned, ", accent: "sites and equipment maintained.",
+    desc: "For field service teams, facilities managers and maintenance teams, from the logged request to the visit and the service history by asset.",
+    types: ["Field service", "Facilities management", "Equipment and asset maintenance"],
+    href: "/solutions/field-service-facilities-maintenance", cta: "Explore field service",
+    color: "#1777F0", soft: "#DBEAFE",
+    place: "Today's jobs",
+    solutions: ["Service requests", "Online booking of service visits", "Estimate, dispatch and visit", "Invoices and payments"],
+  },
+  {
+    key: "hospitality", tab: "Hospitality, Travel & F&B", name: "Hospitality, Travel & F&B",
+    lead: "Reservations confirmed, guest requests tracked, ", accent: "returning guests recognised.",
+    desc: "For hotels, restaurants and travel operators, from the reservation and the guest request to the return visit.",
+    types: ["Hotels & resorts", "Restaurants & cafés", "Travel & tour operators"],
+    href: "/solutions/hospitality-travel-food-and-beverage", cta: "Explore hospitality",
+    color: "#064E3B", soft: "#F7F1E3",
+    place: "The Terrace · Today",
+    solutions: ["Guest relationships", "Space & appointment bookings", "Guest requests", "Property upkeep"],
+  },
+  {
+    key: "finance", tab: "Financial Services", name: "Financial Services",
+    lead: "Client enquiries answered, service requests tracked, ", accent: "relationships kept current.",
+    desc: "For banks and lenders, insurers and brokers, and wealth managers and advisers, from the client enquiry to the follow up.",
+    types: ["Banking & lending", "Insurance & brokerages", "Wealth management & financial advisory"],
+    href: "/solutions/financial-services", cta: "Explore financial services",
+    color: "#0B2D4F", soft: "#E8EEF5",
+    place: "Client reviews · This week",
+    solutions: ["Customer relationships", "Service requests", "Internal coordination", "Customer engagement"],
   },
   {
     key: "all", tab: "All industries", name: "All industries",
     lead: "Start with the apps your business needs. ", accent: "Add the rest as it grows.",
-    desc: "EVOQ has solutions for six industries. For any other business, the apps combine around how you work, and EVI can point you to where to start.",
+    desc: "EVOQ has solutions for the industries above. For any other business, the apps combine around how you work, and EVI can point you to where to start.",
+    types: [],
     href: "/industries", cta: "Explore all industries",
     color: "#4747E0", soft: "#EEEDFF",
     place: "EVOQ apps", records: ["", "", ""],
     person: "dana", request: "Which apps does a wholesale business need?", done: "Start with CRM, Inventory and Billing",
-    rows: [],
+    solutions: [],
   },
 ];
 

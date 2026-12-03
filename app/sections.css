@@ -1626,6 +1626,10 @@
   transition: color .15s ease;
 }
 .footer-col a:hover { opacity: .7; }
+/* A sub option of the link above it: indented, with a short rule, and a tighter gap to its parent. */
+.footer-col li.footer-sub { margin: -4px 0 0 2px; padding-left: 14px; border-left: 1px solid currentColor; border-left-color: rgba(255,255,255,.28); }
+.footer-ink .footer-col li.footer-sub { border-left-color: rgba(0,0,0,.22); }
+.footer-col li.footer-sub + li.footer-sub { margin-top: -4px; }
 .footer-col a:has(.footer-pic) { display: inline-flex; align-items: center; gap: 10px; }
 .footer-pic { width: 18px; height: 18px; flex-shrink: 0; opacity: .9; }
 .footer-ink .footer-pic { filter: brightness(0); }
@@ -2629,10 +2633,10 @@
 /* =================================================================
    Solutions (home) -- tabbed industries, one featured at a time
    ================================================================= */
-.s-solutions { background: #fff; padding: 110px 0; }
+.s-solutions { background: #fff; padding: 72px 0; }
 .s-solutions-inner { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 80px; }
 .sol-head { text-align: left; margin-left: 0; margin-right: 0; }
-.sol-head .evoq-eyebrow { margin: 0 0 20px; }
+.sol-head .evoq-eyebrow { margin: 0 0 14px; }
 .sol-tabs-wrap { display: flex; align-items: center; gap: 10px; margin-top: 0; }
 .sol-scroll {
   flex: 1 1 auto; min-width: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; border-radius: 34px; background: #fff;
@@ -2662,7 +2666,7 @@
 .sol-title { font-family: var(--font-display); font-size: 30px; font-weight: 600; line-height: 1.2; color: #1F2430; margin: 0; text-wrap: balance; }
 .sol-name { margin: 14px 0 0; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(31,36,48,0.5); }
 .sol-desc { margin: 14px 0 0; font-size: 16px; line-height: 1.7; color: rgba(31,36,48,0.72); }
-.sol-top { position: relative; margin-bottom: 44px; }
+.sol-top { position: relative; margin-bottom: 28px; }
 .sol-top .sol-head { margin-bottom: 0; }
 .sol-links { position: absolute; right: 0; bottom: 6px; display: flex; gap: 28px; }
 .sol-more-btn { display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; color: #4747E0; white-space: nowrap; font-size: 15px; font-weight: 600; text-decoration: none; border-bottom: 1.5px solid transparent; transition: border-color .18s ease, gap .18s ease; }
@@ -2957,8 +2961,8 @@
 
 /* Solutions tabs: equal-width row, taller tabs, every label visible; scrolls only on narrow screens */
 .sol-tabs { display: flex; gap: 4px; padding: 6px; width: auto; min-width: 100%; }
-.sol-tab { flex: 1 1 var(--tw, 110px); min-width: var(--tw, 110px); max-width: none; width: auto; min-height: 64px; padding: 12px; font-size: 14px; line-height: 1.4; }
-@media (max-width: 640px) { .sol-tab { min-height: 60px; } }
+.sol-tab { flex: 1 1 var(--tw, 110px); min-width: var(--tw, 110px); max-width: none; width: auto; min-height: 52px; padding: 9px 12px; font-size: 14px; line-height: 1.35; }
+@media (max-width: 640px) { .sol-tab { min-height: 52px; } }
 
 /* Right visual (six industries): free-floating cards on a fixed canvas, joined by thin curved arrows */
 @keyframes sxFloat { 0%, 100% { transform: translateY(0) rotate(2deg); } 50% { transform: translateY(-7px) rotate(2deg); } }
@@ -3289,6 +3293,21 @@
 .sa-chip { display: inline-flex; align-items: center; gap: 7px; padding: 4px 12px 4px 4px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px rgba(31,36,48,.1); font-size: 13px; font-weight: 600; color: #1F2430; white-space: nowrap; }
 @media (max-width: 1024px) { .sa-chips > div { justify-content: center; } .sa-chips { text-align: center; } }
 @media (max-width: 980px) { .sa-chips > div { justify-content: flex-start; } .sa-chips { text-align: left; } }
+/* Solutions tab, left column, kept short: the types of business as one line of text, some of the page's solutions as a list, then the page button(s). */
+.sol-k { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: rgba(31,36,48,.5); }
+.sol-types { margin: 16px 0 0; font-size: 13px; line-height: 1.6; color: rgba(31,36,48,.62); text-align: left; }
+.sol-types b { margin-right: 8px; font-weight: 700; color: #1F2430; }
+.sol-types span + span::before { content: "\00b7"; margin: 0 7px; color: rgba(31,36,48,.35); }
+.sol-solutions { margin-top: 18px; text-align: left; }
+.sol-solutions ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.sol-solutions li { position: relative; padding-left: 16px; font-size: 14px; font-weight: 600; line-height: 1.35; color: #1F2430; }
+.sol-solutions li::before { content: ""; position: absolute; left: 0; top: .5em; width: 7px; height: 7px; border-radius: 50%; background: var(--sol-c); }
+.sol-ctas { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: 22px; }
+.sol-ctas .sol-cta { margin-top: 0; padding: 11px 20px; }
+.sol-cta2 { background: transparent; }
+.sol-stage .sol-desc { margin-top: 10px; font-size: 15px; line-height: 1.6; }
+@media (max-width: 1024px) { .sol-types { text-align: center; } .sol-ctas { justify-content: center; } }
+@media (max-width: 980px) { .sol-types { text-align: left; } .sol-ctas { justify-content: flex-start; } }
 
 /* AI agent context, wake and connect version (SectionWorkContext): not pinned, plays once when it comes into view */
 .s-wc.s-wc3 { height: auto; }
