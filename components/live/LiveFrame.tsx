@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
    header and footer hidden so this site's header and footer are used instead. */
 
 /* Bump when the files in public/site change, so browsers do not reuse an older cached copy. */
-const EMBED_VERSION = 5;
+const EMBED_VERSION = 8;
 
 const EXISTING = new Set(["/", "/about", "/contact", "/implementation", "/integrations", "/why-evoq", "/products", "/products/ai", "/products/billing", "/products/billing/features", "/products/billing/pricing", "/products/crm", "/products/crm/features", "/products/crm/pricing", "/products/campaigns", "/products/configx", "/products/desk", "/products/hrms", "/products/hrms/features", "/products/inventory", "/products/inventory/features", "/products/inventory/pricing", "/products/projects", "/products/projects/features", "/products/serviceops", "/products/skillberry", "/products/sync", "/products/sync/features", "/products/sync/pricing", "/solutions", "/solutions/healthcare", "/privacy-policy", "/cookie-policy", "/cookie-preferences"]);
 
@@ -34,6 +34,7 @@ export function LiveFrame({ file, title, after }: { file: string; title: string;
     if (!frame) return;
     let ro: ResizeObserver | undefined;
     let timer: number | undefined;
+    let swapTimer: number | undefined;
 
     const setup = () => {
       const d = frame.contentDocument;
@@ -51,6 +52,22 @@ export function LiveFrame({ file, title, after }: { file: string; title: string;
         const h = Math.ceil(d.documentElement.getBoundingClientRect().height);
         setHeight((prev) => (Math.abs(prev - h) > 2 ? h : prev));
       };
+      /* The page hydrates its own React from the HTML, which would undo any edit made in the file. So the "EVI and agents"
+         section (public/site/evi-agents/<page>.html, built by scripts/inject-evi-agents.js) is put in place here, once the page
+         is running, in place of its old "AI in <product>" section. It is re-applied if the page puts the old one back. */
+      let fragment = "";
+      fetch("/site/evi-agents/" + file + "?v=" + EMBED_VERSION).then((r) => (r.ok ? r.text() : "")).then((t) => { fragment = t; }).catch(() => {});
+      swapTimer = window.setInterval(() => {
+        if (!fragment) return;
+        const links = Array.from(d.querySelectorAll("a")).filter((x) => /Explore EVOQ AI/.test(x.textContent || ""));
+        const old = links[0]?.closest("section");
+        if (!old || old.hasAttribute("data-evi-agents")) return;
+        const box = d.createElement("div");
+        box.innerHTML = fragment;
+        const fresh = box.firstElementChild;
+        if (fresh) old.replaceWith(fresh);
+      }, 400);
+
       ro = new ResizeObserver(measure);
       ro.observe(d.documentElement);
       measure();
@@ -86,8 +103,9 @@ export function LiveFrame({ file, title, after }: { file: string; title: string;
       window.clearInterval(poll);
       ro?.disconnect();
       if (timer) window.clearInterval(timer);
+      if (swapTimer) window.clearInterval(swapTimer);
     };
-  }, [router]);
+  }, [router, file]);
 
   return (
     <>

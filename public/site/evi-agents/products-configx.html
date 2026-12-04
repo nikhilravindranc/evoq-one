@@ -1,0 +1,56 @@
+<section class="eva eva-digest" data-evi-agents="1">
+<style>
+@keyframes eva-a{0%,4%{opacity:0;transform:translateY(10px)}10%,94%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes eva-b{0%,16%{opacity:0;transform:translateY(10px)}24%,94%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes eva-c{0%,34%{opacity:0;transform:translateY(12px)}44%,94%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes eva-press{0%,62%{transform:none;box-shadow:none}66%{transform:scale(.94);box-shadow:0 0 0 5px #FFD40044}72%,100%{transform:none;box-shadow:none}}
+@keyframes eva-btnout{0%,70%{opacity:1}74%,94%{opacity:0}100%{opacity:0}}
+@keyframes eva-done{0%,72%{opacity:0;transform:translateY(6px)}78%,94%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes eva-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+.eva{position:relative;padding:72px 20px;background:radial-gradient(circle at 85% 20%,rgba(255,212,0,0.14),transparent 45%),#1C1A15;color:#FFFFFF;font-family:inherit}
+.eva *{box-sizing:border-box}
+.eva-in{max-width:1240px;margin:0 auto;display:grid;gap:36px;align-items:center}
+.eva-eye{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,0.08);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#FFD400}
+.eva-eye img{width:16px;height:16px;object-fit:contain}
+.eva h2{margin:0;font-size:clamp(28px,3.4vw,44px);line-height:1.1;letter-spacing:-.03em;font-weight:800;color:#FFFFFF}
+.eva-p{margin:16px 0 0;font-size:16.5px;line-height:1.65;color:rgba(255,255,255,0.76);max-width:54ch}
+.eva-cta{display:inline-flex;align-items:center;gap:8px;margin-top:26px;padding:13px 26px;border-radius:999px;background:#FFD400;color:#1C1A15;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 18px 36px -16px #FFD40099}
+.eva-card{background:#fff;color:#1F2430;border-radius:20px;padding:16px 18px;box-shadow:0 0 0 1px rgba(31,36,48,.08),0 40px 70px -44px rgba(0,0,0,.55);min-width:0}
+.eva-agent{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:12.5px;font-weight:700;color:#4B5563}
+.eva-agent i{width:8px;height:8px;border-radius:50%;background:#1FA971;animation:eva-pulse 1.4s ease-in-out infinite}
+.eva-agent b{color:#1F2430}
+.eva-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.eva-list li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#F6F6FB;font-size:13.5px;font-weight:600}
+.eva-list li small{display:block;font-size:11.5px;font-weight:500;color:#6B7280}
+.eva-list li span:first-child{flex:1;min-width:0}
+.eva-tag{padding:2px 9px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px rgba(31,36,48,.12);font-size:11px;font-weight:700;color:#4B5563;white-space:nowrap}
+.eva-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 10px}
+.eva-stats div{padding:9px 11px;border-radius:12px;background:#F6F6FB}
+.eva-stats b{display:block;font-size:20px;line-height:1;font-weight:800;color:#1C1A15}
+.eva-stats span{display:block;margin-top:4px;font-size:11px;color:#6B7280;line-height:1.25}
+.eva-plan{margin-top:12px;padding:14px 16px;border-radius:16px;background:#fff;box-shadow:0 0 0 1.5px #1C1A1566,0 24px 40px -30px rgba(0,0,0,.5)}
+.eva-plan-h{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#4B5563}
+.eva-plan-h img{width:16px;height:16px;object-fit:contain}
+.eva-plan-h em{margin-left:auto;font-style:normal;padding:2px 9px;border-radius:999px;background:#FDEFD3;color:#9A5B06;font-size:10.5px;letter-spacing:0}
+.eva-plan h3{margin:8px 0 2px;font-size:15px;font-weight:800;color:#12131A}
+.eva-plan p{margin:0 0 8px;font-size:12.5px;color:#6B7280}
+.eva-plan ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.eva-plan li{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:#1F2430}
+.eva-plan li:before{content:"";flex:none;width:15px;height:15px;margin-top:1px;border-radius:5px;background:#1C1A15 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.4l2.6 2.6L12 5.6' fill='none' stroke='%23FFD400' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat}
+.eva-foot{position:relative;margin-top:12px;min-height:34px}
+.eva-btns{position:absolute;right:0;top:0;display:flex;gap:6px;animation:eva-btnout 14s infinite}
+.eva-btns span{padding:7px 14px;border-radius:999px;font-size:12px;font-weight:700;color:#6B7280}
+.eva-btns .go{background:#1C1A15;color:#FFD400;animation:eva-press 14s infinite}
+.eva-done{position:absolute;inset:0;display:flex;align-items:center;padding:0 12px;border-radius:12px;background:#22A05A;color:#fff;font-size:12.5px;font-weight:700;opacity:0;animation:eva-done 14s infinite}
+.eva .a1{animation:eva-a 14s infinite}.eva .a2{animation:eva-b 14s infinite}.eva .a3{animation:eva-c 14s infinite}
+.eva-note{margin:10px 0 0;text-align:center;font-size:11px;color:rgba(255,255,255,.6)}
+.eva-flow{display:grid;gap:16px}.eva-left{display:grid;gap:14px}
+.eva-sig{padding:14px 16px;border-radius:16px;background:#fff;color:#1F2430;font-size:14.5px;font-weight:600;line-height:1.4;box-shadow:0 0 0 1px rgba(31,36,48,.08)}
+.eva-ctx{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,0.76)}
+.eva-ctx b{padding:5px 12px;border-radius:999px;background:rgba(255,255,255,0.08);font-size:12.5px;letter-spacing:0;text-transform:none;color:#fff}
+@media(min-width:960px){.eva-split .eva-in,.eva-digest .eva-in{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px}.eva-flow-w .eva-in{grid-template-columns:1fr}.eva-flow-w .eva-head{max-width:760px}.eva-flow{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}.eva-flow .eva-plan{margin-top:0}}
+@media(max-width:640px){.eva{padding:52px 16px}.eva-stats{grid-template-columns:1fr 1fr 1fr}.eva-btns span{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){.eva *{animation:none !important}.eva .a1,.eva .a2,.eva .a3{opacity:1}.eva-btns{display:none}.eva-done{opacity:1}}
+</style><div class="eva-in"><div class="eva-head"><p class="eva-eye"><img src="images/ai-evi-symbol.png" alt=""/>EVI and agents in ConfigX</p><h2>EVI and agents keep every configuration valid and priced right.</h2><p class="eva-p">A background agent checks each configuration against your compatibility and pricing rules. EVI explains any conflict, proposes the fix and prepares the quote. You approve before it reaches the customer.</p><a class="eva-cta" href="products-ai.html">Explore EVI and agents<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div><div class="eva-card"><div class="a1"><p class="eva-agent"><i></i><b>Configuration Validator</b> · Background · on every save</p><div class="eva-stats"><div><b>24</b><span>configurations checked</span></div><div><b>2</b><span>conflicts found</span></div><div><b>1</b><span>price below floor</span></div></div></div><ul class="eva-list a2"><li><span>Motor 5 kW + Frame A<small>Not compatible</small></span><span class="eva-tag">Conflict</span></li><li><span>Quote Q-2204<small>Margin 18%, floor is 22%</small></span><span class="eva-tag">Price</span></li><li><span>Drive unit D2<small>Compatible</small></span><span class="eva-tag">OK</span></li></ul><div class="eva-plan a3"><div class="eva-plan-h"><img src="images/ai-evi-symbol.png" alt=""/>EVI plan<em>Financial</em></div>
+<h3>Fix the configuration and prepare quote Q-2204</h3><p>Margin returns to 23%</p><ul><li>Swap Frame A for Frame B</li><li>Apply the standard discount rule</li><li>Prepare the quote for review</li></ul>
+<div class="eva-foot"><div class="eva-btns"><span>Dismiss</span><span>Edit</span><span class="go">Approve &amp; execute</span></div><div class="eva-done">Quote prepared · logged · Undo available</div></div></div></div><p class="eva-note">Sample data, shown for illustration.</p></div></div></section>
