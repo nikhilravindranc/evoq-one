@@ -233,9 +233,9 @@ export function SpaceFeatures() {
             ))}
 
             <section id="ai" className="sf-ai">
-              <span className="sr-label">EVI and booking plans</span>
+              <span className="sr-label">EVI, agents and booking plans</span>
               <h2 className="sr-h2" style={{ marginTop: 14 }}>What each assistant helps with, what it uses and where a person decides.</h2>
-              <p className="sr-lead">EVI helps visitors and operators find information and prepare work. Any change to a reservation that EVI prepares waits for explicit human approval.</p>
+              <p className="sr-lead">EVI helps visitors and operators find information and prepare work. Background agents, such as Room Conflict Monitor, watch your bookings and bring exceptions to the same step. Any change to a reservation that EVI or an agent prepares waits for explicit human approval.</p>
               <div className="sf-cast">
                 <div><span className="sf-tile big"><img src="/ai/evi-symbol.png" alt="" width={72} height={72} loading="lazy" /></span><span><b>EVI</b><small>The assistant. Answers from your bookings and helps visitors and your team.</small></span></div>
                 <div><span className="sf-tile big"><img src="/ai/evi-symbol.png" alt="" width={72} height={72} loading="lazy" /></span><span><b>Booking Plan</b><small>Prepared by EVI for appointments, visits and schedules. A person approves every change.</small></span></div>

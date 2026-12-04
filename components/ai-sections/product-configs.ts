@@ -27,7 +27,7 @@ export const crmAI: ProductAIConfig = {
     action: "New deal",
     layout: "board",
     columns: [
-      { name: "Lead", dot: "#8A94A6", items: [{ title: "Acme Corp.", meta: "$24k" }, { title: "Summit Labs", meta: "$18k" }] },
+      { name: "Lead", dot: "#8A94A6", items: [{ title: "Meridian Foods Inc.", meta: "$24k" }, { title: "Summit Labs", meta: "$18k" }] },
       { name: "Qualified", dot: "#2F6BFF", items: [{ title: "Beta Inc.", meta: "$52k", tag: "9 days idle", flag: true }, { title: "Orion Foods", meta: "$31k" }] },
       { name: "Proposal", dot: "#7A5AF8", items: [{ title: "Northgate Logistics", meta: "$74k", tag: "12 days idle", flag: true }, { title: "Halo Health", meta: "$27k" }] },
       { name: "Negotiation", dot: "#0E9F6E", items: [{ title: "Vertex Retail", meta: "$41k", tag: "8 days idle", flag: true }, { title: "Kite Energy", meta: "$63k" }] },
@@ -118,7 +118,7 @@ export const deskAI: ProductAIConfig = {
     action: "New ticket",
     layout: "board",
     columns: [
-      { name: "New", dot: "#2F6BFF", items: [{ title: "Login failure", meta: "Orion Foods", tag: "Urgent", flag: true }, { title: "Invoice question", meta: "Acme Corp." }] },
+      { name: "New", dot: "#2F6BFF", items: [{ title: "Login failure", meta: "Orion Foods", tag: "Urgent", flag: true }, { title: "Invoice question", meta: "Meridian Foods Inc." }] },
       { name: "Open", dot: "#7A5AF8", items: [{ title: "Report export", meta: "Beta Inc.", tag: "2h to SLA", flag: true }, { title: "User access", meta: "Summit Labs" }] },
       { name: "Pending", dot: "#F59E0B", items: [{ title: "Data import", meta: "Kite Energy" }, { title: "API key", meta: "Vertex Retail" }] },
       { name: "Resolved", dot: "#0E9F6E", items: [{ title: "Password reset", meta: "Today" }, { title: "Billing address", meta: "Today" }] },
@@ -202,7 +202,7 @@ export const billingAI: ProductAIConfig = {
     action: "New invoice",
     layout: "list",
     rows: [
-      { title: "INV-2041 Acme Corp.", meta: "Due Sept 12", value: "$12,400", tag: "14 days overdue", flag: true },
+      { title: "INV-2041 Meridian Foods Inc.", meta: "Due Sept 12", value: "$12,400", tag: "14 days overdue", flag: true },
       { title: "INV-2044 Northgate Logistics", meta: "Due Sept 18", value: "$38,900", tag: "8 days overdue", flag: true },
       { title: "INV-2046 Beta Inc.", meta: "Due Sept 30", value: "$9,750", tag: "Due soon" },
       { title: "INV-2049 Halo Health", meta: "Due Oct 04", value: "$21,600", tag: "Sent" },
@@ -213,13 +213,13 @@ export const billingAI: ProductAIConfig = {
   scenes: [
     {
       question: "Which invoices are overdue?",
-      answer: "**7 invoices** are overdue, worth **$96,350**. Northgate Logistics and Acme Corp. are the largest.",
+      answer: "**7 invoices** are overdue, worth **$96,350**. Northgate Logistics and Meridian Foods Inc. are the largest.",
       agent: "Invoice Collection",
       steps: [{ text: "7 invoices reviewed", done: true }, { text: "7 reminders drafted", done: true }, { text: "2 need your approval", done: false }],
       placeholder: "Ask EVI about an invoice…",
     },
     {
-      question: "Prepare a reminder for Acme Corp.",
+      question: "Prepare a reminder for Meridian Foods Inc.",
       answer: "**Draft ready:** a friendly reminder for INV-2041 with the payment link and the account contact.",
       agent: "Invoice Collection",
       steps: [{ text: "Payment history checked", done: true }, { text: "Reminder drafted", done: true }, { text: "Awaiting your approval", done: false }],

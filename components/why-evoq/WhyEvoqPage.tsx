@@ -191,7 +191,7 @@ export function WhyEvoqPage() {
               </div>
               <div>
                 <div style={{ fontFamily: "var(--font-display)", fontSize: 12, fontWeight: 700, color: "#1F2430" }}>Deal Won · CRM</div>
-                <div style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "#5F6B7A" }}>Acme Corp</div>
+                <div style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "#5F6B7A" }}>Meridian Foods</div>
               </div>
             </div>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>

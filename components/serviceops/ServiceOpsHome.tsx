@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
+import { ServiceOpsEviAgents } from "./ServiceOpsEviAgents";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ProductBadge } from "@/components/shared/ProductBadge";
@@ -509,8 +510,8 @@ function Lifecycle() {
 type Tile = { kind: "app" | "face" | "icon" | "logo" | "empty"; v?: string; label?: string; ic?: ReactNode };
 const T = (kind: Tile["kind"], v?: string, label?: string, ic?: ReactNode): Tile => ({ kind, v, label, ic });
 const TILES: Tile[] = [
-  T("empty"), T("icon", "", "Accounting", Ic.receipt), T("empty"), T("empty"), T("app", "crm", "EVOQ CRM"), T("face", "", "Dispatch Recovery"), T("empty"), T("icon", "", "Payments", Ic.card), T("face", "", "Quote Follow-up"), T("empty"), T("app", "sync", "EVOQ Sync"), T("empty"),
-  T("empty"), T("empty"), T("app", "desk", "EVOQ Desk"), T("icon", "", "Email and messaging", Ic.chat), T("logo", "", "ServiceOps"), T("face", "", "EVI"), T("icon", "", "CRM and communication", Ic.users), T("face", "", "Invoice Collection"), T("empty"), T("empty"), T("app", "billing", "EVOQ Billing"), T("face", "coaching-agent", "Coaching Agent"),
+  T("empty"), T("icon", "", "Accounting", Ic.receipt), T("empty"), T("empty"), T("app", "crm", "EVOQ CRM"), T("empty"), T("empty"), T("icon", "", "Payments", Ic.card), T("empty"), T("empty"), T("app", "sync", "EVOQ Sync"), T("empty"),
+  T("empty"), T("empty"), T("app", "desk", "EVOQ Desk"), T("icon", "", "Email and messaging", Ic.chat), T("logo", "", "ServiceOps"), T("empty"), T("icon", "", "CRM and communication", Ic.users), T("empty"), T("empty"), T("empty"), T("app", "billing", "EVOQ Billing"), T("empty"),
   T("empty"), T("empty"), T("empty"), T("app", "inventory", "EVOQ Inventory"), T("empty"), T("empty"), T("icon", "", "ERP and inventory", Ic.box), T("empty"), T("empty"), T("empty"), T("icon", "", "Your other systems", Ic.link), T("empty"),
 ];
 
@@ -519,9 +520,9 @@ function Connect() {
     <section className="v2-sec v2-out ct-sec">
       <div className="v2-in">
         <div className="ct-head" data-rv>
-          <Label>Integrations and EVI</Label>
-          <h2 className="ct-h"><span>Connect your systems.</span> <span>Let EVI prepare the work.</span></h2>
-          <p>ServiceOps shows your connected systems in its Integrations area and works alongside EVOQ applications. EVI answers questions about the records your role can open, and prepares work for a person to review, approve or dismiss.</p>
+          <Label>Integrations</Label>
+          <h2 className="ct-h"><span>Connect your systems.</span> <span>Keep your work in one place.</span></h2>
+          <p>ServiceOps shows your connected systems in its Integrations area and works alongside EVOQ applications, so requests, work orders and invoices stay in step with the tools your team already uses.</p>
         </div>
         <div className="tg" data-rv>
           {TILES.map((t, n) => (
@@ -537,7 +538,6 @@ function Connect() {
         <ul className="ct-legend" data-rv>
           <li><b>Your systems</b>Accounting, CRM, messaging, payments and ERP, where supported integrations exist.</li>
           <li><b>EVOQ applications</b>CRM, Desk, Inventory, Billing and Sync, when you want the rest of the company on the same footing.</li>
-          <li><b>EVI</b>Drafts and findings support review. Your team decides what to send, approve or change.</li>
         </ul>
       </div>
     </section>
@@ -584,6 +584,7 @@ export function ServiceOpsHome() {
       <Field />
       <Delight />
       <Lifecycle />
+      <ServiceOpsEviAgents />
       <Connect />
       <Closing />
     </ServiceOpsShell>

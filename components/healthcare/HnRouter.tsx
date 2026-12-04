@@ -1,4 +1,5 @@
 import { HnShell } from "./HnShell";
+import { ProductAgentBlock } from "@/components/evi/ProductAgentBlock";
 import { Close } from "./HnUi";
 import { pageCss } from "./hnData";
 import { Outcomes } from "./HnRouterSections";
@@ -25,6 +26,7 @@ export function HnRouter() {
       <HnSolutionsTabs />
       <HnFeatures />
       <HnConnected />
+      <ProductAgentBlock industry="healthcare" title="Cancelled slots filled, with your team in charge." lead="Waitlist Backfill finds patients who can take a cancelled slot and drafts the invitations. Your team reviews before anything is sent." />
       <HnSecurity />
       <Close rich title="Request a demo for your clinic or hospital." body="Tell us how your practice runs today, and we will walk through it in EVOQ Healthcare." where="closing, main page" />
     </HnShell>

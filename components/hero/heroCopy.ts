@@ -9,9 +9,9 @@ export type HeroView = "overview" | HeroTab;
 export const HERO_COPY: Record<HeroView, { label: string; lead?: string; headline: string; text: string }> = {
   overview: {
     label: "EVOQ",
-    lead: "Run every team on apps",
-    headline: "built to work together.",
-    text: "EVOQ brings sales, service, operations, people and finance into connected apps. EVI prepares work from your records as plans you review and approve, and you choose how much it does on its own.",
+    lead: "Run your operations from",
+    headline: "one workspace.",
+    text: "EVI handles the work across your apps: on demand when you ask, and automatically in the background when you are busy. You review and approve only what matters.",
   },
   growth: {
     label: "Growth · CRM, Campaigns, ConfigX",

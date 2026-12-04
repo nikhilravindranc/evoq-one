@@ -137,7 +137,7 @@ export function AiModes() {
         <div data-rv="0">
           <p style={{ margin: "0 0 14px", fontSize: 12, fontWeight: 700, letterSpacing: ".2em", textTransform: "uppercase", color: LAV }}>EVOQ AI</p>
           <h2 style={{ margin: 0, fontSize: 44, lineHeight: 1.1, letterSpacing: "-.025em", fontWeight: 700, color: "#fff", fontFamily: "var(--font-display), system-ui, sans-serif" }}>AI that works across your products</h2>
-          <p style={{ margin: "20px 0 0", fontSize: 17, lineHeight: 1.75, color: "rgba(255,255,255,.75)", maxWidth: "50ch" }}>EVOQ AI brings AI into the products, systems and processes where your work happens. Ask EVI for help, assign work to EVI, or let AI work automatically.</p>
+          <p style={{ margin: "20px 0 0", fontSize: 17, lineHeight: 1.75, color: "rgba(255,255,255,.75)", maxWidth: "50ch" }}>EVOQ AI brings AI into the products, systems and processes where your work happens. Ask EVI for help, or let background agents handle routine work and bring you only what needs review.</p>
           <div role="tablist" aria-label="Ways to use EVOQ AI" style={{ marginTop: 30, display: "grid", gap: 10, maxWidth: 520 }} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
             {MODES.map(([t, d], i) => (
               <button key={t} type="button" role="tab" aria-selected={m === i} className={`ai-tab${m === i ? " on" : ""}${paused ? " hold" : ""}`} onClick={() => { setM(i); }}>

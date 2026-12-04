@@ -14,10 +14,10 @@ const I = (d: ReactNode) => (
 );
 
 const JOBS = [
-  { name: "Nudge idle proposals", line: "EVI flags proposals with no reply, and prepares the follow up for your approval.", done: "3 follow ups sent" },
-  { name: "Respond to new leads", line: "EVI shows the new leads, and scores, assigns and moves them along once you confirm.", done: "3 leads moved to Contacted" },
-  { name: "Prepare meeting briefs", line: "EVI pulls the account history, and puts the brief on the record before the call.", done: "Brief on the Northgate record" },
-  { name: "Chase renewals", line: "EVI flags renewals approaching their date, and drafts the reminder for you to approve.", done: "3 reminders sent" },
+  { by: "you", name: "Nudge idle proposals", line: "EVI flags proposals with no reply, and prepares the follow up for your approval.", done: "3 follow ups sent" },
+  { by: "agent", name: "Respond to new leads", line: "A background agent runs first, then EVI shows the new leads and assigns them once you confirm.", done: "3 leads moved to Contacted" },
+  { by: "you", name: "Prepare meeting briefs", line: "EVI pulls the account history, and puts the brief on the record before the call.", done: "Brief on the Northgate record" },
+  { by: "agent", name: "Chase renewals", line: "Renewal Watch runs in the background, then EVI drafts the reminders for you to approve.", done: "3 reminders sent" },
 ];
 
 export function CrmJobs() {
@@ -58,8 +58,8 @@ export function CrmJobs() {
       <style>{css}</style>
       <div className="jb-in">
         <div className="jb-left">
-          <h2 id="jb-h2" className="jb-h2"><span className="l">EVI finds the follow ups,</span> <span className="b">and prepares them.</span></h2>
-          <p className="jb-p">EVI, the EVOQ AI assistant, finds stalled deals and overdue follow ups. It prepares defined tasks, then returns the plan for your review.</p>
+          <h2 id="jb-h2" className="jb-h2"><span className="l">EVI and agents find the follow ups,</span> <span className="b">and prepare them.</span></h2>
+          <p className="jb-p">EVI, the EVOQ AI assistant, and background agents find stalled deals, new leads and overdue follow ups. They prepare defined tasks, then return the plan for your review. You ask for some jobs, and agents run others in draft mode until you say otherwise.</p>
           <p className="jb-pick">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v14M6 12l6 6 6-6" /></svg>
             Pick a job to see it play
@@ -70,7 +70,7 @@ export function CrmJobs() {
               const mark = on && playing ? <i className="jb-live" aria-hidden="true" /> : I(<path d="M8 5v14l11-7z" fill="currentColor" stroke="none" />);
               return (
                 <button key={j.name} type="button" className={`jb-item${on ? " on" : ""}`} aria-pressed={on} onClick={() => pick(n)}>
-                  <span className="jb-t">{mark}{j.name}</span>
+                  <span className="jb-t">{mark}{j.name}<span className="jb-by">{j.by === "agent" ? "Background" : "You ask"}</span></span>
                   {on && <span className="jb-d">{j.line}</span>}
                 </button>
               );
@@ -88,6 +88,8 @@ export function CrmJobs() {
 }
 
 const css = `
+  .jb-by{display:inline-block;margin-left:auto;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(255,255,255,.18);color:#fff;white-space:nowrap}
+  .jb-item.on .jb-by{background:#EEEBFF;color:#3A3AC9}
   @keyframes jbPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
   .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   .jb-sec{position:relative;background:${BLUE};color:#fff;padding:56px 0 64px;overflow:hidden}

@@ -65,7 +65,7 @@ function CustomerPanel() {
     <div className="relative h-full w-full">
       <div className="flex items-start justify-between">
         <div>
-          <h4 className="font-[var(--font-display)] text-[32px] font-extrabold leading-[1.1]" style={{ color: C.heading }}>Acme Corp.</h4>
+          <h4 className="font-[var(--font-display)] text-[32px] font-extrabold leading-[1.1]" style={{ color: C.heading }}>Meridian Foods Inc.</h4>
           <p className="mt-2 text-[17px]" style={{ color: C.muted }}>Customer · Since 2023</p>
         </div>
         <DotsIcon />
@@ -154,7 +154,7 @@ function FinanceCard({ className = "", style }: { className?: string; style?: Re
         <p className="text-[15.5px] leading-[1.55]" style={{ color: C.body }}>
           Hi team,
           <br />
-          Following up on the outstanding invoice for Acme Corp. Based on recent service activity and open orders, here is a summary and the next steps…
+          Following up on the outstanding invoice for Meridian Foods Inc. Based on recent service activity and open orders, here is a summary and the next steps…
         </p>
       </div>
       <div className="mt-5 flex gap-4">

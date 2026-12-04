@@ -21,6 +21,8 @@ type Board = {
   agent: { name: string; icon?: ReactNode };
   working: string; waiting: string; sending: string;
   ghost: string; primary: string; done: string;
+  /** a background agent started this job: no typed request, a trigger card instead */
+  bg?: { agent: string; at: string; text: string };
 };
 
 const BOARDS: Board[] = [
@@ -43,7 +45,8 @@ const BOARDS: Board[] = [
       { name: "Daniel Cruz", meta: "Referral", s: ["New today", "Marcus L", "Contacted"] },
       { name: "Sophia Hale", meta: "Event", s: ["New today", "Anita R", "Contacted"] },
     ],
-    agent: { name: "EVI plan · Lead Triage" },
+    agent: { name: "Lead intake · Draft mode" },
+    bg: { agent: "Lead intake", at: "7:02 AM", text: "3 new leads came in overnight and have no owner." },
     working: "Assigning", waiting: "Awaiting confirmation", sending: "Moving along", ghost: "Review owners", primary: "Confirm all 3", done: "3 leads moved to Contacted",
   },
   {
@@ -54,7 +57,8 @@ const BOARDS: Board[] = [
       { name: "Brightway", meta: "$22K", s: ["Renews in 21 days", "Draft ready", "Sent"] },
       { name: "Kestrel Labs", meta: "$36K", s: ["Renews in 28 days", "Draft ready", "Sent"] },
     ],
-    agent: { name: "EVI plan · Renewal Watch" },
+    agent: { name: "Renewal Watch · Draft mode" },
+    bg: { agent: "Renewal Watch", at: "7:10 AM", text: "3 renewals are due in the next 30 days." },
     working: "Drafting", waiting: "Awaiting approval", sending: "Sending", ghost: "Review reminders", primary: "Approve all 3", done: "3 reminders sent",
   },
 ];
@@ -81,6 +85,21 @@ function Ask({ text, t, sent }: { text: string; t: number; sent: boolean }) {
         >
           <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </motion.span>
+      </div>
+    </motion.div>
+  );
+}
+
+/* A background agent starts the job: no one types anything. A card says which job ran and what it found. */
+function Trigger({ bg }: { bg: NonNullable<Board["bg"]> }) {
+  return (
+    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease }} style={{ display: "flex", alignItems: "center", gap: "2.6cqw" }}>
+      <AgentTile size="13cqw" />
+      <div style={{ ...card, flex: 1, padding: "2.2cqw 2.8cqw" }}>
+        <div style={{ ...label, color: "rgba(31,36,48,0.55)", display: "flex", alignItems: "center", gap: 6 }}>
+          <i style={{ width: 7, height: 7, borderRadius: "50%", background: "#1FA971", display: "inline-block" }} />{bg.agent} · Background · {bg.at}
+        </div>
+        <p style={{ margin: "3px 0 0", fontSize: "clamp(11px, 2.7cqw, 14px)", lineHeight: 1.35, fontWeight: 600, color: "#1F2430" }}>{bg.text}</p>
       </div>
     </motion.div>
   );
@@ -119,7 +138,7 @@ function BoardStory({ b }: { b: Board }) {
 
   return (
     <Stage>
-      <Ask text={b.request} t={t} sent={at("send")} />
+      {b.bg ? <Trigger bg={b.bg} /> : <Ask text={b.request} t={t} sent={at("send")} />}
 
       <Beat on={at("send")} style={{ ...card, marginTop: "3cqw", padding: "2.4cqw 2.6cqw 2.6cqw" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "2cqw", marginBottom: "2cqw" }}>

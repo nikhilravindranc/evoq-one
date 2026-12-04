@@ -1,5 +1,6 @@
 "use client";
 
+import { AiThreeSurfaces } from "./AiThreeSurfaces";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion, useInView, useReducedMotion, type Variants } from "framer-motion";
 import Link from "next/link";
@@ -733,7 +734,7 @@ function CrossSystemDiagram() {
           <div className="mt-4 flex items-center gap-3 rounded-[12px] p-3" style={{ border: "1px solid #EEF0F8" }}>
             <Image src="/healthcare/avatars/james.jpg" alt="" width={40} height={40} className="h-10 w-10 rounded-full object-cover" />
             <div>
-              <p className="text-[14px] font-extrabold" style={{ color: "#0B1230" }}>Acme Corp.</p>
+              <p className="text-[14px] font-extrabold" style={{ color: "#0B1230" }}>Meridian Foods Inc.</p>
               <p className="text-[12px]" style={{ color: C.muted }}>Account · Customer since 2023</p>
             </div>
           </div>
@@ -744,7 +745,7 @@ function CrossSystemDiagram() {
           </div>
           <p className="mt-4 text-[13px] font-extrabold" style={{ color: "#0B1230" }}>AI prepared follow-up</p>
           <div className="mt-2 rounded-[12px] p-3.5 text-[12px] leading-[1.6]" style={{ background: C.aiSurface, color: C.body }}>
-            Hi team,<br />Following up on the outstanding invoices for Acme Corp. Based on recent service activity and open orders, here is a summary and the next steps…
+            Hi team,<br />Following up on the outstanding invoices for Meridian Foods Inc. Based on recent service activity and open orders, here is a summary and the next steps…
           </div>
           <div className="mt-3 flex items-center gap-2">
             <div className="flex flex-1 items-center gap-2 rounded-[10px] px-2.5 py-2" style={{ border: "1px solid #EEF0F8" }}>
@@ -1117,6 +1118,8 @@ export function EvoqAIPage() {
       </section>
 
       {/* ===== 4. AI ACROSS THE SYSTEMS YOU USE ===== */}
+      <AiThreeSurfaces />
+
       <section id="cross-system" className="relative overflow-hidden" style={{ scrollMarginTop: 96, background: "linear-gradient(180deg, #EEF4FF 0%, #E2ECFF 100%)" }}>
         <div className="px-5 sm:px-6 lg:px-6">
           <div className="mx-auto max-w-[1480px] py-16 lg:py-24">
@@ -1135,7 +1138,7 @@ export function EvoqAIPage() {
                 </p>
 
                 <a
-                  href="#evoq-ai-at-work"
+                  href="#three-surfaces"
                   className="mt-9 inline-flex items-center gap-3 rounded-[14px] px-7 py-4 text-[16px] font-bold text-white no-underline transition-transform hover:-translate-y-0.5"
                   style={{ background: "#3D2BF0", boxShadow: "0 18px 36px -16px rgba(61,43,240,0.7)" }}
                 >
@@ -1150,154 +1153,6 @@ export function EvoqAIPage() {
             </div>
           </div>
         </div>
-      </section>
-
-      {/* ===== 5. SEE EVOQ AI AT WORK (interactive console) ===== */}
-      <section id="evoq-ai-at-work" className="relative overflow-hidden" style={{ scrollMarginTop: 96, background: "#FFFFFF" }}>
-        <div className="px-5 sm:px-6 lg:px-6">
-          <div className="mx-auto max-w-[1300px] py-16 lg:py-24">
-            <motion.div {...reveal()} className="mx-auto max-w-[820px] text-center">
-              <p className="text-[12px] font-extrabold uppercase tracking-[0.16em]" style={{ color: C.primary }}>See EVOQ AI at work</p>
-              <h2 className="mt-4 font-[var(--font-display)] text-[30px] font-extrabold leading-[1.15] tracking-[-0.02em] sm:text-[38px]" style={{ color: C.heading }}>
-                A signal comes in.{" "}
-                <span style={{ backgroundImage: "linear-gradient(90deg, #3333CC, #5C5CFF 60%, #8484FF)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>
-                  EVI takes it from there.
-                </span>
-              </h2>
-              <p className="mx-auto mt-5 max-w-[680px] text-[16px] leading-[1.7]" style={{ color: C.body }}>
-                EVOQ AI identifies what needs attention, understands the relevant information, and helps move the work forward. Select a signal or a tab to see how.
-              </p>
-            </motion.div>
-
-            <motion.div ref={workRef} onMouseEnter={() => setWorkHold(true)} onMouseLeave={() => setWorkHold(false)} initial={{ opacity: 0, y: 50, scale: 0.97 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={VP} transition={{ duration: 0.8, delay: 0.1, ease: EASE }} className="mx-auto mt-12 max-w-[1120px] overflow-hidden rounded-[26px] bg-white" style={{ border: `1px solid ${C.border}`, boxShadow: "0 30px 80px -30px rgba(0,0,153,0.25)" }}>
-              <div className="flex items-center gap-2 px-5 py-3.5" style={{ borderBottom: `1px solid ${C.border}`, background: "#FBFBFF" }}>
-                <i className="h-[10px] w-[10px] rounded-full" style={{ background: "#FF5F57" }} />
-                <i className="h-[10px] w-[10px] rounded-full" style={{ background: "#FEBC2E" }} />
-                <i className="h-[10px] w-[10px] rounded-full" style={{ background: "#28C840" }} />
-                <span className="mx-auto flex items-center gap-2 rounded-full px-4 py-1 text-[11.5px] font-semibold" style={{ background: "#fff", border: `1px solid ${C.border}`, color: C.muted }}>
-                  <SparkleIcon size={12} stroke={C.primary} />
-                  EVOQ AI · Work console
-                </span>
-                <span className="w-[42px]" />
-              </div>
-
-              <div className="grid min-h-[430px] text-left lg:grid-cols-[340px_1fr]">
-                {/* signals */}
-                <div className="flex flex-col gap-1 p-5" style={{ background: "linear-gradient(180deg, #fff, #F7F7FF)", borderRight: `1px solid ${C.border}` }}>
-                  <div className="mb-3 flex items-center gap-2">
-                    <h6 className="text-[10.5px] font-extrabold uppercase tracking-[0.14em]" style={{ color: C.muted }}>What needs attention?</h6>
-                    <span className="ml-auto inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.1em]" style={{ color: C.primary }}>
-                      <i className="evoq-pulse h-[6px] w-[6px] rounded-full" style={{ background: C.primary }} />
-                      Live
-                    </span>
-                  </div>
-                  {WORK_SCENARIOS.map((s, i) => {
-                    const on = i === activeScenario;
-                    return (
-                      <button
-                        key={s.tab}
-                        type="button"
-                        onClick={() => setActiveScenario(i)}
-                        className="group relative flex w-full items-center gap-3.5 rounded-[13px] px-3.5 py-3.5 text-left"
-                      >
-                        {on && (
-                          <motion.span
-                            layoutId="sig-pill"
-                            className="absolute inset-0 rounded-[13px] bg-white"
-                            style={{ border: `1px solid ${C.tint}`, boxShadow: "0 10px 26px -12px rgba(0,0,153,0.25)" }}
-                            transition={{ type: "spring", stiffness: 380, damping: 34 }}
-                          />
-                        )}
-                        <i className="relative h-[9px] w-[9px] shrink-0 rounded-full" style={{ background: s.dot }} />
-                        <span className="relative min-w-0 flex-1">
-                          <span className="block text-[13.5px] font-bold" style={{ color: "#0B1230" }}>{s.signalTitle}</span>
-                          <span className="mt-0.5 block text-[11.5px]" style={{ color: C.muted }}>{s.source}</span>
-                        </span>
-                        <span className={`relative shrink-0 text-[10px] font-extrabold transition-opacity ${on ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`} style={{ color: C.primary }}>View →</span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* detail */}
-                <div className="flex flex-col px-6 py-6 sm:px-8">
-                  <div className="mb-6 flex flex-wrap gap-2">
-                    {WORK_SCENARIOS.map((s, i) => {
-                      const on = i === activeScenario;
-                      return (
-                        <button
-                          key={s.tab}
-                          type="button"
-                          onClick={() => setActiveScenario(i)}
-                          className="relative overflow-hidden rounded-full px-4 py-2 text-[12px] font-extrabold"
-                          style={on ? { color: "#fff" } : { background: "#FBFBFF", color: C.muted, border: `1px solid ${C.border}` }}
-                        >
-                          {on && (
-                            <motion.span
-                              layoutId="tab-pill"
-                              className="absolute inset-0 rounded-full"
-                              style={{ background: C.aiGradient, boxShadow: "0 8px 20px -8px rgba(92,92,255,0.6)" }}
-                              transition={{ type: "spring", stiffness: 380, damping: 34 }}
-                            />
-                          )}
-                          {on && <TabProgress ms={WORK_MS} running={workRun} k={`work-${i}`} className="left-4 right-4" />}
-                          <span className="relative z-10">{s.tab}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <AnimatePresence mode="wait">
-                    <motion.div variants={group(0.18, 0.05)} initial="hidden" animate="show" exit={{ opacity: 0, y: -12, transition: { duration: 0.2 } }} key={activeScenario} className="evoq-fade flex flex-1 flex-col">
-                    {[
-                      { k: "Signal", t: scenario.signalTitle, p: scenario.signalDesc, icon: SparkleIcon, kind: "normal" },
-                      { k: "EVI", t: "Understands the situation", p: scenario.eviDesc, icon: SparkleIcon, kind: "evi" },
-                      { k: `EVI plan · ${scenario.agentName}`, t: scenario.agentDesc, p: scenario.agentP, icon: CheckCircleIcon, kind: "normal" },
-                      { k: "Result", t: scenario.result, p: scenario.resultP, icon: CheckCircleIcon, kind: "result" },
-                    ].map((st, idx, arr) => {
-                      const evi = st.kind === "evi";
-                      const res = st.kind === "result";
-                      const fg = res ? "#0E9B6E" : C.primary;
-                      return (
-                        <motion.div variants={stepV} key={st.k} className="relative flex gap-4" style={{ paddingBottom: idx === arr.length - 1 ? 0 : 22 }}>
-                          {idx < arr.length - 1 && <span className="absolute bottom-[2px] left-[17px] top-[38px] w-[1.5px]" style={{ background: `linear-gradient(180deg, ${C.tint}, ${C.soft})` }} />}
-                          <span
-                            className="z-[1] flex h-[35px] w-[35px] shrink-0 items-center justify-center rounded-[11px]"
-                            style={evi ? { background: C.aiGradient, boxShadow: "0 8px 20px -6px rgba(92,92,255,0.5)" } : res ? { background: "#F0FBF6", border: "1px solid #BFEBD6" } : { background: C.soft, border: `1px solid ${C.tint}` }}
-                          >
-                            <st.icon size={16} stroke={evi ? "#fff" : fg} />
-                          </span>
-                          <div>
-                            <p className="mb-0.5 flex items-center text-[10px] font-extrabold uppercase tracking-[0.12em]" style={{ color: fg }}>
-                              {st.k}
-                              {evi && (
-                                <span className="ml-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-[3px] text-[9.5px] tracking-[0.08em]" style={{ background: C.soft }}>
-                                  <i className="evoq-pulse h-[6px] w-[6px] rounded-full" style={{ background: C.primary }} />
-                                  Working
-                                </span>
-                              )}
-                            </p>
-                            <p className="text-[14.5px] font-extrabold" style={{ color: res ? C.deep : "#0B1230" }}>{st.t}</p>
-                            <p className="mt-1 max-w-[520px] text-[13px] leading-[1.6]" style={{ color: C.muted }}>{st.p}</p>
-                          </div>
-                        </motion.div>
-                      );
-                    })}
-                  </motion.div>
-                    </AnimatePresence>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-        <style jsx global>{`
-          .evoq-fade { animation: evoqFade 0.45s ease; }
-          .no-scrollbar { scrollbar-width: none; }
-          .no-scrollbar::-webkit-scrollbar { display: none; }
-          @keyframes evoqFade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-          .evoq-pulse { animation: evoqPulse 1.6s ease infinite; }
-          @keyframes evoqPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(92,92,255,0.4); } 50% { box-shadow: 0 0 0 6px rgba(92,92,255,0); } }
-        `}</style>
       </section>
 
       {/* ===== 6. AI FOR EVERY INDUSTRY ===== */}

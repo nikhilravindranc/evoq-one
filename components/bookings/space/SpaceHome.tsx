@@ -5,7 +5,7 @@ import { I, U } from "../theme";
 import { BG, LINE, MUTED } from "./palette";
 import { NightField, Horizon, Skyline } from "./fx";
 import { DemoButton, SpaceShell } from "./SpaceShell";
-import { SpaceAi } from "./SpaceAi";
+import { SpaceEviAgents } from "./SpaceEviAgents";
 import { SpaceHow } from "./SpaceHow";
 import { SpaceRules } from "./SpaceRules";
 import { SpaceWhy } from "./SpaceStory";
@@ -79,8 +79,8 @@ export function SpaceHome() {
         </div>
       </section>
 
-      {/* 8. AI assistants */}
-      <SpaceAi />
+      {/* 8. EVI and agents */}
+      <SpaceEviAgents />
 
       {/* 9. closing call to action */}
       <section className="sr-close">

@@ -27,7 +27,7 @@ export const PAGES: Record<string, Page> = {
   "/why-evoq": P("Why EVOQ — Built for how businesses actually work", "EVOQ keeps operations connected through a scalable system structure that adapts as your business grows.", "Why EVOQ?", "web"),
 
   "/products": P("EVOQ Products — Growth, operations, people and finance", "Explore the EVOQ products: CRM, Campaigns, ConfigX, ServiceOps, Projects, Desk, HRMS, Skillberry, Billing, Inventory, Sync and EVOQ AI. Use one or connect them all.", "Products", "collection"),
-  "/products/ai": P("EVOQ AI — AI that gets work done", "EVOQ AI brings AI into the products, systems and processes where your work happens. Ask EVI for help, assign work to EVI, or let AI work automatically.", "EVOQ AI", "product", { app: "EVOQ AI", category: "BusinessApplication" }),
+  "/products/ai": P("EVOQ AI — AI that gets work done", "EVOQ AI brings AI into the products, systems and processes where your work happens. Ask EVI for help, or let background agents handle routine work and bring you only what needs review.", "EVOQ AI", "product", { app: "EVOQ AI", category: "BusinessApplication" }),
 
   "/products/crm/features": P("EVOQ CRM features | Leads, deals, tasks, reports & access", "What EVOQ CRM covers, from the first lead to the closed deal: contacts, pipeline, tasks, campaigns, reports, automation, roles and the tools around them.", "Features", "productPage"),
   "/products/crm/pricing": P("EVOQ CRM pricing | Plans, prices and what is included", "The Pro, Max and Enterprise plans of EVOQ CRM, with prices per user, a comparison of what each plan includes, and answers about billing. Book a demo.", "Pricing", "productPage"),

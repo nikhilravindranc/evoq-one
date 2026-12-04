@@ -119,7 +119,7 @@ const PRODUCT_GROUPS: {
   {
     title: "AI",
     items: [
-      { name: "AI", sub: "Assistant · Plans", icon: AIMark, tile: "bg-[#F2F2FF]", href: "/products/ai" },
+      { name: "AI", sub: "EVI · Background agents", icon: AIMark, tile: "bg-[#F2F2FF]", href: "/products/ai" },
     ],
   },
   {

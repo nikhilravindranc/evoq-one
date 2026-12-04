@@ -5,11 +5,12 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import Link from "next/link";
 import {
   ArrowLeftRight, ArrowRight, Check, ChevronDown, CircleAlert, Lightbulb, ListChecks, Plug,
-  ShieldCheck, Sparkles, User, X, type LucideIcon,
+  ShieldCheck, Sparkles, X, type LucideIcon,
 } from "lucide-react";
 import { GLYPHS } from "./glyphs";
 import { APP, C, IMAGE_MARKS, IMG, SYNC_BASE } from "./data";
 import { Demo, Mark, SyncMark, SyncShell } from "./Shell";
+import { SyncEviAgents } from "./SyncEviAgents";
 import { VisBuilder, VisConnections, VisMapping, VisMonitoring, VisReports, VisSettings, visCss } from "./Visuals";
 
 /* EVOQ Sync v1 home, nine sections: hero, the problem, how it works, integration scenarios, monitoring, data mapping
@@ -393,122 +394,6 @@ function Tour() {
   );
 }
 
-/* ---------- 7 EVI: one app window that steps through ask, review, approve ---------- */
-const EV_STEPS = [
-  { t: "Ask EVI", d: "EVI reads the screen you are on and explains the failure: what happened, the likely cause and a suggested fix." },
-  { t: "Review the proposal", d: "EVI prepares the fix with the facts it saw, what it infers, the before and after, and the risk." },
-  { t: "Approve or reject", d: "Your decision is recorded in History with your name and the time." },
-];
-const CAPS = ["Integration Setup", "Integration Management", "Mapping", "Transformation", "Monitoring", "Error Diagnosis", "Optimization"];
-const WF = [["Trigger", "ok"], ["Retrieve record", "ok"], ["Validate required fields", "err"], ["Map fields", "skip"]];
-
-function EviPanel() {
-  return (
-    <>
-      <div className="es-hd"><img src={`/ai/evi-symbol.png`} alt="" /><div><b>EVI</b><small>Looking at: Execution EX-20491</small></div></div>
-      <p className="es-me">Diagnose with EVI</p>
-      <div className="es-ans">
-        <h5>What happened <i>observed</i></h5>
-        <p>3 of 12 records failed at the step “Validate required fields”.</p>
-        <h5>Likely cause <i className="inf">my inference</i></h5>
-        <p>Accounts created before March have no tax ID, and the destination requires it for EMEA customers.</p>
-        <h5>Suggested fix</h5>
-        <p>A conditional skip for accounts without a tax ID.</p>
-      </div>
-      <span className="es-pill">Prepare proposal</span>
-    </>
-  );
-}
-
-function Proposal() {
-  return (
-    <>
-      <div className="es-hd"><img src={`/ai/evi-symbol.png`} alt="" /><div><b>EVI plan</b><small>Error Diagnosis · Change active mapping</small></div></div>
-      <b className="es-t">Make “Tax ID” optional for non-EMEA accounts</b>
-      <div className="es-row"><small>Observed</small><span>All 3 failing accounts are outside EMEA.</span></div>
-      <div className="es-row"><small>Inferred</small><span>Mapping v7 had no conditional rule. Not confirmed.</span></div>
-      <div className="es-row"><small>Change</small>
-        <div className="es-ba"><span className="b"><em>Before</em>Required: name, tax_id, country</span><span className="a"><em>After</em>tax_id required only when country is in EMEA</span></div>
-      </div>
-      <div className="es-row"><small>Risk</small><span><i className="es-risk">Low</i> Configuration change only. No records are modified.</span></div>
-      <div className="es-btns"><span>Reject</span><span className="pri">Approve Proposal</span></div>
-    </>
-  );
-}
-
-function Decision() {
-  return (
-    <>
-      <div className="es-hd"><span className="es-you"><User /></span><div><b>You</b><small>Approvals</small></div></div>
-      <div className="es-done"><span><Check /></span><div><b>Decision recorded</b><small>Make “Tax ID” optional for non-EMEA accounts</small></div></div>
-      <div className="es-hist">
-        <small>History</small>
-        <div><i className="ok" /><div><b>Make “Tax ID” optional for non-EMEA accounts</b><span>EVI plan · Error Diagnosis · Approved by you</span></div></div>
-        <div><i /><div><b>Retry 2 failed records in EX-20463</b><span>EVI plan · Integration Management · Pending approval</span></div></div>
-      </div>
-    </>
-  );
-}
-
-function EviSection() {
-  const { i, pick, ref } = useAuto(EV_STEPS.length, 7500);
-  return (
-    <section className="sx-sec sx-out sx-dark es-sec" id="evi">
-      <div className="sx-in" ref={ref}>
-        <div className="sx-head c">
-          <Label>EVI in Sync</Label>
-          <h2 data-rv>Ask EVI why a sync failed. <span className="t2">Approve the fix EVI proposes.</span></h2>
-          <p data-rv="1">EVI is the assistant across EVOQ applications. In EVOQ Sync it reads the screen you are on and also prepares fixes for integration setup, mapping, monitoring and optimization. Each proposal waits for your approval.</p>
-        </div>
-
-        <div className="es" data-rv="1">
-          <div className="es-left">
-            <div className="es-ex">
-              <span className="es-tag">Example</span>
-              <div className="es-ex-m"><Mark id="hubspot" size={22} /><ArrowRight aria-hidden /><Mark id="netsuite" size={22} /></div>
-              <p><b>HubSpot accounts to NetSuite customers</b><small>Execution EX-20491 · 3 of 12 records failed</small></p>
-            </div>
-            <ol className="es-steps" role="tablist" aria-label="From a failure to a decision">
-              {EV_STEPS.map((s, k) => (
-                <li key={s.t} className={k === i ? "on" : undefined}>
-                  <button type="button" role="tab" aria-selected={k === i} onClick={() => pick(k)}>
-                    <span className="es-n">{k + 1}</span>
-                    <span className="es-tx"><b>{s.t}</b><span>{s.d}</span></span>
-                  </button>
-                  <i className="es-bar"><u key={`${i}-${k}`} /></i>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          <div className="es-win" aria-hidden>
-            <div className="es-top"><div className="bt-dots"><i /><i /><i /></div><span>Monitoring › Executions › EX-20491</span></div>
-            <div className="es-page">
-              <div className="es-ph"><b>EX-20491</b><span className="bt-chip warn">Partial failure</span></div>
-              <small className="es-sub">HubSpot accounts → NetSuite customers · Record updated · 18 s</small>
-              <ol className="es-path">
-                {WF.map(([n, s]) => <li key={n} className={s}><span>{s === "ok" ? <Check /> : s === "err" ? <X /> : null}</span>{n}</li>)}
-              </ol>
-              <code className="es-code">Required field &quot;taxRegistrationNumber&quot; is empty</code>
-              <div className="es-cause"><b>Likely cause</b><span>Accounts created before March have no tax ID.</span></div>
-            </div>
-            <div className="es-panel" key={i}>
-              {i === 0 && <EviPanel />}
-              {i === 1 && <Proposal />}
-              {i === 2 && <Decision />}
-            </div>
-          </div>
-        </div>
-
-        <div className="es-caps" data-rv="2">
-          <small>EVI capabilities, each with its own switch</small>
-          <ul>{CAPS.map((c) => <li key={c}><span>{c}</span><span className="sx-switch on"><i /></span></li>)}</ul>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ---------- 8 application compatibility: a field of frosted glass tiles ---------- */
 const FIELD: { top: number; items: (string | null)[] }[] = [
   { top: 1.4, items: ["hubspot", null] },
@@ -643,7 +528,7 @@ export function SyncV1() {
       <HowItWorks />
       <Tour />
       <Scenarios />
-      <EviSection />
+      <SyncEviAgents />
       <Apps />
       <Final />
     </SyncShell>
@@ -985,105 +870,6 @@ const css = `
   }
 
   /* evi and the sync agent: one app window, three steps */
-  .es-sec{position:relative;overflow:hidden;background:radial-gradient(900px 480px at 80% 8%,rgba(168,85,247,.38),transparent 70%),radial-gradient(700px 420px at 5% 95%,rgba(163,230,53,.12),transparent 70%),${C.depth}}
-  .es{display:grid;grid-template-columns:.78fr 1.22fr;gap:44px;align-items:center;margin-top:30px}
-  .es-ex{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 16px 10px 10px;border-radius:16px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
-  .es-tag{padding:4px 12px;border-radius:999px;background:${C.lime};color:${C.limeInk};font-size:12.5px;font-weight:700}
-  .es-ex-m{display:flex;align-items:center;gap:6px}
-  .es-ex-m svg{width:15px;height:15px;color:${C.lime}}
-  .es-ex p{margin:0;flex:1;min-width:180px}
-  .es-ex b{display:block;font-family:var(--font-display),system-ui,sans-serif;font-size:14.5px;color:#fff}
-  .es-ex small{font-size:12.5px;color:#CDBEE8}
-  .es-steps{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:6px}
-  .es-steps li{position:relative;border-radius:18px;transition:background .25s ease}
-  .es-steps li.on{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
-  .es-steps button{display:flex;gap:16px;width:100%;padding:18px 20px;border:0;background:none;text-align:left;cursor:pointer;color:#fff}
-  .es-n{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.12);font-family:var(--font-display),system-ui,sans-serif;font-size:14px;font-weight:700;color:#CDBEE8;flex-shrink:0;transition:background .25s ease,color .25s ease}
-  .es-steps li.on .es-n{background:${C.lime};color:${C.limeInk}}
-  .es-tx{display:grid;gap:6px}
-  .es-tx b{font-family:var(--font-display),system-ui,sans-serif;font-size:19px;font-weight:600;color:#B7A8D6;transition:color .25s ease}
-  .es-steps li.on .es-tx b{color:#fff}
-  .es-tx>span{display:none;font-size:15px;line-height:1.55;color:#CDBEE8}
-  .es-steps li.on .es-tx>span{display:block}
-  .es-bar{position:absolute;left:20px;right:20px;bottom:0;height:2px;border-radius:2px;background:transparent;overflow:hidden}
-  .es-steps li.on .es-bar{background:rgba(255,255,255,.12)}
-  .es-bar u{display:block;height:100%;width:0;background:${C.lime}}
-  .es-steps li.on .es-bar u{animation:esBar 7.5s linear forwards}
-  @keyframes esBar{to{width:100%}}
-
-  .es-win{position:relative;height:540px;border-radius:22px;background:#fff;box-shadow:0 50px 90px -40px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.2);overflow:hidden}
-  .es-top{display:flex;align-items:center;gap:16px;padding:12px 16px;border-bottom:1px solid ${C.line};background:#FAF9FC;font-size:12.5px;color:${C.muted}}
-  .es-top .bt-dots{margin:0}
-  .es-page{padding:18px 20px;width:56%;display:grid;gap:12px;align-content:start}
-  .es-ph{display:flex;align-items:center;gap:10px}
-  .es-ph b{font-family:var(--font-display),system-ui,sans-serif;font-size:20px;color:${C.ink}}
-  .es-sub{margin-top:-6px;font-size:12px;color:${C.muted}}
-  .es-path{list-style:none;margin:0;padding:12px 8px;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;border-radius:14px;background:${C.g1}}
-  .es-path li{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:11px;font-weight:500;line-height:1.25;color:${C.ink}}
-  .es-path li:not(:last-child)::after{content:"";position:absolute;top:12px;left:calc(50% + 14px);right:calc(-50% + 14px);height:2px;background:#DDD8E5}
-  .es-path li>span{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#DDD8E5;color:#fff}
-  .es-path li.ok>span{background:${C.ok}}
-  .es-path li.err>span{background:${C.err};box-shadow:0 0 0 4px rgba(220,38,38,.15)}
-  .es-path li>span svg{width:12px;height:12px}
-  .es-code{display:block;padding:10px 12px;border-radius:10px;background:#120B24;color:#FECACA;font-size:11.5px;white-space:pre-wrap}
-  .es-cause{display:grid;gap:3px;padding:12px;border-radius:12px;background:${C.g1};font-size:12px;color:${C.body}}
-  .es-cause b{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:${C.muted}}
-  .es-panel{position:absolute;top:47px;right:0;bottom:0;width:48%;display:flex;flex-direction:column;gap:10px;padding:16px;background:#fff;border-left:1px solid ${C.line};box-shadow:-24px 0 40px -28px rgba(46,16,101,.45);animation:esIn .45s cubic-bezier(.2,.8,.2,1) both;overflow:hidden}
-  @keyframes esIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
-  .es-hd{display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid ${C.line}}
-  .es-hd img{width:34px;height:34px;border-radius:50%;object-fit:contain;padding:6px;box-sizing:border-box;background:#fff;flex-shrink:0}
-  .es-hd b{display:block;font-family:var(--font-display),system-ui,sans-serif;font-size:14.5px;line-height:1.2;color:${C.ink}}
-  .es-hd small{display:block;font-size:11.5px;color:${C.muted}}
-  .es-you{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:${C.lime};color:${C.limeInk};flex-shrink:0}
-  .es-you svg{width:17px;height:17px}
-  .es-me{align-self:flex-end;margin:0;padding:7px 13px;border-radius:15px 15px 4px 15px;background:${C.g1};box-shadow:inset 0 0 0 1px ${C.line};font-size:12.5px;font-weight:500;color:${C.ink}}
-  .es-ans h5{display:flex;align-items:center;gap:7px;margin:9px 0 2px;font-family:var(--font-display),system-ui,sans-serif;font-size:12.5px;font-weight:700;color:${C.ink}}
-  .es-ans h5:first-child{margin-top:0}
-  .es-ans h5 i{padding:1px 8px;border-radius:999px;background:${C.tint};color:${C.primary};font-style:normal;font-size:10.5px;font-weight:600}
-  .es-ans h5 i.inf{background:#EFF6FF;color:#1D4ED8}
-  .es-ans p{margin:0;font-size:12.5px;line-height:1.5;color:${C.body}}
-  .es-pill{align-self:flex-start;margin-top:auto;padding:7px 13px;border-radius:9px;background:${C.tint};color:${C.primary};font-size:12.5px;font-weight:600}
-  .es-t{font-family:var(--font-display),system-ui,sans-serif;font-size:15px;line-height:1.3;color:${C.ink}}
-  .es-row{display:grid;grid-template-columns:58px 1fr;gap:8px;padding-top:8px;border-top:1px solid ${C.line};font-size:12px;line-height:1.45;color:${C.ink}}
-  .es-row small{font-size:11px;font-weight:600;color:${C.muted}}
-  .es-ba{display:grid;gap:5px}
-  .es-ba span{display:block;padding:6px 9px;border-radius:9px;font-size:11.5px;line-height:1.4}
-  .es-ba span em{display:block;font-style:normal;font-size:10px;font-weight:700;opacity:.7}
-  .es-ba .b{background:#FEF2F2;box-shadow:inset 0 0 0 1px #FECACA;color:#7F1D1D}
-  .es-ba .a{background:#F0FDF4;box-shadow:inset 0 0 0 1px #BBF7D0;color:#14532D}
-  .es-risk{display:inline-block;margin-right:4px;padding:1px 8px;border-radius:999px;background:#DCFCE7;color:#166534;font-style:normal;font-size:11px;font-weight:700}
-  .es-btns{display:flex;gap:7px;margin-top:auto}
-  .es-btns span{flex:1;text-align:center;padding:9px 8px;border-radius:9px;background:#fff;box-shadow:inset 0 0 0 1px ${C.line};font-size:12.5px;font-weight:600;color:${C.ink}}
-  .es-btns span.pri{background:${C.primary};box-shadow:none;color:#fff}
-  .es-done{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:#F0FDF4;box-shadow:inset 0 0 0 1px #BBF7D0}
-  .es-done>span{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:${C.ok};color:#fff;flex-shrink:0}
-  .es-done>span svg{width:17px;height:17px}
-  .es-done b{display:block;font-family:var(--font-display),system-ui,sans-serif;font-size:14.5px;color:#14532D}
-  .es-done small{display:block;font-size:12px;line-height:1.4;color:#166534}
-  .es-hist{display:grid;gap:8px}
-  .es-hist>small{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:${C.muted}}
-  .es-hist>div{display:flex;gap:10px;padding:10px 12px;border-radius:12px;background:${C.g1}}
-  .es-hist i{width:9px;height:9px;margin-top:5px;border-radius:50%;background:${C.warn};flex-shrink:0}
-  .es-hist i.ok{background:${C.ok}}
-  .es-hist b{display:block;font-size:12.5px;line-height:1.35;color:${C.ink}}
-  .es-hist span{display:block;margin-top:2px;font-size:11.5px;color:${C.muted}}
-
-  .es-caps{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14)}
-  .es-caps>small{font-size:13px;font-weight:600;color:#CDBEE8}
-  .es-caps ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-  .es-caps li{display:flex;align-items:center;gap:10px;padding:7px 8px 7px 14px;border-radius:999px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font-size:13px;font-weight:600;color:#fff}
-  .es-caps .sx-switch{width:32px;height:19px}
-  .es-caps .sx-switch i{top:2.5px;left:2.5px;width:14px;height:14px}
-  .es-caps .sx-switch.on i{transform:translateX(13px)}
-  .es-caps .sx-switch.on{background:${C.lime}}
-  @media (prefers-reduced-motion:reduce){.es-panel{animation:none}.es-steps li.on .es-bar u{animation:none;width:100%}}
-  @media (max-width:980px){
-    .es{grid-template-columns:1fr;gap:28px}
-    .es-win{height:auto;min-height:0}
-    .es-page{display:none}
-    .es-panel{position:relative;top:auto;width:auto;border-left:0;box-shadow:none;min-height:360px}
-  }
-
 ${ctaCss}
 
   /* apps: staggered frosted tiles */

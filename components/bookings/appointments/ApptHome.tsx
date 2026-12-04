@@ -6,6 +6,7 @@ import { Caveat } from "next/font/google";
 import { I } from "../theme";
 import { ProductBadge } from "@/components/shared/ProductBadge";
 import { AP_BASE, ApptShell, StartButton } from "./ApptShell";
+import { ApptEviAgents } from "./ApptEviAgents";
 import { BAND, DEEP, INK, LINE, MIST, MIST_SOFT, MUTED, NEUTRAL, PRIMARY, VIS } from "./palette";
 
 /* Appointment Scheduling, Home. Content from the microsite brief: online booking, appointment management,
@@ -387,34 +388,6 @@ const INDUSTRIES = [
   { t: "Education & training", d: "Manage student consultations, tutoring sessions and instructor appointments, including individual and group scheduling.", img: "/industries/v2/mo-team-hd.jpg", alt: "Small group working together at a table" },
 ];
 
-/* ---------- 7. EVI ---------- */
-const EVI_POINTS = [
-  ["Understand your appointment schedule", "Ask questions about upcoming appointments, provider schedules and appointment activity."],
-  ["Find scheduling opportunities", "Identify available provider slots, scheduling gaps and potential conflicts."],
-  ["Prepare administrative actions", "Get assistance with schedule updates and other appointment-related tasks, with actions presented for review and approval before execution."],
-  ["Assist with booking interactions", "Evolving AI capabilities can help interpret appointment enquiries, identify relevant services and guide clients towards suitable booking options."],
-];
-function EviCard() {
-  const [d, setD] = useState<"ok" | "no" | null>(null);
-  return (
-    <div className="ah-chat">
-      <div className="ah-me">Find an available consultation slot with a provider this Thursday afternoon.</div>
-      <div className="ah-bot">
-        <span className="ah-who"><img src="/ai/evi-symbol.png" alt="" width={24} height={24} />EVI</span>
-        <p>Two providers have a free consultation slot on Thursday afternoon.</p>
-        <div className="ah-item"><img className="round" src={PH("doctor.jpg")} alt="" /><span><b>Dr. Priya</b><small>Thu 19 Nov · 14:30</small></span><em className="ap-badge ok">Free</em></div>
-        <div className="ah-item"><img className="round" src={PH("nurse.jpg")} alt="" /><span><b>Ana</b><small>Thu 19 Nov · 16:00</small></span><em className="ap-badge ok">Free</em></div>
-      </div>
-      <div className="ah-prep">
-        <span className="ah-k">{d === "ok" ? "Approved" : d === "no" ? "Rejected" : "Prepared for review"}</span>
-        <b>Hold Thursday 14:30 with Dr. Priya for Sam Lee</b>
-        <small>{d === "ok" ? "The slot is held and Sam was sent the details." : d === "no" ? "Nothing changed." : "A person approves it before anything changes."}</small>
-        {!d ? <span className="ah-acts"><button type="button" className="ap-btn ghost sm" onClick={() => setD("no")}>Reject</button><button type="button" className="ap-btn primary sm" onClick={() => setD("ok")}>Approve</button></span> : <button type="button" className="ah-undo" onClick={() => setD(null)}>Undo</button>}
-      </div>
-    </div>
-  );
-}
-
 /* ---------- 8. integrations ---------- */
 const INT_L = [
   { ic: I.rules, t: "Calendar & scheduling", d: "Work with supported calendar services to coordinate availability and appointments." },
@@ -559,24 +532,8 @@ export function ApptHome() {
         </div>
       </section>
 
-      {/* 7. EVI */}
-      <section className="ap-out ap-sec ap-white" id="evi">
-        <div className="ap-in ah-two">
-          <div data-rv="0">
-            <span className="ap-label">EVI, AI assistance for appointments</span>
-            <h2 className="ap-h2" style={{ marginTop: 14 }}>A smarter way to work with appointment information.</h2>
-            <p className="ap-lead">Ask EVI about schedules in plain language. It finds the details and prepares actions for your approval.</p>
-            <ul className="ah-evi-pts">
-              {EVI_POINTS.map(([t], n) => <li key={t}><span className="ah-why-ic">{[I.search, I.clock, I.edit, I.message][n]}</span>{t}</li>)}
-            </ul>
-            <div className="ap-ctas"><a href="/products/ai" className="ap-btn secondary">Explore EVI</a></div>
-          </div>
-          <div className="ah-comp ev" data-rv="1">
-            <span className="ah-blob" aria-hidden />
-            <EviCard />
-          </div>
-        </div>
-      </section>
+      {/* 7. EVI and agents */}
+      <ApptEviAgents />
 
       {/* 8. integrations and the EVOQ ecosystem */}
       <section className="ap-out ap-sec ap-band" id="integrations">
@@ -861,22 +818,6 @@ const css = `
   .ah-ind p{margin:0;font-size:15px;line-height:1.55;color:${MUTED}}
 
   /* EVI */
-  .ah-steps{list-style:none;margin:24px 0 0;padding:0;display:grid}
-  .ah-steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;align-items:start;padding:14px 0;border-top:1px solid ${LINE};font-size:14.5px;line-height:1.5;color:${MUTED}}
-  .ah-steps li:last-child{border-bottom:1px solid ${LINE}}
-  .ah-steps b{width:30px;height:30px;border-radius:50%;background:${BAND};color:${DEEP};display:grid;place-items:center;font-family:var(--font-display),system-ui,sans-serif;font-size:13px}
-  .ah-steps em{display:block;font-style:normal;font-family:var(--font-display),system-ui,sans-serif;font-weight:600;font-size:16px;color:${DEEP}}
-  .ah-evi-bg{border-radius:24px;background:${VIS};padding:28px}
-  .ah-chat{background:#fff;border-radius:20px;padding:18px;display:grid;gap:12px;box-shadow:0 24px 50px -32px rgba(30,45,34,.4),0 0 0 1px ${LINE}}
-  .ah-me{justify-self:end;max-width:82%;background:${DEEP};color:#fff;padding:10px 15px;border-radius:16px 16px 4px 16px;font-size:14.5px}
-  .ah-bot{display:grid;gap:8px;padding:12px;border-radius:4px 16px 16px 16px;background:${BAND}}
-  .ah-bot p{margin:0;font-size:14px;color:${INK}}
-  .ah-who{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-display),system-ui,sans-serif;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:${PRIMARY}}
-  .ah-who img{width:24px;height:24px;border-radius:50%;object-fit:contain;padding:4px;box-sizing:border-box;background:#fff;box-shadow:0 0 0 1.5px #fff,0 0 0 3px rgba(78,111,88,.5)}
-  .ah-prep{display:grid;gap:4px;padding:14px 16px;border-radius:16px;background:${MIST_SOFT};box-shadow:0 0 0 1px ${LINE}}
-  .ah-prep b{font-family:var(--font-display),system-ui,sans-serif;font-size:15px;color:${DEEP}}.ah-prep small{font-size:13px;color:${MUTED}}
-  .ah-acts{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
-  .ah-undo{justify-self:start;background:none;border:0;padding:0;font:inherit;font-size:13px;font-weight:600;color:${PRIMARY};cursor:pointer;text-decoration:underline}
 
   /* composed visuals on a soft shape */
   .ah-tight{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:11px}
@@ -911,11 +852,6 @@ const css = `
   .ah-comp.av{padding:52px 0}
   .ah-comp.av .ah-blob{left:20%;right:0;top:0;bottom:0;border-radius:220px 40px 40px 40px;background:#EEDDB9}
   .ah-comp.av .ah-rules{position:relative;z-index:1;width:84%;box-shadow:0 34px 64px -34px rgba(30,45,34,.5),0 0 0 1px rgba(30,45,34,.07)}
-  .ah-comp.ev{padding:52px 0}
-  .ah-comp.ev .ah-blob{left:18%;right:0;top:0;bottom:0;border-radius:40px 220px 40px 40px;background:#F1E4C9}
-  .ah-comp.ev .ah-chat{position:relative;z-index:1;width:82%;max-width:470px;box-shadow:0 34px 64px -34px rgba(30,45,34,.5),0 0 0 1px rgba(30,45,34,.07)}
-  .ah-evi-pts{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}
-  .ah-evi-pts li{display:flex;align-items:center;gap:14px;font-family:var(--font-display),system-ui,sans-serif;font-size:16.5px;font-weight:600;color:${DEEP}}
   .ah-apps{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .ah-core li>span:first-child,.ah-core li>img{flex-shrink:0}
   @media (max-width:640px){
@@ -926,7 +862,6 @@ const css = `
     .ah-dcard,.ah-comp-note{position:relative;left:auto;top:auto;bottom:auto;width:100%}
     .ah-comp-note{margin-top:14px}
     .ah-comp.av{padding:28px 0 0}.ah-comp.av .ah-blob{left:10%;border-radius:140px 32px 32px 32px}.ah-comp.av .ah-rules{width:100%}
-      .ah-comp.ev{padding:28px 0 0}.ah-comp.ev .ah-blob{left:10%;border-radius:32px 140px 32px 32px}.ah-comp.ev .ah-chat{width:100%}
   }
 
   /* integrations */
@@ -991,7 +926,6 @@ const css = `
     .ah-list.cols li:nth-last-child(2){border-bottom:0}
     .ah-life{grid-template-columns:minmax(0,1fr)}
     .ah-vis{padding:16px 12px}
-    .ah-evi-bg{padding:14px}
     .ah-day{grid-template-columns:38px repeat(3,minmax(0,1fr));gap:5px}
     .ah-colb i{font-size:10px;padding:4px 5px}.ah-colh{font-size:11px}
     .ah-ctl{flex-direction:column;align-items:flex-start;gap:6px}.ah-ctl b{text-align:left}
