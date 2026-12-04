@@ -4,7 +4,7 @@ import { useReducedMotion } from "framer-motion";
 import { BLUE, BLUE_DEEP } from "./palette";
 import { END, JobStory } from "./CrmJobStories";
 
-/* EVI and agents together (docs/crm-new-content.md, Section E). Built like the Growth tab of the home hero: the heading, the description and four job
+/* EVI prepares, you approve (docs/crm-new-content.md, Section E). Built like the Growth tab of the home hero: the heading, the description and four job
    pills on the left, one story card on the right. Each pill plays one short story in the card. The four stories play once, one after the other, when the
    section first comes into view, and then rest. They never loop. A click on a pill plays that job again, once. With reduced motion the card shows the
    finished story and the pills still switch it. */
@@ -14,10 +14,10 @@ const I = (d: ReactNode) => (
 );
 
 const JOBS = [
-  { name: "Nudge idle proposals", line: "EVI flags proposals with no reply, and the agent prepares the follow up.", done: "3 follow ups sent" },
-  { name: "Respond to new leads", line: "EVI shows the new leads, and the agent scores, assigns and moves them along.", done: "3 leads moved to Contacted" },
-  { name: "Prepare meeting briefs", line: "EVI pulls the account history, and the agent puts the brief on the record before the call.", done: "Brief on the Northgate record" },
-  { name: "Chase renewals", line: "EVI flags renewals approaching their date, and the agent drafts the reminder.", done: "3 reminders sent" },
+  { name: "Nudge idle proposals", line: "EVI flags proposals with no reply, and prepares the follow up for your approval.", done: "3 follow ups sent" },
+  { name: "Respond to new leads", line: "EVI shows the new leads, and scores, assigns and moves them along once you confirm.", done: "3 leads moved to Contacted" },
+  { name: "Prepare meeting briefs", line: "EVI pulls the account history, and puts the brief on the record before the call.", done: "Brief on the Northgate record" },
+  { name: "Chase renewals", line: "EVI flags renewals approaching their date, and drafts the reminder for you to approve.", done: "3 reminders sent" },
 ];
 
 export function CrmJobs() {
@@ -58,13 +58,13 @@ export function CrmJobs() {
       <style>{css}</style>
       <div className="jb-in">
         <div className="jb-left">
-          <h2 id="jb-h2" className="jb-h2"><span className="l">EVI finds the follow ups,</span> <span className="b">and agents prepare them.</span></h2>
-          <p className="jb-p">EVI, the EVOQ AI assistant, finds stalled deals and overdue follow ups. Agents handle defined tasks, then return the result for your review.</p>
+          <h2 id="jb-h2" className="jb-h2"><span className="l">EVI finds the follow ups,</span> <span className="b">and prepares them.</span></h2>
+          <p className="jb-p">EVI, the EVOQ AI assistant, finds stalled deals and overdue follow ups. It prepares defined tasks, then returns the plan for your review.</p>
           <p className="jb-pick">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v14M6 12l6 6 6-6" /></svg>
             Pick a job to see it play
           </p>
-          <div className="jb-list" role="group" aria-label="Jobs EVI and the agents do">
+          <div className="jb-list" role="group" aria-label="Jobs EVI does">
             {JOBS.map((j, n) => {
               const on = n === job;
               const mark = on && playing ? <i className="jb-live" aria-hidden="true" /> : I(<path d="M8 5v14l11-7z" fill="currentColor" stroke="none" />);

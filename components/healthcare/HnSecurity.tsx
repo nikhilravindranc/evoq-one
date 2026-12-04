@@ -8,7 +8,7 @@ import { Head } from "./HnUi";
 const CARDS: { t: string; d: string }[] = [
   { t: "Access by role", d: "Owners set who can see patient data, clinical notes, photos, financials and reports, by role." },
   { t: "Audit log", d: "Sensitive changes, refunds, permission changes and AI actions are written to an audit log." },
-  { t: "AI with your approval", d: "Agents list items for your team to review. How much approval an action needs is a setting you choose." },
+  { t: "AI with your approval", d: "EVI lists items for your team to review. How much approval an action needs is a setting you choose." },
   { t: "Your country's rules", d: "Your deployment follows the data protection rules of the country where you run EVOQ, such as HIPAA, GDPR or the DPDP Act." },
   { t: "Agreements and hosting", d: "Data processing terms and hosting are agreed in your contract, and follow the rules of your country." },
 ];

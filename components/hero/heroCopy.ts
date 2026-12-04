@@ -11,37 +11,37 @@ export const HERO_COPY: Record<HeroView, { label: string; lead?: string; headlin
     label: "EVOQ",
     lead: "Run every team on apps",
     headline: "built to work together.",
-    text: "EVOQ brings sales, service, operations, people and finance into connected apps. EVI and AI agents prepare work from your records, and you choose how much they do on their own.",
+    text: "EVOQ brings sales, service, operations, people and finance into connected apps. EVI prepares work from your records as plans you review and approve, and you choose how much it does on its own.",
   },
   growth: {
     label: "Growth · CRM, Campaigns, ConfigX",
     headline: "Know which deals need a follow up this week.",
-    text: "CRM holds the open deals. Ask EVI, and an agent drafts the follow up emails for your review.",
+    text: "CRM holds the open deals. Ask EVI, and it drafts the follow up emails as a plan for your review.",
   },
   operations: {
     label: "Operations · ServiceOps, Projects, Desk, Bookings",
     headline: "Find out why a ticket is stuck, and get the job booked.",
-    text: "Desk holds the ticket and ServiceOps holds the technician schedule. EVI checks both, and an agent prepares the booking and the customer notice.",
+    text: "Desk holds the ticket and ServiceOps holds the technician schedule. EVI checks both, and prepares the booking and the customer notice for your approval.",
   },
   people: {
     label: "People · HRMS, Skillberry",
     headline: "Set up a new hire's first week from a plain request.",
-    text: "HRMS holds the profile, Skillberry the training and Projects the team board. An agent fills the week across all three.",
+    text: "HRMS holds the profile, Skillberry the training and Projects the team board. EVI fills the week across all three, ready for your approval.",
   },
   finance: {
     label: "Finance · Billing, Inventory",
     headline: "See what is overdue and send the reminders.",
-    text: "Billing lists the overdue invoices and Inventory flags items below reorder level. An agent drafts a reminder for each customer.",
+    text: "Billing lists the overdue invoices and Inventory flags items below reorder level. EVI drafts a reminder for each customer, ready to approve.",
   },
   platform: {
     label: "Platform · Sync",
     headline: "Find out why records failed to sync, and fix them.",
-    text: "Sync connects EVOQ apps with your existing systems. When orders fail to reach Inventory, an agent finds the cause, proposes a fix and tells you what still needs a person.",
+    text: "Sync connects EVOQ apps with your existing systems. When orders fail to reach Inventory, EVI finds the cause, proposes a fix and tells you what still needs a person.",
   },
   ai: {
-    label: "EVOQ AI · EVI and agents",
+    label: "EVOQ AI · EVI",
     headline: "Ask about a customer and see where each answer came from.",
-    text: "EVI answers from the records in your EVOQ apps and shows its sources. For each agent you choose the approval mode, from asking before every action to running automatically.",
+    text: "EVI answers from the records in your EVOQ apps and shows its sources. For each task you choose the approval mode, from asking before every action to running automatically.",
   },
 };
 

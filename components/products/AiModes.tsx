@@ -15,8 +15,8 @@ const MS = 6500;
 
 const MODES: [string, string][] = [
   ["Ask EVI", "Get answers and next steps across your products."],
-  ["Assign an agent", "Give defined, multi-step work to an AI agent."],
-  ["Let agents run automatically", "Run tasks from schedules, events or conditions."],
+  ["Prepare a plan", "Give EVI defined, multi-step work and review the plan."],
+  ["Run automatically", "Run approved tasks from schedules, events or conditions."],
 ];
 
 const Arrow = () => <svg width={15} height={15} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" /></svg>;
@@ -57,7 +57,7 @@ function AgentScene() {
         <span style={{ width: 40, height: 40, borderRadius: 12, background: "rgba(201,198,255,.14)", border: "1px solid rgba(201,198,255,.3)", display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }}>
           <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke={LAV} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3" /><path d="M12 4v4M9 13h.01M15 13h.01M2 13v2M22 13v2" /></svg>
         </span>
-        <span style={{ lineHeight: 1.35 }}><b style={{ display: "block", fontSize: 15 }}>Collections agent</b><span style={{ fontSize: 12.5, color: "rgba(255,255,255,.6)" }}>Assigned by Priya · month-end</span></span>
+        <span style={{ lineHeight: 1.35 }}><b style={{ display: "block", fontSize: 15 }}>Invoice collection</b><span style={{ fontSize: 12.5, color: "rgba(255,255,255,.6)" }}>Assigned by Priya · month-end</span></span>
         <span style={{ marginLeft: "auto", fontSize: 12, fontWeight: 700, color: MINT, background: "rgba(93,202,165,.12)", padding: "4px 10px", borderRadius: 99 }}>Running</span>
       </motion.div>
       <div style={{ position: "relative", display: "grid", gap: 8 }}>
@@ -137,7 +137,7 @@ export function AiModes() {
         <div data-rv="0">
           <p style={{ margin: "0 0 14px", fontSize: 12, fontWeight: 700, letterSpacing: ".2em", textTransform: "uppercase", color: LAV }}>EVOQ AI</p>
           <h2 style={{ margin: 0, fontSize: 44, lineHeight: 1.1, letterSpacing: "-.025em", fontWeight: 700, color: "#fff", fontFamily: "var(--font-display), system-ui, sans-serif" }}>AI that works across your products</h2>
-          <p style={{ margin: "20px 0 0", fontSize: 17, lineHeight: 1.75, color: "rgba(255,255,255,.75)", maxWidth: "50ch" }}>EVOQ AI brings AI into the products, systems and processes where your work happens. Ask EVI for help, assign work to AI agents, or let AI work automatically.</p>
+          <p style={{ margin: "20px 0 0", fontSize: 17, lineHeight: 1.75, color: "rgba(255,255,255,.75)", maxWidth: "50ch" }}>EVOQ AI brings AI into the products, systems and processes where your work happens. Ask EVI for help, assign work to EVI, or let AI work automatically.</p>
           <div role="tablist" aria-label="Ways to use EVOQ AI" style={{ marginTop: 30, display: "grid", gap: 10, maxWidth: 520 }} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
             {MODES.map(([t, d], i) => (
               <button key={t} type="button" role="tab" aria-selected={m === i} className={`ai-tab${m === i ? " on" : ""}${paused ? " hold" : ""}`} onClick={() => { setM(i); }}>

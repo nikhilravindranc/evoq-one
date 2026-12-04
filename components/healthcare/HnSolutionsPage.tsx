@@ -27,7 +27,7 @@ const SOLS: Sol[] = [
   },
   {
     id: "patient-engagement", name: "Patient Engagement", ic: "bell", line: "Email and SMS to patient segments.",
-    points: ["Plan email and SMS campaigns by audience", "Check who is eligible before you schedule", "Send campaigns to people who agreed to hear from you", "Review a list of patients due back, prepared by the Recall agent", "Send reminders and messages through your own email or SMS provider"],
+    points: ["Plan email and SMS campaigns by audience", "Check who is eligible before you schedule", "Send campaigns to people who agreed to hear from you", "Review a list of patients due back, listed by EVI", "Send reminders and messages through your own email or SMS provider"],
     img: 3, shape: "tall", screens: () => <CampaignsScreen />, tint: SURFACE.cardPeachBlue,
   },
   {

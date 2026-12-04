@@ -142,7 +142,7 @@ function FinanceCard({ className = "", style }: { className?: string; style?: Re
           <DocIcon size={26} stroke={C.interactive} />
         </span>
         <div className="flex-1">
-          <p className="text-[20px] font-extrabold" style={{ color: C.heading }}>Finance agent</p>
+          <p className="text-[20px] font-extrabold" style={{ color: C.heading }}>Invoice Collection</p>
           <span className="mt-1 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[13.5px] font-semibold" style={{ background: "#E3F7EC", color: "#0E8F5F" }}>
             ✓ Follow-up ready
           </span>

@@ -1,3 +1,5 @@
+> SUPERSEDED by docs/no-character-plan.md: EVI is now the EVOQ AI symbol, with no characters.
+
 # Agent and EVI characters update, 2026-11-13
 
 The agents and EVI now use the new character sheets. Images were replaced in place, under the same file names, so no component needed to change for this step. To bring the live site (evoq.one) in line, copy the image files below and check the pages and sections listed.

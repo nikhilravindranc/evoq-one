@@ -109,8 +109,8 @@ const GROUPS: Group[] = [
 ];
 
 type Who = { img: string; name: string };
-const EVI = (img: string): Who => ({ img: `/characters/evi-face-${img}.png`, name: "EVI" });
-const KAI: Who = { img: "/characters/agents/bookings.webp", name: "Bookings Agent" };
+const EVI = (img: string): Who => ({ img: `/ai/evi-symbol.png`, name: "EVI" });
+const PLAN: Who = { img: "/ai/evi-symbol.png", name: "EVI plan" };
 type Ai = { who: Who; t: string; helps: string; uses: string; approval: string; demo: ReactNode; status?: Status };
 const AI: Ai[] = [
   {
@@ -130,15 +130,15 @@ const AI: Ai[] = [
     demo: <><p className="sf-q">What is waiting for approval at Head office?</p><p className="sf-a">3 requests: Town hall in Hall A, Client review in Board Room and a vendor workshop on Friday.</p></>,
   },
   {
-    who: KAI,
-    t: "Agent prepared booking actions",
-    helps: "An agent prepares an action or a recommendation for an operator to review.",
+    who: PLAN,
+    t: "Booking Plan",
+    helps: "EVI prepares an action or a recommendation for an operator to review.",
     uses: "The reservation, the space rules and the calendar around it.",
     approval: "Changes to reservations need explicit approval. Nothing is approved, cancelled or moved silently.",
     demo: <><p className="sf-k">Prepared for review</p><p className="sf-a">Reschedule the vendor workshop to Training Room 2, Friday 10:00. Impact: 1 organizer notified.</p><p className="sf-acts"><span className="sr-btn ghost sm">Reject</span><span className="sr-btn primary sm">Approve</span></p></>,
   },
   {
-    who: KAI,
+    who: PLAN,
     t: "Rescheduling and alternatives",
     helps: "Finds other spaces or times when a requested space is unavailable or a booking has to move.",
     uses: "Capacity, equipment, location and availability of comparable spaces.",
@@ -203,7 +203,7 @@ export function SpaceFeatures() {
         <div className="sr-hd-in sf-top">
           <span className="sr-label">Features</span>
           <h1 className="sr-h1">Room booking features for spaces, availability, reservations and reports.</h1>
-          <p className="sr-lead">From the space catalogue and availability rules to the public booking page, check in, reports and integrations. The AI assistants and agent actions are explained in their own section below.</p>
+          <p className="sr-lead">From the space catalogue and availability rules to the public booking page, check in, reports and integrations. EVI and the plans it prepares are explained in their own section below.</p>
           <div className="sr-ctas"><DemoButton location="space_features_top" className="sr-btn light" /><a href="#ai" className="sr-btn outline-light">Go to AI capabilities</a></div>
         </div>
       }
@@ -215,7 +215,7 @@ export function SpaceFeatures() {
           <nav className="sf-nav" aria-label="Feature groups">
             <span className="sf-nav-k">On this page</span>
             {GROUPS.map((g) => <a key={g.id} href={`#${g.id}`} className={active === g.id ? "on" : ""}>{g.t}</a>)}
-            <a href="#ai" className={`ai${active === "ai" ? " on" : ""}`}>AI assistants and agents</a>
+            <a href="#ai" className={`ai${active === "ai" ? " on" : ""}`}>EVI and booking plans</a>
           </nav>
 
           <div className="sf-main">
@@ -233,12 +233,12 @@ export function SpaceFeatures() {
             ))}
 
             <section id="ai" className="sf-ai">
-              <span className="sr-label">AI assistants and agents</span>
+              <span className="sr-label">EVI and booking plans</span>
               <h2 className="sr-h2" style={{ marginTop: 14 }}>What each assistant helps with, what it uses and where a person decides.</h2>
-              <p className="sr-lead">Assistants help visitors and operators find information and prepare work. Any change to a reservation that an agent prepares waits for explicit human approval.</p>
+              <p className="sr-lead">EVI helps visitors and operators find information and prepare work. Any change to a reservation that EVI prepares waits for explicit human approval.</p>
               <div className="sf-cast">
-                <div><span className="sf-tile big"><img src="/characters/evi-face-idle.png" alt="" width={72} height={72} loading="lazy" /></span><span><b>EVI</b><small>The assistant. Answers from your bookings and helps visitors and your team.</small></span></div>
-                <div><span className="sf-tile big"><img src="/characters/agents/bookings.webp" alt="" width={72} height={72} loading="lazy" /></span><span><b>Bookings Agent</b><small>Manages appointments, visits and schedules. Prepares changes, and a person approves them.</small></span></div>
+                <div><span className="sf-tile big"><img src="/ai/evi-symbol.png" alt="" width={72} height={72} loading="lazy" /></span><span><b>EVI</b><small>The assistant. Answers from your bookings and helps visitors and your team.</small></span></div>
+                <div><span className="sf-tile big"><img src="/ai/evi-symbol.png" alt="" width={72} height={72} loading="lazy" /></span><span><b>Booking Plan</b><small>Prepared by EVI for appointments, visits and schedules. A person approves every change.</small></span></div>
               </div>
               <div className="sf-states">
                 {STATES.map((s) => <div key={s.k} className={`sf-state ${s.c}`}><b>{s.k}</b><span>{s.d}</span></div>)}
@@ -309,8 +309,8 @@ const css = `
   .sf-ai-h div{display:grid;gap:2px;min-width:0}
   .sf-ai-card h3{font-size:19px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0!important}
   .sf-who{font-size:12.5px;font-weight:600;color:${PRIMARY}}
-  .sf-tile{display:block;width:56px;height:56px;border-radius:50%;overflow:hidden;background:#E9DCC8;flex-shrink:0;box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(180,88,58,.5)}
-  .sf-tile img{width:100%;height:100%;object-fit:cover;display:block}
+  .sf-tile{display:block;width:56px;height:56px;border-radius:50%;overflow:hidden;background:#fff;flex-shrink:0;box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(180,88,58,.5)}
+  .sf-tile img{width:100%;height:100%;object-fit:contain;padding:16%;box-sizing:border-box;display:block}
   .sf-tile.big{width:72px;height:72px}
   .sf-cast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:26px 0 0}
   .sf-cast>div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 0 0 1px rgba(43,33,28,.07)}

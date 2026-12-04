@@ -82,9 +82,9 @@ function Panel({ s, t, b, steps, icons, reduce }: { s: Solution; t: number; b: R
     <div className="sa-panel">
       <div className="sa-panel-h">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/characters/evi.webp" alt="" className="sa-evi" />
+        <img src="/ai/evi-symbol.png" alt="" className="sa-evi" style={{ objectFit: "contain", padding: 3, background: "#fff", boxSizing: "border-box" }} />
         <b>EVI</b>
-        <span>AI agent</span>
+        <span>Assistant</span>
       </div>
       <motion.div className="sa-ask" initial={false} animate={{ opacity: t >= b.req ? 1 : 0, y: t >= b.req ? 0 : 6 }} transition={{ duration: 0.35, ease }}>
         <span>{request.slice(0, typedN)}{typedN < request.length && <i className="sa-caret" />}</span>
@@ -188,7 +188,7 @@ function Narrow({ s }: { s: Solution }) {
       <div className="sa-narrow-evi">
         <div className="sa-panel-h">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/characters/evi.webp" alt="" className="sa-evi" />
+          <img src="/ai/evi-symbol.png" alt="" className="sa-evi" style={{ objectFit: "contain", padding: 3, background: "#fff", boxSizing: "border-box" }} />
           <b>EVI</b>
           <span>{s.request}</span>
         </div>

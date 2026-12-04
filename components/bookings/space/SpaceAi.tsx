@@ -7,14 +7,13 @@ import { BG, DEEP, INK, LINE, MUTED, NEUTRAL, PRIMARY } from "./palette";
 import { SPACE_IMG } from "./ui";
 
 /* AI assistants: three steps on the left, one conversation on the right that moves from a visitor asking,
-   to the team asking, to an agent preparing a change that a person approves. Only two characters appear:
-   EVI where an assistant answers and the Bookings Agent where an agent prepares. The scenes take turns once, then wait. */
+   to the team asking, to EVI preparing a change that a person approves. EVI appears only as the EVOQ AI symbol. The scenes take turns once, then wait. */
 
-const VIEWS = ["Visitor asks", "Team asks", "Agent prepares"] as const;
+const VIEWS = ["Visitor asks", "Team asks", "EVI prepares"] as const;
 const STEPS = [
   ["Ask", "Visitors and your team describe what they need, the way they would tell a colleague."],
   ["Get matches", "EVI answers from your spaces, rules and bookings."],
-  ["Approve", "The Bookings Agent prepares a change with its impact. A person approves it before anything moves."],
+  ["Approve", "EVI prepares a change with its impact. A person approves it before anything moves."],
 ];
 const DWELL = 7000;
 
@@ -37,7 +36,7 @@ export function SpaceAi() {
         <div className="ai-copy" data-rv="0">
           <span className="sr-label">AI assistants</span>
           <h2 className="sr-h2" style={{ marginTop: 14 }}>Booking help that asks before it acts.</h2>
-          <p className="sr-lead">EVI answers from your bookings, and the Bookings Agent prepares changes for your team to review. Nothing moves until a person approves it.</p>
+          <p className="sr-lead">EVI answers from your bookings and prepares changes for your team to review. Nothing moves until a person approves it.</p>
           <ol className="ai-steps">
             {STEPS.map(([t, d], i) => (
               <li key={t}><b>{i + 1}</b><span><em>{t}</em>{d}</span></li>
@@ -62,7 +61,7 @@ export function SpaceAi() {
                 <div className="ai-me">I need a room for 10 people with a screen, Thursday afternoon.</div>
                 <div className="ai-bot">
                   <div>
-                    <span className="ai-who"><img src="/characters/evi-face-idle.png" alt="" width={24} height={24} />EVI</span>
+                    <span className="ai-who"><img src="/ai/evi-symbol.png" alt="" width={24} height={24} />EVI</span>
                     <span className="ai-crit"><em>Thu 19 Nov</em><em>13:00 to 17:00</em><em>10+ seats</em><em>Screen</em></span>
                     <div className="ai-opt"><img src={SPACE_IMG.board} alt="" /><span><b>Board Room</b><small>12 seats · Display</small></span><em className="sr-badge ok">Free 14:00</em></div>
                     <div className="ai-opt"><img src={SPACE_IMG.training} alt="" /><span><b>Training Room 2</b><small>24 seats · Projector</small></span><em className="sr-badge warn">Needs approval</em></div>
@@ -75,7 +74,7 @@ export function SpaceAi() {
                 <div className="ai-me">What needs my attention today?</div>
                 <div className="ai-bot">
                   <div>
-                    <span className="ai-who"><img src="/characters/evi-face-idle.png" alt="" width={24} height={24} />EVI</span>
+                    <span className="ai-who"><img src="/ai/evi-symbol.png" alt="" width={24} height={24} />EVI</span>
                     {[
                       ["2 requests waiting for approval", "Town hall and Client review", "warn", "Review"],
                       ["1 conflict", "Hall A is blocked on Friday morning and a workshop is booked there", "off", "Open"],
@@ -90,10 +89,10 @@ export function SpaceAi() {
             {v === 2 && (
               <>
                 <div className="ai-bot">
-                  <div><span className="ai-who"><img src="/characters/evi-face-idle.png" alt="" width={24} height={24} />EVI</span><p className="ai-say">Hall A is blocked on Friday morning, so I asked the Bookings Agent to prepare a move for the vendor workshop.</p></div>
+                  <div><span className="ai-who"><img src="/ai/evi-symbol.png" alt="" width={24} height={24} />EVI</span><p className="ai-say">Hall A is blocked on Friday morning, so I asked the Bookings Agent to prepare a move for the vendor workshop.</p></div>
                 </div>
                 <div className="ai-prep">
-                  <div className="ai-prep-h"><img src="/characters/agents/bookings.webp" alt="Bookings Agent" width={26} height={26} /><span>Bookings Agent · prepared for review</span><em className={`sr-badge ${decision === "approved" ? "ok" : decision === "rejected" ? "off" : "warn"}`}>{decision === "approved" ? "Approved" : decision === "rejected" ? "Rejected" : "Waiting"}</em></div>
+                  <div className="ai-prep-h"><img src="/ai/evi-symbol.png" alt="EVI" width={26} height={26} /><span>EVI plan · prepared for review</span><em className={`sr-badge ${decision === "approved" ? "ok" : decision === "rejected" ? "off" : "warn"}`}>{decision === "approved" ? "Approved" : decision === "rejected" ? "Rejected" : "Waiting"}</em></div>
                   <b>Move the vendor workshop to Training Room 2</b>
                   <dl>
                     <div><dt>When</dt><dd>Friday, 09:00 to 11:00</dd></div>
@@ -151,7 +150,7 @@ const css = `
   .ai-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 11px;border-radius:11px;background:#fff;box-shadow:0 0 0 1px ${LINE}}
   .ai-prep{background:${BG};border-radius:16px;padding:14px 16px;display:grid;gap:10px;box-shadow:0 0 0 1px ${LINE}}
   .ai-prep-h{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:${PRIMARY};font-family:var(--font-display),system-ui,sans-serif}
-  .ai-who img,.ai-prep-h img{width:24px;height:24px;border-radius:50%;object-fit:cover;background:#E9DCC8;box-shadow:0 0 0 1.5px #fff,0 0 0 3px rgba(180,88,58,.5);flex-shrink:0}
+  .ai-who img,.ai-prep-h img{width:24px;height:24px;border-radius:50%;object-fit:contain;padding:4px;box-sizing:border-box;background:#fff;box-shadow:0 0 0 1.5px #fff,0 0 0 3px rgba(180,88,58,.5);flex-shrink:0}
   .ai-prep-h .sr-badge{margin-left:auto;letter-spacing:0;text-transform:none}
   .ai-prep>b{font-family:var(--font-display),system-ui,sans-serif;font-size:16px;color:${DEEP}}
   .ai-prep dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}

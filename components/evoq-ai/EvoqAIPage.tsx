@@ -217,7 +217,7 @@ const MailIcon = (p: IP) => (
 
 
 
-/* glyphs for the AI agents orbit + chat input */
+/* glyphs for the AI tasks orbit + chat input */
 const ChartGlyph = () => (
   <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
     <defs><linearGradient id="gl-chart" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#38A3FF" /><stop offset="1" stopColor="#2363E8" /></linearGradient></defs>
@@ -273,10 +273,10 @@ const INTERACTION_MODES = [
     outcome: { label: ["Answer", "or next step"], icon: MessageIcon, tone: { fg: C.primary, bg: "#EFEFFF" } },
   },
   {
-    tab: "Assign an agent",
-    title: ["Assign an agent", "give work to an agent"],
+    tab: "Assign a task",
+    title: ["Assign a task", "give work to EVI"],
     quote: "Review overdue invoices and prepare follow-up actions.",
-    desc: "An agent carries out the defined task and returns the result.",
+    desc: "EVI carries out the defined task and returns a plan for your approval.",
     icon: BotIcon,
     tone: { fg: C.primary, bg: C.aiHighlight },
     outcome: { label: ["Result", "or approval"], icon: DocIcon, tone: { fg: GREEN.fg, bg: GREEN.bg } },
@@ -291,8 +291,8 @@ const INTERACTION_MODES = [
     outcome: { label: ["Action", "in context"], icon: BoltIcon, tone: { fg: C.interactive, bg: "#E8EEFF" } },
   },
   {
-    tab: "Let agents work automatically",
-    title: ["Let agents", "run automatically"],
+    tab: "Run tasks automatically",
+    title: ["Run tasks", "automatically"],
     quote: "",
     desc: "Run defined tasks from schedules, events, or conditions without waiting for a request.",
     icon: ClockIcon,
@@ -303,9 +303,9 @@ const INTERACTION_MODES = [
 
 const MODE_FLOW = [
   { trigger: "You ask", engine: "EVI works on it", fallback: "", steps: ["Finds the relevant records", "Ranks what matters most", "Suggests the next step"] },
-  { trigger: "You assign", engine: "The agent carries it out", fallback: "", steps: ["Reads the overdue invoices", "Prepares follow-up actions", "Returns it for approval"] },
+  { trigger: "You assign", engine: "EVI carries it out", fallback: "", steps: ["Reads the overdue invoices", "Prepares follow-up actions", "Returns it for approval"] },
   { trigger: "You work in an app", engine: "EVI helps in place", fallback: "", steps: ["Reads the open record", "Summarizes recent activity", "Offers actions on the spot"] },
-  { trigger: "A schedule or event fires", engine: "The agent runs on its own", fallback: "Every Monday at 9:00 AM, or when an invoice is created.", steps: ["Watches for the trigger", "Runs the defined task", "Reports the result"] },
+  { trigger: "A schedule or event fires", engine: "EVI prepares it on schedule", fallback: "Every Monday at 9:00 AM, or when an invoice is created.", steps: ["Watches for the trigger", "Prepares the defined task", "Sends the plan for approval"] },
 ];
 
 const MODE_STYLE = [
@@ -325,7 +325,7 @@ const WORK_SCENARIOS = [
     icon: TrendIcon,
     signalTitle: "3 opportunities need follow-up",
     signalDesc: "No activity has been recorded for 7 days.",
-    agentName: "Sales agent",
+    agentName: "Quote Follow-up",
     eviDesc: "Reviews account activity, previous conversations, and opportunity status.",
     agentDesc: "Prepares personalized follow-up actions.",
     result: "3 follow-ups ready for review.",
@@ -339,7 +339,7 @@ const WORK_SCENARIOS = [
     icon: WrenchIcon,
     signalTitle: "4 service visits need attention",
     signalDesc: "Open work orders require action.",
-    agentName: "Service agent",
+    agentName: "Dispatch Recovery",
     eviDesc: "Reviews work order status, technician activity, asset history, and SLA.",
     agentDesc: "Identifies priority actions and prepares the next steps.",
     result: "Priority service actions ready for dispatch.",
@@ -353,7 +353,7 @@ const WORK_SCENARIOS = [
     icon: CardIcon,
     signalTitle: "7 invoices are overdue",
     signalDesc: "Invoices have passed their due dates.",
-    agentName: "Finance agent",
+    agentName: "Invoice Collection",
     eviDesc: "Reviews outstanding amounts, payment history, and account activity.",
     agentDesc: "Prepares the required customer follow-ups.",
     result: "Follow-up actions ready for approval.",
@@ -367,7 +367,7 @@ const WORK_SCENARIOS = [
     icon: FlagIcon,
     signalTitle: "1 project needs review",
     signalDesc: "Several project items are overdue.",
-    agentName: "Project agent",
+    agentName: "Project Update",
     eviDesc: "Reviews project activity, tasks, and recent updates.",
     agentDesc: "Identifies items requiring attention and prepares a project update.",
     result: "A concise project status update is ready.",
@@ -678,12 +678,12 @@ function CrossSystemDiagram() {
       <div className="flex w-full flex-col items-center lg:w-[270px] lg:shrink-0">
         <div className="relative w-full rounded-[22px] p-5 text-center" style={{ ...SOFT_CARD, minHeight: 2 * (hub - 36), marginTop: 36 }}>
           <span className="mx-auto flex h-10 w-10 overflow-hidden rounded-full" style={{ background: "#E9E4FF" }}>
-            <Image src="/characters/evi.webp" alt="EVI" width={80} height={80} className="h-10 w-10 object-cover" />
+            <Image src="/ai/evi-symbol.png" alt="EVI" width={80} height={80} className="h-10 w-10 object-contain p-1.5" />
           </span>
           <h4 className="mt-3 text-[20px] font-extrabold" style={{ color: "#0B1230" }}>EVI</h4>
           <p className="mx-auto mt-1 max-w-[210px] text-[13px] leading-[1.5]" style={{ color: C.muted }}>Finds information across your systems and prepares the next step.</p>
           <div className="mt-4 flex flex-col gap-2 text-left">
-            {[{ t: "Search across systems", i: SearchIcon }, { t: "Combine relevant data", i: DocIcon }, { t: "Prepare work or ask an agent", i: SparkleIcon }].map((r) => (
+            {[{ t: "Search across systems", i: SearchIcon }, { t: "Combine relevant data", i: DocIcon }, { t: "Prepare work for your approval", i: SparkleIcon }].map((r) => (
               <div key={r.t} className="flex items-center gap-2.5 rounded-full px-3.5 py-2.5 text-[12px] font-semibold" style={{ background: C.aiSurface, color: "#0B1230" }}>
                 <r.i size={15} stroke={C.interactive} />{r.t}
               </div>
@@ -693,12 +693,12 @@ function CrossSystemDiagram() {
         <svg width="14" height="30" viewBox="0 0 14 30" fill="none" stroke={C.primary} strokeWidth="1.4" aria-hidden="true" className="my-1"><path d="M7 0v26" strokeDasharray="3 3" /><path d="m3 22 4 5 4-5" /></svg>
         <div className="w-full rounded-[22px] p-5" style={SOFT_CARD}>
           <div className="flex items-start gap-3">
-            <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full" style={{ background: "#E9E4FF" }}>
-              <Image src="/characters/agents/collections.webp" alt="" fill sizes="40px" className="object-cover" />
+            <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full" style={{ background: "#F0EEFF" }}>
+              <Image src="/ai/evi-symbol.png" alt="" fill sizes="40px" className="object-contain p-1.5" />
             </span>
             <div>
-              <p className="text-[15px] font-extrabold" style={{ color: "#0B1230" }}>Collections Agent</p>
-              <p className="mt-1 text-[12px] leading-[1.5]" style={{ color: C.muted }}>Reviews the information, prepares follow-up actions, and completes the task.</p>
+              <p className="text-[15px] font-extrabold" style={{ color: "#0B1230" }}>Invoice Collection</p>
+              <p className="mt-1 text-[12px] leading-[1.5]" style={{ color: C.muted }}>EVI reviews the information and prepares the follow-up for your approval.</p>
             </div>
           </div>
           <div className="mt-4 flex flex-col gap-1.5">
@@ -853,10 +853,10 @@ export function EvoqAIPage() {
             <motion.div {...reveal()} className="mx-auto max-w-[760px] text-center">
               <p className="text-[13px] font-extrabold uppercase tracking-[0.28em]" style={{ color: "#2A28F0" }}>Meet EVOQ AI</p>
               <h2 className="mt-5 font-[var(--font-display)] text-[30px] font-extrabold leading-[1.15] tracking-[-0.02em] sm:text-[38px]" style={{ color: "#0B1230" }}>
-                <span style={{ color: "#2A28F0" }}>EVI</span> guides the work.<br />Agents perform the work.
+                <span style={{ color: "#2A28F0" }}>EVI</span> prepares the work.<br />You approve it.
               </h2>
               <p className="mx-auto mt-5 max-w-[640px] text-[16px] leading-[1.7]" style={{ color: C.body }}>
-                Get answers, find what matters, and take the next step with EVI. Use AI agents to handle specific tasks across your EVOQ apps.
+                Get answers, find what matters, and take the next step with EVI. Hand EVI specific tasks across your EVOQ apps and review the plan before anything happens.
               </p>
             </motion.div>
 
@@ -871,7 +871,7 @@ export function EvoqAIPage() {
                       </p>
                     </motion.div>
                     <motion.div className="flex items-start gap-3" initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={VP} transition={{ duration: 0.55, delay: 1.3, ease: EASE }}>
-                      <Image src="/evoq-ai/evi-avatar.webp" alt="" width={371} height={380} sizes="96px" className="h-11 w-11 shrink-0 rounded-full bg-[#F0EEFF] object-cover" />
+                      <Image src="/ai/evi-symbol.png" alt="" width={96} height={96} sizes="96px" className="h-11 w-11 shrink-0 rounded-full bg-[#F0EEFF] object-contain p-2" />
                       <p className="rounded-[20px] rounded-tl-[6px] px-4 py-3 text-[14.5px] leading-[1.55]" style={{ background: "#fff", border: "1px solid #ECEAFB", color: "#0B1230", boxShadow: "0 16px 34px -22px rgba(60,50,200,0.5)" }}>
                         I found 3 opportunities that need follow-up this week, including <strong>Northgate Logistics</strong> and <strong>Beta Inc.</strong>
                         <br />
@@ -897,14 +897,14 @@ export function EvoqAIPage() {
                 </div>
               </motion.div>
 
-              {/* AI agents */}
+              {/* Tasks */}
               <motion.div {...reveal(0.2, 34, 30)} className="relative lg:pt-0">
-                {/* agent flow: one soft ribbon through three orbs, ending in an arrowhead (coordinates follow the supplied design) */}
+                {/* task flow: one soft ribbon through three orbs, ending in an arrowhead (coordinates follow the supplied design) */}
                 <div className="pointer-events-none relative z-[5] hidden h-[140px] lg:block">
                   <div className="absolute h-[160px]" style={{ top: -18, left: "-39%", width: "141%" }}>
                     <svg className="absolute inset-0 h-full w-full" viewBox="-260 0 940 160" preserveAspectRatio="none" fill="none" aria-hidden="true">
                       <defs>
-                        <linearGradient id="agent-ribbon" x1="-260" y1="0" x2="680" y2="0" gradientUnits="userSpaceOnUse">
+                        <linearGradient id="task-ribbon" x1="-260" y1="0" x2="680" y2="0" gradientUnits="userSpaceOnUse">
                           <stop offset="0" stopColor="#B9B5F8" stopOpacity="0" />
                           <stop offset="0.28" stopColor="#B4AFF7" stopOpacity="0.55" />
                           <stop offset="0.7" stopColor="#8B84F3" />
@@ -913,7 +913,7 @@ export function EvoqAIPage() {
                       </defs>
                       <motion.path
                         d="M-250 42 C -180 6, -90 26, 53 67 C 130 88, 175 38, 248 38 C 312 38, 332 78, 400 100 C 440 112, 468 118, 487 118 C 545 114, 600 84, 650 56"
-                        stroke="url(#agent-ribbon)"
+                        stroke="url(#task-ribbon)"
                         strokeWidth="5"
                         strokeLinecap="round"
                         vectorEffect="non-scaling-stroke"
@@ -967,17 +967,17 @@ export function EvoqAIPage() {
                 </div>
 
                 <div className="rounded-[28px] p-7 sm:p-9" style={{ background: "rgba(255,255,255,0.9)", border: "1px solid #ECEAFB", boxShadow: "0 40px 90px -50px rgba(60,50,200,0.45)" }}>
-                  <span className="inline-block rounded-full px-4 py-2 text-[12.5px] font-extrabold uppercase tracking-[0.14em]" style={{ background: "#ECEBFC", color: "#4B3FF0" }}>AI agents</span>
-                  <h4 className="mt-6 font-[var(--font-display)] text-[16px] font-extrabold leading-[1.25]" style={{ color: "#0B1230" }}>Give work to a specialist.</h4>
+                  <span className="inline-block rounded-full px-4 py-2 text-[12.5px] font-extrabold uppercase tracking-[0.14em]" style={{ background: "#ECEBFC", color: "#4B3FF0" }}>Tasks</span>
+                  <h4 className="mt-6 font-[var(--font-display)] text-[16px] font-extrabold leading-[1.25]" style={{ color: "#0B1230" }}>Give EVI a defined task.</h4>
                   <p className="mt-4 text-[15.5px] leading-[1.7]" style={{ color: C.body }}>
-                    AI agents handle defined tasks that require multiple steps, decisions, or actions. They work with information across EVOQ apps, then return results or take approved actions.
+                    EVI handles defined tasks that need multiple steps, decisions, or actions. It works with information across EVOQ apps, then returns a plan for you to approve before anything is sent or changed.
                   </p>
                   <a
                     href="#ask-assign-act"
                     className="mt-7 inline-flex items-center gap-3 rounded-[14px] px-7 py-4 text-[16px] font-bold text-white no-underline transition-transform hover:-translate-y-0.5"
                     style={{ background: "#4B3FF0", boxShadow: "0 18px 36px -16px rgba(75,63,240,0.75)" }}
                   >
-                    Explore AI agents
+                    Explore how tasks work
                     <ArrowIcon size={18} stroke="#fff" />
                   </a>
                 </div>
@@ -1130,8 +1130,8 @@ export function EvoqAIPage() {
                   EVOQ AI can work with information and actions made available through your connected systems.
                 </p>
                 <p className="mt-4 text-[15.5px] leading-[1.75]" style={{ color: C.body }}>
-                  EVI can use that information to answer questions and prepare work. AI agents can use it to perform
-                  defined tasks across the products and systems available to them.
+                  EVI can use that information to answer questions, prepare work and carry out
+                  defined tasks across the products and systems available to it.
                 </p>
 
                 <a
@@ -1161,7 +1161,7 @@ export function EvoqAIPage() {
               <h2 className="mt-4 font-[var(--font-display)] text-[30px] font-extrabold leading-[1.15] tracking-[-0.02em] sm:text-[38px]" style={{ color: C.heading }}>
                 A signal comes in.{" "}
                 <span style={{ backgroundImage: "linear-gradient(90deg, #3333CC, #5C5CFF 60%, #8484FF)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>
-                  EVI and an agent take it from there.
+                  EVI takes it from there.
                 </span>
               </h2>
               <p className="mx-auto mt-5 max-w-[680px] text-[16px] leading-[1.7]" style={{ color: C.body }}>
@@ -1252,7 +1252,7 @@ export function EvoqAIPage() {
                     {[
                       { k: "Signal", t: scenario.signalTitle, p: scenario.signalDesc, icon: SparkleIcon, kind: "normal" },
                       { k: "EVI", t: "Understands the situation", p: scenario.eviDesc, icon: SparkleIcon, kind: "evi" },
-                      { k: `Agent · ${scenario.agentName}`, t: scenario.agentDesc, p: scenario.agentP, icon: CheckCircleIcon, kind: "normal" },
+                      { k: `EVI plan · ${scenario.agentName}`, t: scenario.agentDesc, p: scenario.agentP, icon: CheckCircleIcon, kind: "normal" },
                       { k: "Result", t: scenario.result, p: scenario.resultP, icon: CheckCircleIcon, kind: "result" },
                     ].map((st, idx, arr) => {
                       const evi = st.kind === "evi";
@@ -1369,7 +1369,7 @@ export function EvoqAIPage() {
               </div>
               <div className="lg:max-w-[460px]">
                 <p className="text-[13.5px] leading-[1.6]" style={{ color: C.body }}>
-                  EVI and AI agents work with the context of your industry to:
+                  EVI works with the context of your industry to:
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {[

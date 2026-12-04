@@ -25,7 +25,7 @@ const PLANS: Plan[] = [
   { n: "Scale", jobs: "5,000", d: "For high-volume service operations with greater capacity requirements and customer-facing automation.", p: { IN: [89999, 80999], INT: [999, 899] },
     f: ["5,000 jobs per month", "200 user/technician accounts", "250 customer accounts", "10,000 products, assets and spare parts", "100 GB storage", "Web-chat receptionist"] },
   { n: "Enterprise", jobs: "10,000+", ent: true, d: "For large service organizations with custom operational, deployment and integration requirements.",
-    f: ["10,000+ jobs per month", "Custom user and technician accounts", "Custom customer capacity", "Custom product, asset and spare-parts capacity", "Custom storage allocation", "Web-chat receptionist", "Phone and SMS receptionist entitlement", "Remote video expert entitlement", "Scheduled daily agent execution entitlement", "Review import and automatic posting entitlement", "Custom implementation and commercial terms"] },
+    f: ["10,000+ jobs per month", "Custom user and technician accounts", "Custom customer capacity", "Custom product, asset and spare-parts capacity", "Custom storage allocation", "Web-chat receptionist", "Phone and SMS receptionist entitlement", "Remote video expert entitlement", "Scheduled daily EVI plans entitlement", "Review import and automatic posting entitlement", "Custom implementation and commercial terms"] },
 ];
 
 const money = (c: Cur, n: number) => (c === "IN" ? "₹" + n.toLocaleString("en-IN") : "$" + n.toLocaleString("en-US"));
@@ -50,7 +50,7 @@ const COMPARE: { t: string; rows: [string, string[]][] }[] = [
     ["Phone receptionist", [N, N, N, N, "Enterprise entitlement"]],
     ["SMS receptionist", [N, N, N, N, "Enterprise entitlement"]],
     ["Remote video expert", [N, N, N, N, "Enterprise entitlement"]],
-    ["Scheduled daily agent execution", [N, N, N, N, "Enterprise entitlement"]],
+    ["Scheduled daily EVI plans", [N, N, N, N, "Enterprise entitlement"]],
     ["Review import and automatic posting", [N, N, N, N, "Enterprise entitlement"]],
     ["Custom integrations and development", [N, N, N, N, "Scope-based"]],
     ["Custom capacity and deployment arrangements", [N, N, N, N, Y]],

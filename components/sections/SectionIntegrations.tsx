@@ -53,7 +53,7 @@ export function SectionIntegrations() {
         </motion.ul>
 
         <motion.p className="int-note" {...fadeUp(0.12)}>
-          Connecting a tool does not give AI agents access to it. Agents only use the data and actions you permit.
+          Connecting a tool does not give EVI access to it. EVI only uses the data and actions you permit.
         </motion.p>
 
         <motion.a href="/integrations" className="int-link" {...fadeUp(0.14)}>

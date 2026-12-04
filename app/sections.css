@@ -3342,3 +3342,20 @@
 .rv-card header .rv-file { font-size: 12px; color: #8A90A0; }
 .rv-stage { position: relative; width: 100%; overflow: hidden; border-radius: 14px; background: linear-gradient(180deg, #fff 0%, #F6F5FF 60%, #fff 100%); }
 @media (max-width: 980px) { .rv-card { grid-template-columns: 1fr; } }
+
+/* EVI context section, static (no scroll effect): cards left and right, the EVI symbol in the middle, the plan below */
+.s-wcs { height: auto; padding: 88px 0 96px; }
+.wcs-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 260px) minmax(0, 1fr); gap: 28px; align-items: center; }
+.wcs-col { display: grid; gap: 14px; }
+.wcs-mark { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.wcs-glow { position: absolute; left: 50%; top: 42%; width: 150%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(110,100,255,.26), rgba(110,100,255,0)); pointer-events: none; }
+.wcs-symbol { position: relative; width: min(200px, 56vw); height: auto; }
+.wcs-mark .wc-state { position: relative; margin-top: 6px; }
+.wcs-out { max-width: 720px; margin: 26px auto 0; }
+@media (max-width: 900px) {
+  .s-wcs { padding: 56px 0 64px; }
+  .wcs-stage { grid-template-columns: 1fr; gap: 14px; }
+  .wcs-mark { order: -1; margin: 4px 0 10px; }
+  .wcs-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) { .wcs-col { grid-template-columns: 1fr; } }

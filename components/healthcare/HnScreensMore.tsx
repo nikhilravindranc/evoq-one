@@ -133,11 +133,11 @@ const clock = (t: number) => { const h = Math.floor(t), m = Math.round((t - h) *
 
 export function CalendarScreen() {
   return (
-    <Frame page="Calendar" label="The Calendar screen of the EVOQ app in its Day view by provider, redrawn with sample data: three providers, their appointments and seven schedule gaps found by the Appointment Agent.">
+    <Frame page="Calendar" label="The Calendar screen of the EVOQ app in its Day view by provider, redrawn with sample data: three providers, their appointments and seven schedule gaps found by the EVI.">
       <Head title="Calendar" sub="Wednesday, October 7, 2026" />
       <div className="sk-calbar" aria-hidden="true">
         <div className="sk-seg"><span className="on">Day</span><span>Week</span><span>Month</span></div>
-        <span className="sk-agent">Appointment Agent found 7 schedule gaps today</span>
+        <span className="sk-agent">EVI found 7 schedule gaps today</span>
       </div>
       <div className="sk-cal" aria-hidden="true">
         <div className="sk-cal-hours">{[9, 10, 11, 12].map((h) => <i key={h} style={{ top: (h - START) * HOUR }}>{h === 12 ? "12 PM" : `${h} AM`}</i>)}</div>
@@ -247,9 +247,9 @@ const FUPS: { n: string; ty: string; due: string; who: string; st: string }[] = 
 
 export function FollowUpsScreen() {
   return (
-    <Frame page="Follow-ups" label="The Follow-ups screen of the EVOQ app, redrawn with sample data: three due today, two overdue, five upcoming, and the Follow-up Agent finding five patients needing attention.">
+    <Frame page="Follow-ups" label="The Follow-ups screen of the EVOQ app, redrawn with sample data: three due today, two overdue, five upcoming, and EVI finding five patients needing attention.">
       <Head title="Follow-ups" sub="Patients who need to return or be contacted" chips={[["3", "Due today"], ["2", "Overdue"], ["5", "Upcoming"], ["1", "Completed"]]} />
-      <div className="sk-banner" aria-hidden="true"><span>Follow-up Agent found 5 patients needing attention.</span><b>Review follow-ups</b></div>
+      <div className="sk-banner" aria-hidden="true"><span>EVI found 5 patients needing attention.</span><b>Review follow-ups</b></div>
       <div className="sk-tabs" aria-hidden="true">{["Due today 3", "Overdue 2", "Upcoming 5", "Completed 1"].map((t, i) => <span key={t} className={i === 0 ? "on" : ""}>{t}</span>)}</div>
       <ul className="sk-rows sk-fu">
         {FUPS.map((f) => (
@@ -330,19 +330,19 @@ export function ConversionScreen() {
   );
 }
 
-/* ---------- Ask EVI and the agents ---------- */
+/* ---------- Ask EVI and its plans ---------- */
 const AGENTS: [string, string][] = [
-  ["Follow-up Agent", "5 patients need attention"],
-  ["Appointment Agent", "7 schedule gaps today"],
-  ["Visit Preparation Agent", "14 upcoming visits to prepare"],
-  ["Practice Insights Agent", "4 observations from today's activity"],
-  ["No-show Agent", "1 no-show today"],
-  ["Recall Agent", "6 patients due to return"],
+  ["Follow-up plan", "5 patients need attention"],
+  ["Appointment plan", "7 schedule gaps today"],
+  ["Visit preparation plan", "14 upcoming visits to prepare"],
+  ["Practice insights plan", "4 observations from today's activity"],
+  ["No-show plan", "1 no-show today"],
+  ["Recall plan", "6 patients due to return"],
 ];
 
 export function AskEviScreen() {
   return (
-    <Frame page="Ask EVI" label="Ask EVI in the EVOQ app, redrawn with sample data: the answer to who is waiting now, and the six agents with what each found this morning.">
+    <Frame page="Ask EVI" label="Ask EVI in the EVOQ app, redrawn with sample data: the answer to who is waiting now, and the six EVI plans with what each found this morning.">
       <div className="sk-two evi">
         <section className="sk-chat" aria-label="Ask EVI">
           <div className="sk-chat-h"><i className="sk-evi" aria-hidden="true">E</i><span><b>EVI</b><small>Practice assistant</small></span></div>
@@ -359,9 +359,9 @@ export function AskEviScreen() {
           </div>
           <p className="sk-foot">EVI summarizes documented records. It does not diagnose or recommend treatment, placement or dosage.</p>
         </section>
-        <section className="sk-panel" aria-label="Agents">
-          <h4>Agents</h4>
-          <p className="sk-sub">Agents surface items for your team. Nothing changes until a person approves it.</p>
+        <section className="sk-panel" aria-label="EVI plans">
+          <h4>EVI plans</h4>
+          <p className="sk-sub">EVI surfaces items for your team. Nothing changes until a person approves it.</p>
           <ul className="sk-agents">{AGENTS.map(([n, r]) => <li key={n}><span className="sk-who"><b>{n}</b><small>{r}</small></span><Pill tone="arr">Enabled</Pill></li>)}</ul>
         </section>
       </div>

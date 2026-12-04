@@ -13,7 +13,7 @@ import { Demo, Mark, SyncMark, SyncShell } from "./Shell";
 import { VisBuilder, VisConnections, VisMapping, VisMonitoring, VisReports, VisSettings, visCss } from "./Visuals";
 
 /* EVOQ Sync v1 home, nine sections: hero, the problem, how it works, integration scenarios, monitoring, data mapping
-   and workflow automation, EVI and the Sync Agent, application compatibility, final call to action. Records, IDs and
+   and workflow automation, EVI, application compatibility, final call to action. Records, IDs and
    times in the visuals are the seeded demo workspace of the Sync app, and the screens are captures of that app. */
 
 export const Label = ({ children }: { children: ReactNode }) => <span className="sx-label">{children}</span>;
@@ -88,7 +88,7 @@ function useHeroLoop() {
 }
 
 function EviAvatar() {
-  return <img src={`${IMG}/characters/evi-head.webp`} alt="" />;
+  return <img src={`/ai/evi-symbol.png`} alt="" />;
 }
 
 function HeroCard({ beat }: { beat: number }) {
@@ -357,7 +357,7 @@ const TOUR: { id: string; t: string; d: string; vis: () => ReactNode }[] = [
   { id: "builder", t: "Workflow Builder", d: "Arrange the steps on a visual canvas and test them on sample data.", vis: VisBuilder },
   { id: "monitoring", t: "Monitoring", d: "See what failed, the likely cause and a suggested next step.", vis: VisMonitoring },
   { id: "reports", t: "Reports", d: "Review volume, reliability and performance over time.", vis: VisReports },
-  { id: "security", t: "Controls and settings", d: "Roles, security settings and what the Sync Agent may do.", vis: VisSettings },
+  { id: "security", t: "Controls and settings", d: "Roles, security settings and what EVI may do.", vis: VisSettings },
 ];
 
 function Tour() {
@@ -393,10 +393,10 @@ function Tour() {
   );
 }
 
-/* ---------- 7 EVI and the Sync Agent: one app window that steps through ask, review, approve ---------- */
+/* ---------- 7 EVI: one app window that steps through ask, review, approve ---------- */
 const EV_STEPS = [
   { t: "Ask EVI", d: "EVI reads the screen you are on and explains the failure: what happened, the likely cause and a suggested fix." },
-  { t: "Review the proposal", d: "The Sync Agent prepares the fix with the facts it saw, what it infers, the before and after, and the risk." },
+  { t: "Review the proposal", d: "EVI prepares the fix with the facts it saw, what it infers, the before and after, and the risk." },
   { t: "Approve or reject", d: "Your decision is recorded in History with your name and the time." },
 ];
 const CAPS = ["Integration Setup", "Integration Management", "Mapping", "Transformation", "Monitoring", "Error Diagnosis", "Optimization"];
@@ -405,7 +405,7 @@ const WF = [["Trigger", "ok"], ["Retrieve record", "ok"], ["Validate required fi
 function EviPanel() {
   return (
     <>
-      <div className="es-hd"><img src={`${IMG}/characters/evi-head.webp`} alt="" /><div><b>EVI</b><small>Looking at: Execution EX-20491</small></div></div>
+      <div className="es-hd"><img src={`/ai/evi-symbol.png`} alt="" /><div><b>EVI</b><small>Looking at: Execution EX-20491</small></div></div>
       <p className="es-me">Diagnose with EVI</p>
       <div className="es-ans">
         <h5>What happened <i>observed</i></h5>
@@ -423,7 +423,7 @@ function EviPanel() {
 function Proposal() {
   return (
     <>
-      <div className="es-hd"><img src={`/characters/agents/sync.webp`} alt="" /><div><b>Sync Agent</b><small>Error Diagnosis · Change active mapping</small></div></div>
+      <div className="es-hd"><img src={`/ai/evi-symbol.png`} alt="" /><div><b>EVI plan</b><small>Error Diagnosis · Change active mapping</small></div></div>
       <b className="es-t">Make “Tax ID” optional for non-EMEA accounts</b>
       <div className="es-row"><small>Observed</small><span>All 3 failing accounts are outside EMEA.</span></div>
       <div className="es-row"><small>Inferred</small><span>Mapping v7 had no conditional rule. Not confirmed.</span></div>
@@ -443,22 +443,22 @@ function Decision() {
       <div className="es-done"><span><Check /></span><div><b>Decision recorded</b><small>Make “Tax ID” optional for non-EMEA accounts</small></div></div>
       <div className="es-hist">
         <small>History</small>
-        <div><i className="ok" /><div><b>Make “Tax ID” optional for non-EMEA accounts</b><span>Sync Agent · Error Diagnosis · Approved by you</span></div></div>
-        <div><i /><div><b>Retry 2 failed records in EX-20463</b><span>Sync Agent · Integration Management · Pending approval</span></div></div>
+        <div><i className="ok" /><div><b>Make “Tax ID” optional for non-EMEA accounts</b><span>EVI plan · Error Diagnosis · Approved by you</span></div></div>
+        <div><i /><div><b>Retry 2 failed records in EX-20463</b><span>EVI plan · Integration Management · Pending approval</span></div></div>
       </div>
     </>
   );
 }
 
-function EviAgent() {
+function EviSection() {
   const { i, pick, ref } = useAuto(EV_STEPS.length, 7500);
   return (
     <section className="sx-sec sx-out sx-dark es-sec" id="evi">
       <div className="sx-in" ref={ref}>
         <div className="sx-head c">
-          <Label>EVI and Sync Agent</Label>
-          <h2 data-rv>Ask EVI why a sync failed. <span className="t2">Decide on the fix the Sync Agent proposes.</span></h2>
-          <p data-rv="1">EVI is the assistant across EVOQ applications. In EVOQ Sync it reads the screen you are on and works with the Sync Agent, a specialist for integration setup, mapping, monitoring and optimization. Each proposal waits for your approval.</p>
+          <Label>EVI in Sync</Label>
+          <h2 data-rv>Ask EVI why a sync failed. <span className="t2">Approve the fix EVI proposes.</span></h2>
+          <p data-rv="1">EVI is the assistant across EVOQ applications. In EVOQ Sync it reads the screen you are on and also prepares fixes for integration setup, mapping, monitoring and optimization. Each proposal waits for your approval.</p>
         </div>
 
         <div className="es" data-rv="1">
@@ -501,7 +501,7 @@ function EviAgent() {
         </div>
 
         <div className="es-caps" data-rv="2">
-          <small>Sync Agent capabilities, each with its own switch</small>
+          <small>EVI capabilities, each with its own switch</small>
           <ul>{CAPS.map((c) => <li key={c}><span>{c}</span><span className="sx-switch on"><i /></span></li>)}</ul>
         </div>
       </div>
@@ -605,7 +605,7 @@ function Final() {
 
 /* ---------- FAQ ---------- */
 export const FAQ: [string, string][] = [
-  ["Does the AI change things on its own?", "Not by default. EVI explains and guides. The Sync Agent prepares proposals. Consequential actions need your approval, a narrow policy can pre-approve specific retries, and changes to credentials or permissions ask you to sign in again."],
+  ["Does the AI change things on its own?", "Not by default. EVI explains and guides. EVI prepares proposals. Consequential actions need your approval, a narrow policy can pre-approve specific retries, and changes to credentials or permissions ask you to sign in again."],
   ["How do I know the AI is right?", "It shows its working. Every answer separates what it observed from what it inferred, and a proposal shows the change as before and after, plus the risk."],
   ["Which apps does it connect to?", "Many business apps today, including HubSpot, Salesforce, NetSuite, SAP Business One, QuickBooks, Xero, Sage, Shopify, WooCommerce, Magento and Klaviyo. Dynamics 365 is coming soon. Anything with a REST API connects through a custom API connection."],
   ["Do I need a developer?", "No. Templates, a ten step wizard and a visual canvas cover most integrations. Developers get scripts, logs and full detail when they want it."],
@@ -643,7 +643,7 @@ export function SyncV1() {
       <HowItWorks />
       <Tour />
       <Scenarios />
-      <EviAgent />
+      <EviSection />
       <Apps />
       <Final />
     </SyncShell>
@@ -1031,7 +1031,7 @@ const css = `
   .es-panel{position:absolute;top:47px;right:0;bottom:0;width:48%;display:flex;flex-direction:column;gap:10px;padding:16px;background:#fff;border-left:1px solid ${C.line};box-shadow:-24px 0 40px -28px rgba(46,16,101,.45);animation:esIn .45s cubic-bezier(.2,.8,.2,1) both;overflow:hidden}
   @keyframes esIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
   .es-hd{display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid ${C.line}}
-  .es-hd img{width:34px;height:34px;border-radius:50%;background:${C.tint};flex-shrink:0}
+  .es-hd img{width:34px;height:34px;border-radius:50%;object-fit:contain;padding:6px;box-sizing:border-box;background:#fff;flex-shrink:0}
   .es-hd b{display:block;font-family:var(--font-display),system-ui,sans-serif;font-size:14.5px;line-height:1.2;color:${C.ink}}
   .es-hd small{display:block;font-size:11.5px;color:${C.muted}}
   .es-you{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:${C.lime};color:${C.limeInk};flex-shrink:0}

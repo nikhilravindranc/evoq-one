@@ -652,38 +652,34 @@ function ArtSkillberry() {
   );
 }
 
-/* ---- 11. AI -- ask EVI, and an agent picks up the work ---- */
+/* ---- 11. AI -- ask EVI, review the plan, approve ---- */
 function ArtAi() {
   const p = PALETTE.ai;
-  const face = (src: string, size: number): React.CSSProperties => ({
-    width: size, height: size, borderRadius: "50%", objectFit: "contain", flexShrink: 0,
-    background: p.tint, boxShadow: "0 0 0 2px #fff",
+  const face = (size: number): React.CSSProperties => ({
+    width: size, height: size, borderRadius: "50%", objectFit: "contain", flexShrink: 0, padding: size * 0.17, boxSizing: "border-box",
+    background: "#fff", boxShadow: "0 0 0 2px " + p.tint,
   });
   return (
     <ArtFrame pk="ai" variant={1}>
       <div className="pf-art-panel" style={{ left: 30, right: 30, top: 34, height: 176, padding: 14 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 7, marginBottom: 9 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/evoq-ai/evi-avatar.webp" alt="" style={face("", 32)} />
+          <img src="/ai/evi-symbol.png" alt="" style={face(32)} />
           <span style={{ fontSize: 10.5, fontWeight: 700, color: p.primary }}>Ask EVI</span>
         </div>
         <div style={{ fontSize: 11, color: "#1F2430", background: p.tint, borderRadius: 10, padding: "8px 10px", marginBottom: 9 }}>
           Follow up with every quote waiting on a reply.
         </div>
         <div style={{ fontSize: 11, color: "#1F2430", display: "flex", alignItems: "center", gap: 7 }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/characters/agents/quote.webp" alt="" style={face("", 26)} />
-          Agent assigned <Check color={p.primary} />
+          <Check color={p.primary} />
+          Plan ready: 3 follow-ups to review
+          <span style={{ marginLeft: "auto", padding: "3px 10px", borderRadius: 99, background: p.primary, color: "#fff", fontWeight: 700, fontSize: 10.5 }}>Approve</span>
         </div>
       </div>
       <span className="pf-art-chip" style={{ left: 30, bottom: 28 }}>
-        <span style={{ display: "inline-flex" }}>
-          {["quote", "dispatch", "collections"].map((n, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={n} src={`/characters/agents/${n}.webp`} alt="" style={{ ...face("", 24), marginLeft: i ? -8 : 0 }} />
-          ))}
-        </span>
-        AI agents at work
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/ai/evi-symbol.png" alt="" style={face(24)} />
+        You approve before anything is sent
       </span>
     </ArtFrame>
   );
@@ -884,7 +880,7 @@ const PRODUCTS: Product[] = ([
   { key: "sync", name: "Sync", category: "platform",
     desc: "Exchange data between EVOQ applications and your existing systems through supported integrations." },
   { key: "ai", name: "EVOQ AI", category: "ai",
-    desc: "EVI, the AI assistant, and AI agents that prepare defined tasks for your approval." },
+    desc: "EVI, the AI assistant, prepares defined tasks as plans for your approval." },
 ] as Omit<Product, "video">[]).map((p) => ({ ...p, video: `/videos/products/${p.key}.mp4` }));
 
 /* -- card + carousel ------------------------------------------------ */

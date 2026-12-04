@@ -6,14 +6,13 @@ import { ProductBadge } from "@/components/shared/ProductBadge";
 import { EVI_AGENT_IMAGE } from "./eviAgent";
 
 /* The AI section's visual: one illustrative request played through four steps.
-   EVI (the assistant) takes the request and retrieves context; an agent (a
-   defined task) prepares the work, waits for approval, then reports what was
+   EVI (the assistant) takes the request and retrieves context; EVI prepares the work as a plan, waits for approval, then reports what was
    completed and what failed. Every state the UI can be in is named on screen. */
 
 const STEPS = [
   { key: "request", label: "Request", caption: "You ask EVI in plain language." },
   { key: "context", label: "Context", caption: "EVI retrieves context from the applications it has access to." },
-  { key: "prepare", label: "Prepared", caption: "An agent prepares the task and waits for your approval." },
+  { key: "prepare", label: "Prepared", caption: "EVI prepares the plan and waits for your approval." },
   { key: "result", label: "Result", caption: "Approved actions are carried out. Anything that fails is flagged." },
 ] as const;
 const STEP_MS = [900, 2200, 3000, 4200];
@@ -54,7 +53,7 @@ export function AiSequence() {
   // Set when someone clicks a step: then the sequence stays where they put it until they scroll away.
   const [held, setHeld] = useState(false);
 
-  // Entering "Prepared" starts the agent in its working state.
+  // Entering "Prepared" starts the plan in its working state.
   const goTo = (n: number) => {
     setStep(n);
     setPreparing(n === 2);
@@ -76,7 +75,7 @@ export function AiSequence() {
     return () => clearTimeout(t);
   }, [step, inView, held, reduce]);
 
-  // Within "Prepared", the agent first works, then waits for approval.
+  // Within "Prepared", EVI first works, then waits for approval.
   useEffect(() => {
     if (!preparing) return;
     const t = setTimeout(() => setPreparing(false), PREPARING_MS);
@@ -131,16 +130,16 @@ export function AiSequence() {
           </div>
 
           <div className={`aq-msg evi aq-step${at >= 2 ? " in" : ""}`}>
-            <p>I&apos;ve passed this to the <b>Quote Follow-up Agent</b>. It is set to ask for your approval before sending.</p>
+            <p>I&apos;ve prepared a <b>Quote follow-up</b> plan. It is set to ask for your approval before sending.</p>
           </div>
         </div>
 
-        {/* The agent: a defined task with visible states */}
+        {/* The plan: a defined task with visible states */}
         <div className={`aq-panel aq-agent aq-step${at >= 2 ? " in" : ""}`}>
           <div className="aq-panel-h">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="aq-agent-av" src="/characters/agents/quote.webp" alt="" width={30} height={30} />
-            <b>Quote Follow-up Agent</b>
+            <img className="aq-agent-av" src={EVI_AGENT_IMAGE} alt="" width={30} height={30} style={{ objectFit: "contain", padding: 4, background: "#fff", boxSizing: "border-box" }} />
+            <b>Quote follow-up plan</b>
             {agentStatus && <span className={`aq-status ${agentStatus.cls}`}>{agentStatus.text}</span>}
           </div>
           <p className="aq-task">Task: draft a follow-up email for each opportunity, using the context EVI retrieved.</p>

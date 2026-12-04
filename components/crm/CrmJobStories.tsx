@@ -2,12 +2,12 @@
 
 import type { ReactNode } from "react";
 import { motion } from "framer-motion";
-import { AgentTile, Beat, CHAR, Cursor, GhostButton, PersonAvatar, Pointer, PrimaryButton, Spinner, Stage, Tick, card, ease, label, typed, useStoryClock } from "../hero/story/kit";
+import { AgentTile, Beat, Cursor, GhostButton, PersonAvatar, Pointer, PrimaryButton, Spinner, Stage, Tick, card, ease, label, typed, useStoryClock } from "../hero/story/kit";
 
 /* The four stories of the CRM page's EVI section, built like the Growth tab on the home hero and from the same kit. Someone asks, EVI finds, the
-   cards move or fill in, the agent works, the result appears. Three jobs use the three column board (the same mechanic as Growth), and the meeting
-   brief uses a short list of facts. Each story plays once from the moment it is mounted. Mount it again with a new key to replay it. The agents use the
-   characters already made for the site: Quote Follow-up, Dispatch, Coaching and Collections. The names and numbers explain a situation, they are not figures from the product. */
+   cards move or fill in, EVI works, the result appears. Three jobs use the three column board (the same mechanic as Growth), and the meeting
+   brief uses a short list of facts. Each story plays once from the moment it is mounted. Mount it again with a new key to replay it. Each result is an EVI plan
+   card with the EVOQ AI symbol. The names and numbers explain a situation, they are not figures from the product. */
 
 export const END = 8.3; // seconds one story takes
 const AT = { send: 1.9, found: 2.4, hand: 3.7, draft: 4.2, ready: 6.0, approve: 7.2, done: END };
@@ -18,7 +18,7 @@ type Item = { name: string; meta: string; s: [string, string, string] };
 type Board = {
   request: string; checking: string; found: string;
   cols: [string, string, string]; items: Item[];
-  agent: { name: string; src?: string; icon?: ReactNode };
+  agent: { name: string; icon?: ReactNode };
   working: string; waiting: string; sending: string;
   ghost: string; primary: string; done: string;
 };
@@ -32,7 +32,7 @@ const BOARDS: Board[] = [
       { name: "Beta Inc.", meta: "$18K", s: ["No reply, 9 days", "Draft ready", "Sent"] },
       { name: "Orbit Retail", meta: "$22K", s: ["No reply, 8 days", "Draft ready", "Sent"] },
     ],
-    agent: { name: "Quote Follow-up Agent", src: `${CHAR}/agents/quote.webp` },
+    agent: { name: "EVI plan · Quote Follow-up" },
     working: "Drafting", waiting: "Awaiting approval", sending: "Sending", ghost: "Review drafts", primary: "Approve all 3", done: "3 follow ups sent",
   },
   {
@@ -43,7 +43,7 @@ const BOARDS: Board[] = [
       { name: "Daniel Cruz", meta: "Referral", s: ["New today", "Marcus L", "Contacted"] },
       { name: "Sophia Hale", meta: "Event", s: ["New today", "Anita R", "Contacted"] },
     ],
-    agent: { name: "Lead Agent", src: `${CHAR}/agents/dispatch.webp` },
+    agent: { name: "EVI plan · Lead Triage" },
     working: "Assigning", waiting: "Awaiting confirmation", sending: "Moving along", ghost: "Review owners", primary: "Confirm all 3", done: "3 leads moved to Contacted",
   },
   {
@@ -54,7 +54,7 @@ const BOARDS: Board[] = [
       { name: "Brightway", meta: "$22K", s: ["Renews in 21 days", "Draft ready", "Sent"] },
       { name: "Kestrel Labs", meta: "$36K", s: ["Renews in 28 days", "Draft ready", "Sent"] },
     ],
-    agent: { name: "Renewal Agent", src: `${CHAR}/agents/collections.webp` },
+    agent: { name: "EVI plan · Renewal Watch" },
     working: "Drafting", waiting: "Awaiting approval", sending: "Sending", ghost: "Review reminders", primary: "Approve all 3", done: "3 reminders sent",
   },
 ];
@@ -94,8 +94,8 @@ function AgentRow({ agent, status, statusTone, children, on }: { agent: Board["a
   const tone = statusTone === "ok" ? ["#167A43", "rgba(34,160,90,0.14)"] : statusTone === "wait" ? ["#B45309", "rgba(245,158,11,0.16)"] : ["#4747E0", "rgba(71,71,224,0.12)"];
   return (
     <Beat on={on} style={{ ...card, marginTop: "2.6cqw", padding: "2.2cqw 2.6cqw", display: "flex", alignItems: "center", gap: "2.6cqw" }}>
-      {agent.src ? (
-        <AgentTile srcs={[agent.src]} size="14cqw" />
+      {!agent.icon ? (
+        <AgentTile size="14cqw" />
       ) : (
         <div style={{ width: "14cqw", aspectRatio: "1 / 1", borderRadius: "50%", background: "#E9E4FF", color: "#4747E0", display: "grid", placeItems: "center", flexShrink: 0, boxShadow: "0 0 0 2.5px #8F7BFF, 0 0 0 6px rgba(255,255,255,0.3)" }}>{agent.icon}</div>
       )}
@@ -123,7 +123,7 @@ function BoardStory({ b }: { b: Board }) {
 
       <Beat on={at("send")} style={{ ...card, marginTop: "3cqw", padding: "2.4cqw 2.6cqw 2.6cqw" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "2cqw", marginBottom: "2cqw" }}>
-          <AgentTile srcs={[`${CHAR}/evi.webp`, `${CHAR}/evi-working.webp`]} pose={at("found") ? 1 : 0} size="8cqw" glow={at("send") && !at("found")} />
+          <AgentTile size="8cqw" glow={at("send") && !at("found")} />
           <span style={{ ...label, color: "#3A3AC9" }}>EVI</span>
           <span style={{ ...label, fontWeight: 600, color: "rgba(31,36,48,0.6)", flex: 1 }}>{at("found") ? b.found : b.checking}</span>
           <CrmChip />
@@ -190,7 +190,7 @@ function BriefStory() {
   const { t, reduce, at: atT } = useStoryClock(END);
   const at = (k: keyof typeof AT) => atT(AT[k]);
   const writing = at("hand") && !at("ready");
-  const agent = { name: "Meeting Brief Agent", src: `${CHAR}/agents/coaching.webp` };
+  const agent = { name: "EVI plan · Meeting Brief" };
 
   return (
     <Stage>
@@ -198,7 +198,7 @@ function BriefStory() {
 
       <Beat on={at("send")} style={{ ...card, marginTop: "3cqw", padding: "2.4cqw 2.6cqw 2.6cqw" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "2cqw", marginBottom: "2cqw" }}>
-          <AgentTile srcs={[`${CHAR}/evi.webp`, `${CHAR}/evi-working.webp`]} pose={at("found") ? 1 : 0} size="8cqw" glow={at("send") && !at("found")} />
+          <AgentTile size="8cqw" glow={at("send") && !at("found")} />
           <span style={{ ...label, color: "#3A3AC9" }}>EVI</span>
           <span style={{ ...label, fontWeight: 600, color: "rgba(31,36,48,0.6)", flex: 1 }}>{at("found") ? "3 things to know before the call" : "Reading the Northgate record"}</span>
           <CrmChip />

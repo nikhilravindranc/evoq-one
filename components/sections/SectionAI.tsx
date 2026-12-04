@@ -23,14 +23,14 @@ export function SectionAI() {
                 whole left side reads as one block next to the visual,
                 matching the reference layout. */}
             <motion.div className="ai-copy" {...fadeUp(0.04)}>
-              <h2 className="evoq-h2">Ask EVI. An agent prepares the work. <span className="accent">You decide when it acts.</span></h2>
+              <h2 className="evoq-h2">Ask EVI. EVI prepares the work. <span className="accent">You decide when it acts.</span></h2>
               <p className="body">
-                Ask EVI a question and it pulls context from your EVOQ apps. An agent then prepares the task
-                and shows you the result. You decide how much it does on its own.
+                Ask EVI a question and it pulls context from your EVOQ apps. EVI then prepares the task
+                as a plan and shows you the result. You decide how much it does on its own.
               </p>
               <dl className="ai-defs">
                 <div><dt>EVI</dt><dd>The assistant you ask in plain language, inside your applications.</dd></div>
-                <div><dt>AI agents</dt><dd>Carry out defined tasks, such as preparing follow-ups, with approval where required.</dd></div>
+                <div><dt>Plans</dt><dd>EVI carries out defined tasks, such as preparing follow-ups, with approval where required.</dd></div>
               </dl>
               <a href="/products/ai" className="ai-cta">
                 <span>Explore EVOQ AI</span>

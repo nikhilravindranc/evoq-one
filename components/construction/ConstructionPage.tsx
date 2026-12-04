@@ -78,7 +78,7 @@ const FAQ: [string, string][] = [
   ["Can prospects and buyers book viewings and site visits?", "Yes. Bookings lets a prospect pick an open slot on a booking page, with reminders where you use them."],
   ["Can landlords and property managers offer rooms and amenities for booking?", "Yes. Bookings covers meeting rooms, halls and equipment, and courts, pools, halls and event venues, each with its own availability and rules."],
   ["Can EVOQ raise invoices at project milestones?", "Yes. Billing supports milestone invoices, with payments recorded against them."],
-  ["Does an AI agent act on its own?", "No. The agents draft and flag, and a person sends, books or decides."],
+  ["Does EVI act on its own?", "No. EVI drafts and flags, and a person sends, books or decides."],
   ["Can EVOQ replace our existing industry-specific software?", "It depends on what your current software does. Leasing, estimating and document control should be evaluated one by one."],
   ["How do we identify the right product combination?", "List the processes you want to improve, the records you need and the results you expect. An EVOQ expert can match them to products."],
 ];

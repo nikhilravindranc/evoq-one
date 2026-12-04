@@ -1,3 +1,5 @@
+> SUPERSEDED by docs/no-character-plan.md: EVI is now the EVOQ AI symbol, with no characters.
+
 # Narrator character brief (home page "One workspace" section)
 
 One character, four poses. It sits in the centre of the scroll section and reacts

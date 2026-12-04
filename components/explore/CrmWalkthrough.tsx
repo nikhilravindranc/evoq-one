@@ -157,8 +157,8 @@ export function CrmWalkthrough() {
               </div>
             </div>
             <div className="wk-box">
-              <h3>Where EVI and agents help</h3>
-              <p>EVI, the EVOQ AI assistant, can help your team find information and prepare next steps, and AI agents can prepare defined tasks for your review. What is available in CRM depends on your configuration.</p>
+              <h3>Where EVI helps</h3>
+              <p>EVI, the EVOQ AI assistant, can help your team find information and prepare next steps, and can prepare defined tasks as plans for your review. What is available in CRM depends on your configuration.</p>
               <p><a href="/products/ai" style={{ color: P, fontWeight: 600, textDecoration: "none" }}>About EVOQ AI →</a></p>
             </div>
           </div>

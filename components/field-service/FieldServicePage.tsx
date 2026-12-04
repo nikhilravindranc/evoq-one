@@ -102,7 +102,7 @@ const FAQ: [string, string][] = [
   ["Can the solution support multiple sites?", "Yes. Work and open activity can be organized and reviewed across locations. Setup depends on your structure and access needs."],
   ["Can EVOQ manage inventory and billing alongside service operations?", "ServiceOps handles the service job. Inventory handles stock and Billing handles invoices and payments. The data each product shares depends on your setup."],
   ["Where do bookings fit?", "Bookings covers online booking of service visits, meeting rooms and equipment, and courts, pools, halls and event venues. It sits alongside ServiceOps, which runs the work itself."],
-  ["Does an AI agent act on its own?", "No. The agents draft and flag, and a person sends, books or decides."],
+  ["Does EVI act on its own?", "No. EVI drafts and flags, and a person sends, books or decides."],
   ["Is the solution suitable for both service providers and internal teams?", "Yes. Providers coordinate work for customers. Internal teams organize work across their own facilities, equipment and sites."],
 ];
 function Faq() {

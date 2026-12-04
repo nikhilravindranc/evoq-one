@@ -15,7 +15,7 @@ const PILOTS: Partial<Record<ViewId, View>> = {
     eyebrow: "Dental clinics",
     headline: "Dental care, from the check up to the recall.",
     line: "EVOQ Healthcare offers online booking with your dentists, treatment plans on the patient record and a list of patients due back.",
-    chips: ["Booking page: your dentists, services and rules", "Recall agent: patients due back, listed for review"],
+    chips: ["Booking page: your dentists, services and rules", "Recall list: patients due back, listed for review"],
     photo: { src: P("dn-hero"), alt: "A dentist talking with a patient seated in the dental chair", ratio: "4/3" },
     heroCard: { title: "Today", sub: "20 appointments, 3 waiting", rows: [
       { t: "10:00", n: "Sarah Johnson", s: "Crown preparation · Dr. Patel", st: "Waiting 12 min", tone: "wait" },
@@ -45,9 +45,9 @@ const PILOTS: Partial<Record<ViewId, View>> = {
         img: P("dn-checkout"), alt: "A patient at the front desk after a visit",
         ui: { kind: "status", title: "Invoice", sub: "Sarah Johnson", pill: "Partially paid", tone: "wait", note: "The payment is recorded at check out." },
         go: [2, 1], more: "Billing in the features" },
-      { step: "Recall", t: "Patients due back, listed", d: "Follow ups carry a due date and an owner. The Recall agent lists patients due back for your team to review, and the clinic invites them through its own email or SMS provider.",
+      { step: "Recall", t: "Patients due back, listed", d: "Follow ups carry a due date and an owner. EVI lists patients due back for your team to review, and the clinic invites them through its own email or SMS provider.",
         img: P("dn-recall"), alt: "A staff member on the phone at a desk with two screens",
-        ui: { kind: "list", title: "Recall agent", sub: "Patients due back, for review", rows: [{ n: "Anita Shah", d: "Check up, due Oct 3" }, { n: "Michael Thomas", d: "Hygiene visit, due Oct 9" }] },
+        ui: { kind: "list", title: "Recall list", sub: "Patients due back, for review", rows: [{ n: "Anita Shah", d: "Check up, due Oct 3" }, { n: "Michael Thomas", d: "Hygiene visit, due Oct 9" }] },
         go: [1, 0], more: "The recall list in the features" },
     ],
     explorer: {
@@ -58,8 +58,8 @@ const PILOTS: Partial<Record<ViewId, View>> = {
           { name: "Today", line: "Arrivals, who is waiting and who is next, with shortcuts for check in and check out.", screen: "today" },
           { name: "Patient record", line: "The treatment plan, notes, consent and history sit together.", screen: "record" },
         ] },
-        { solution: "Patient Engagement", mark: "begin", chips: ["Recall agent: patients due back, for review", "Campaign: eligibility checked before scheduling"], features: [
-          { name: "Recall list", line: "The Recall agent lists patients due back, and your team reviews the list.", screen: "agents" },
+        { solution: "Patient Engagement", mark: "begin", chips: ["Recall list: patients due back, for review", "Campaign: eligibility checked before scheduling"], features: [
+          { name: "Recall list", line: "EVI lists patients due back, and your team reviews the list.", screen: "agents" },
           { name: "Campaigns", line: "Email and SMS campaigns by audience, with eligibility checked before you schedule, sent through your own email or SMS provider.", screen: "campaigns" },
           { name: "Campaign audience", line: "The audience shows who agreed to hear from you and who is left out.", screen: "audience" },
         ] },
@@ -90,7 +90,7 @@ const PILOTS: Partial<Record<ViewId, View>> = {
     qaLine: "Short answers on booking, recall, reminders and your dental system.",
     qa: [
       { q: "Can patients book with a dentist online?", a: "Yes. A booking page lists your services, providers and rules, and it can sit on your website. Bookings appear in the Calendar." },
-      { q: "How are patients due back found?", a: "Follow ups include a recall type with a due date and an owner, and the Recall agent lists patients due back for your team to review." },
+      { q: "How are patients due back found?", a: "Follow ups include a recall type with a due date and an owner, and EVI lists patients due back for your team to review." },
       { q: "Does EVOQ send appointment reminders?", a: "Through your own email or SMS provider, once it is connected. EVOQ plans the messages and shows who agreed to hear from you." },
       { q: "Does EVOQ replace our dental system?", a: "No. It works beside it, exchanging health information through standards such as HL7 and FHIR. The EVOQ team confirms what applies in your country." },
     ],

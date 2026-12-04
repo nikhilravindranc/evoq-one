@@ -6,7 +6,7 @@ import { C } from "./data";
 import { Mark, SyncMark } from "./Shell";
 
 /* Drawn product visuals for the Sync pages. They show how each area works without reproducing the app's screens;
-   only the EVI and Sync Agent sections use captures of the app. Names, IDs and times are sample data. */
+   only the EVI in Sync sections use captures of the app. Names, IDs and times are sample data. */
 
 export function Panel({ title, tag, children, className = "" }: { title: string; tag?: ReactNode; children: ReactNode; className?: string }) {
   return (

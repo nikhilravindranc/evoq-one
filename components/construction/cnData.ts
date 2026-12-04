@@ -129,5 +129,5 @@ export const PANELS: Panel[] = [
 
 export const BANDS: { name: string; desc: string; products: string[] }[] = [
   { name: "Connected to your accounting and other systems", desc: "Where supported integrations are available, information can be shared with accounting and financial applications, CRM and customer communication systems, email and messaging services, payment providers, and ERP and inventory systems.", products: ["Sync"] },
-  { name: "EVI and the agents prepare routine work for your approval", desc: "The Intake, Quote Follow-up and Collections agents draft and flag. A person sends, books or decides.", products: ["EVOQ AI", "CRM", "Billing"] },
+  { name: "EVI prepares routine work for your approval", desc: "Intake Plan, Quote Follow-up and Invoice Collection are drafted and flagged by EVI. A person sends, books or decides.", products: ["EVOQ AI", "CRM", "Billing"] },
 ];

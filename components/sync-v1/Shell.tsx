@@ -111,7 +111,6 @@ export function Closing({ character = true, title = "Your systems have been disa
               <div><b>Shopify orders to NetSuite sales orders</b><small>Test passed on sample data. Ready to switch on.</small></div>
               <span className="sx-switch on"><i /></span>
             </div>
-            {character && <img src="/sync-v1/characters/sync-pose-5.webp" alt="" className="sx-close-agent" />}
           </div>
         </div>
       </div>

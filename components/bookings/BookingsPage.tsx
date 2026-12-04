@@ -234,7 +234,7 @@ const PLATFORM: { key: string; name: string; href: string; text: string; ui: Rea
     ui: <div className="bk-pui"><div className="r"><b>#1042 Projector not working</b></div><div className="r"><small>Assigned to Facilities</small><span className="bk-badge warn">Open</span></div></div> },
   { key: "sync", name: "Sync", href: "/products/sync", text: "Exchange data between EVOQ applications and your existing systems through supported integrations.",
     ui: <div className="bk-pui"><div className="link"><span>EVOQ</span><s /><span>Your system</span></div><small>Last exchange 2 min ago</small></div> },
-  { key: "ai", name: "EVOQ AI", href: "/products/ai", text: "EVI, the AI assistant, and AI agents that prepare defined tasks for your approval.",
+  { key: "ai", name: "EVOQ AI", href: "/products/ai", text: "EVI, the AI assistant, which prepares plans for your approval.",
     ui: <div className="bk-pui"><div className="bubble">Summarise this week&apos;s open tickets.</div><small>EVI is preparing a summary…</small></div> },
 ];
 

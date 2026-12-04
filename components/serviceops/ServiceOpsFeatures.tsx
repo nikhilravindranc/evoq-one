@@ -37,7 +37,7 @@ const ROLE_CARDS: { key: string; title: string; d: string; opens: string }[] = [
 const AREA_TEXT: Record<string, { k?: string; title?: string }> = {
   setup: { k: "Settings", title: "Admin settings." },
   money: { k: "Billing" },
-  ai: { title: "EVI answers. Agents flag. A person decides." },
+  ai: { title: "EVI answers and flags. A person decides." },
   look: { k: "Workspace", title: "Make it yours. Find things fast." },
 };
 
@@ -56,7 +56,7 @@ const TOP: Record<string, string[]> = {
   field: ["Technician app", "Required checklist steps", "Customer sign-off options", "Problem buttons", "Works offline"],
   records: ["Customers", "Partners", "Assets", "Inventory", "Catalog"],
   money: ["Billing", "Customer payment link", "Insights and Reports", "Profitability", "Job costing tab"],
-  ai: ["EVI assistant", "Agents", "AI hub", "Approve, dismiss and Ask why", "Privacy protections"],
+  ai: ["EVI assistant", "EVI plans", "AI hub", "Approve, dismiss and Ask why", "Privacy protections"],
   customers: ["Online booking page", "Estimate approval link", "Payment link", "Review page", "Customer portal"],
   automation: ["Automation rules", "Run now with a dry run", "Events", "Bell inbox", "Delivery log"],
   look: ["Layouts", "Colour themes and banner", "Customize Home page", "Global search", "Custom fields"],

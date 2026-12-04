@@ -1,62 +1,47 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ProductBadge } from "@/components/shared/ProductBadge";
 import { AgentTile, PersonAvatar, Stage, Tick, card, ease, label } from "./story/kit";
 
-const C3 = "/characters/cast3d";
 const DANA = "/characters/dana-photo-3.webp"; // the real photo of the manager, the same one the home page uses
 
-/* The hero's opening visual with the 3D character set, in two scenes that loop.
-   Scene 1, the cast: Dana's portrait card in front with four agent cards tucked behind it. She types a request into
-   the frosted prompt at the foot of her own card.
-   Scene 2, the work: the week's board across the EVOQ apps. The agents take a row each, one after the other. Ava's
-   drafts are added to a frosted panel as she writes them, then Dana reviews and approves.
+/* The hero's opening visual: Ask, Plan, Approve, in two scenes that loop.
+   Scene 1, ask: Dana's portrait card with the prompt typed into the frosted bar at its foot, and the EVI symbol beside it.
+   Scene 2, plan and approve: one EVI plan card with a one line intent, three steps with checkboxes, the app each step
+   comes from, a risk badge per step and a decision bar. Dana approves and the card turns into a receipt with Undo.
+   There are no AI characters and no agent roster: EVI is one assistant, shown as the EVOQ AI symbol.
    Records, names and counts are sample data. */
 
 const REQUEST = "Prepare my week";
-const GREY = "#797E93", RED = "#E2445C", AMBER = "#E8A21B", GREEN = "#1FA971", VIOLET = "#6D5BFF";
+const GREEN = "#1FA971", VIOLET = "#6D5BFF";
 
-type Row = {
+type Step = {
   key: string;
-  agent: string;
-  team: string;
   title: string;
+  outcome: string;
   app: "crm" | "desk" | "serviceops" | "billing";
   appName: string;
-  owner: string;
-  before: { t: string; c: string };
-  after: { t: string; c: string };
-  sent?: string; // the status once Dana has approved
-  working: string;
-  done: string;
-  start: number; // seconds: the agent's chip arrives
-  end: number; // seconds: the work is finished
+  risk: "Internal" | "External message";
+  at: number; // seconds: EVI ticks this step off as it prepares it
 };
 
-const ROWS: Row[] = [
-  { key: "quote", agent: "Quote Follow-up Agent", team: "Growth", title: "Quote 1187, no reply", app: "crm", appName: "CRM", owner: "x", before: { t: "Needs follow up", c: AMBER }, after: { t: "Drafts ready", c: VIOLET }, sent: "Sent", working: "Drafting", done: "3 follow ups drafted", start: 4.0, end: 6.7 },
-  { key: "intake", agent: "Intake Agent", team: "Service", title: "New request, Westbridge Labs", app: "desk", appName: "Desk", owner: "x", before: { t: "Not qualified", c: GREY }, after: { t: "Qualified", c: GREEN }, working: "Qualifying", done: "Request qualified", start: 7.5, end: 8.5 },
-  { key: "dispatch", agent: "Dispatch Agent", team: "Field work", title: "Ticket 4821, unit not cooling", app: "serviceops", appName: "ServiceOps", owner: "x", before: { t: "Not scheduled", c: RED }, after: { t: "Job scheduled", c: GREEN }, working: "Scheduling", done: "Job scheduled", start: 9.3, end: 10.3 },
-  { key: "collections", agent: "Collections Agent", team: "Finance", title: "Invoice 2041", app: "billing", appName: "Billing", owner: "x", before: { t: "Overdue", c: RED }, after: { t: "Reminders ready", c: VIOLET }, sent: "Sent", working: "Drafting", done: "4 reminders drafted", start: 11.1, end: 12.1 },
-];
-const DRAFTS = [
-  { to: "Northgate", at: 4.9 },
-  { to: "Bluepeak", at: 5.45 },
-  { to: "Alder & Finch", at: 6.0 },
+const STEPS: Step[] = [
+  { key: "quote", title: "Follow up on Quote 1187, no reply", outcome: "Quote Follow-up", app: "crm", appName: "CRM", risk: "External message", at: 4.6 },
+  { key: "dispatch", title: "Reassign Ticket 4821, unit not cooling", outcome: "Dispatch Recovery", app: "serviceops", appName: "ServiceOps", risk: "Internal", at: 5.4 },
+  { key: "invoice", title: "Remind Alder & Finch about Invoice 2041", outcome: "Invoice Collection", app: "billing", appName: "Billing", risk: "External message", at: 6.2 },
 ];
 
-/* The beats, in seconds from the start of a loop. */
-const AT = { type: 0.9, send: 2.5, board: 3.5, panel: 4.5, panelOff: 6.9, review: 12.9, approved: 14.0, out: 15.3 };
-const LOOP = 15.8;
-const STILL = 3.2; // reduced motion: the cast, with the request written
+// seconds into the loop
+const AT = { type: 0.7, send: 2.7, plan: 3.4, review: 7.4, approved: 8.8, receipt: 9.4, out: 13.4 };
+const LOOP = 15;
+const STILL = 7.5; // reduced motion: the plan, ready for review
 
 /* Seconds into the current loop, in 50ms steps. Measured from the clock, so skipped frames do not shift the beats. */
 function useLoopClock() {
   const reduce = !!useReducedMotion();
   const [t, setT] = useState(reduce ? STILL : 0);
-  const [again, setAgain] = useState(false); // true from the second loop on
   useEffect(() => {
     if (reduce) return;
     const start = performance.now();
@@ -64,20 +49,15 @@ function useLoopClock() {
     const tick = () => {
       const s = (performance.now() - start) / 1000;
       setT(Math.floor((s % LOOP) * 20) / 20);
-      setAgain(s >= LOOP);
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [reduce]);
-  return { t, reduce, again };
+  return { t, reduce };
 }
 
-/* Stage geometry, in cqw. */
-const H = 84;
-const BOARD_TOP = 10, HEAD = 8, ROW_H = 12;
-const rowTop = (i: number) => BOARD_TOP + 3 + HEAD + i * ROW_H;
-
+const H = 84; // stage height, in cqw
 const small = "clamp(9px, 2.1cqw, 10.5px)";
 const frost: CSSProperties = {
   background: "linear-gradient(150deg, rgba(255,255,255,0.34), rgba(214,204,255,0.2))",
@@ -86,97 +66,59 @@ const frost: CSSProperties = {
   boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.55), 0 10px 24px -12px rgba(20,14,70,0.55)",
 };
 const frame: CSSProperties = { position: "absolute", borderRadius: "4.4cqw", background: "#fff", padding: "1.1cqw", boxSizing: "border-box" };
-const tag: CSSProperties = { ...frost, position: "absolute", left: "1.2cqw", bottom: "1.4cqw", padding: "0.8cqw 1.4cqw", borderRadius: 999, fontWeight: 700, color: "#fff", whiteSpace: "nowrap", textShadow: "0 1px 2px rgba(20,14,70,0.45)", fontSize: "clamp(7px, 1.6cqw, 8.5px)" };
 
-/* An agent's portrait card, tucked behind Dana's. */
-function AgentCard({ r, on, lit, style, from }: { r: Row; on: boolean; lit: boolean; style: CSSProperties; from: number }) {
+function Pill({ children, bg, fg, style }: { children: React.ReactNode; bg: string; fg: string; style?: CSSProperties }) {
   return (
-    <motion.div
-      initial={false}
-      animate={{ opacity: on ? 1 : 0, x: on ? "0%" : `${from}%`, scale: on ? 1 : 0.9, boxShadow: lit ? "0 0 0 2px #A996FF, 0 0 30px 4px rgba(170,150,255,0.8), 0 18px 36px -16px rgba(16,20,50,0.5)" : "0 0 0 0px #A996FF, 0 0 0 0 rgba(170,150,255,0), 0 18px 36px -16px rgba(16,20,50,0.5)" }}
-      transition={{ duration: 0.6, ease }}
-      style={{ ...frame, width: "25cqw", height: "27cqw", ...style }}
-    >
-      <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: "3.4cqw", overflow: "hidden", background: "linear-gradient(160deg, #E4DCFF, #CBDDFF)" }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`${C3}/${r.key}.webp`} alt="" aria-hidden style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 0%", mixBlendMode: "multiply" }} />
-        <span style={tag}>{r.agent}</span>
-      </div>
-    </motion.div>
+    <span style={{ display: "inline-flex", alignItems: "center", height: "4.6cqw", padding: "0 2cqw", borderRadius: 999, background: bg, color: fg, fontSize: "clamp(8.5px, 2cqw, 10px)", fontWeight: 700, whiteSpace: "nowrap", ...style }}>
+      {children}
+    </span>
   );
 }
 
-function StatusPill({ s, style }: { s: { t: string; c: string }; style?: CSSProperties }) {
+function Checkbox({ on }: { on: boolean }) {
   return (
-    <motion.span initial={false} animate={{ backgroundColor: s.c }} transition={{ duration: 0.45, ease }} style={{ height: "4.8cqw", minWidth: "21cqw", padding: "0 2cqw", borderRadius: 6, display: "grid", placeItems: "center", color: "#fff", fontSize: "clamp(9px, 2.2cqw, 11px)", fontWeight: 700, whiteSpace: "nowrap", boxSizing: "border-box", ...style }}>
-      <motion.span key={s.t} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease }}>{s.t}</motion.span>
+    <motion.span
+      aria-hidden
+      initial={false}
+      animate={{ backgroundColor: on ? VIOLET : "#fff", borderColor: on ? VIOLET : "#C9CDE0" }}
+      transition={{ duration: 0.3 }}
+      style={{ flexShrink: 0, width: "4.6cqw", height: "4.6cqw", borderRadius: "1.2cqw", border: "1.5px solid", display: "grid", placeItems: "center" }}
+    >
+      <motion.svg width="68%" height="68%" viewBox="0 0 16 16" fill="none" initial={false} animate={{ opacity: on ? 1 : 0, scale: on ? 1 : 0.5 }} transition={{ duration: 0.25 }}>
+        <path d="M3.5 8.4 6.6 11.5 12.5 5" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      </motion.svg>
     </motion.span>
   );
 }
 
-/* The chip that names who is working and what came of it. */
-function Chip({ on, top, tile, name, working, done, finished }: { on: boolean; top: number; tile: ReactNode; name: string; working: string; done: string; finished: boolean }) {
-  return (
-    <motion.div
-      aria-hidden
-      initial={false}
-      animate={{ opacity: on ? 1 : 0, y: on ? 0 : 10, scale: on ? 1 : 0.94 }}
-      transition={{ duration: 0.4, ease }}
-      style={{ position: "absolute", left: "9cqw", top: `${top}cqw`, zIndex: 4, padding: 1.5, borderRadius: "3.4cqw", background: "linear-gradient(100deg, #8F7BFF, #E06BD8)", boxShadow: "0 18px 34px -14px rgba(30,20,90,0.6)", pointerEvents: "none" }}
-    >
-      <div style={{ display: "flex", alignItems: "center", gap: "2.2cqw", height: "11.4cqw", minWidth: "62cqw", padding: "0 2.4cqw 0 1.6cqw", borderRadius: "calc(3.4cqw - 1.5px)", background: "#fff", boxSizing: "border-box" }}>
-        {tile}
-        <span style={{ flex: 1, fontSize: "clamp(10.5px, 3cqw, 15px)", fontWeight: 600, color: "#1F2430", whiteSpace: "nowrap" }}>
-          <motion.span key={finished ? "d" : "w"} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease }} style={{ display: "inline-block" }}>{finished ? done : name}</motion.span>
-        </span>
-        <motion.span
-          initial={false}
-          animate={{ backgroundColor: finished ? GREEN : "#E4DEFF", color: finished ? "#fff" : "#4B3FD6" }}
-          transition={{ duration: 0.35 }}
-          style={{ display: "inline-flex", alignItems: "center", gap: "1cqw", height: "6cqw", padding: "0 2.6cqw", borderRadius: "1.4cqw", fontSize: "clamp(9.5px, 2.5cqw, 12.5px)", fontWeight: 700, whiteSpace: "nowrap" }}
-        >
-          {finished ? "Done" : working}
-        </motion.span>
-      </div>
-    </motion.div>
-  );
-}
-
 export function OverviewCastCharactersStory() {
-  const { t, reduce, again } = useLoopClock();
+  const { t, reduce } = useLoopClock();
   const at = (s: number) => t >= s;
-  const cast = !at(AT.board) || at(AT.out);
-  const board = at(AT.board) && !at(AT.out);
+  const ask = !at(AT.plan) || at(AT.out);
+  const plan = at(AT.plan) && !at(AT.out);
   const typedN = Math.max(0, Math.min(REQUEST.length, Math.floor((t - AT.type) * 12)));
   const sent = at(AT.send) && !at(AT.out);
-  const active = ROWS.findIndex((r, i) => at(r.start) && !at(ROWS[i + 1]?.start ?? AT.review));
-  const panel = at(AT.panel) && !at(AT.panelOff);
-  const review = at(AT.review) && !at(AT.out);
+  const ready = at(STEPS[2].at + 0.6);
+  const review = at(AT.review) && !at(AT.approved);
   const approved = at(AT.approved) && !at(AT.out);
-  // the pointer rests on the status of the row being worked
-  const pointerRow = active >= 0 ? active : 0;
+  const receipt = at(AT.receipt) && !at(AT.out);
 
   return (
     <Stage>
       <div style={{ position: "relative", height: `${H}cqw` }}>
-        {/* Scene 1: the cast */}
+        {/* Scene 1: ask */}
         <motion.div
           initial={false}
-          animate={{ opacity: cast ? 1 : 0, scale: cast ? 1 : 0.94, filter: cast ? "blur(0px)" : "blur(6px)" }}
+          animate={{ opacity: ask ? 1 : 0, scale: ask ? 1 : 0.94, filter: ask ? "blur(0px)" : "blur(6px)" }}
           transition={{ duration: 0.55, ease }}
           style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
         >
-          <AgentCard r={ROWS[0]} on={cast && (again || at(0.35))} lit={sent && at(AT.send + 0.1) && cast} from={48} style={{ left: "4cqw", top: "13cqw", rotate: "-3deg" }} />
-          <AgentCard r={ROWS[2]} on={cast && (again || at(0.5))} lit={sent && at(AT.send + 0.3) && cast} from={48} style={{ left: "5cqw", top: "42cqw", rotate: "2deg" }} />
-          <AgentCard r={ROWS[1]} on={cast && (again || at(0.42))} lit={sent && at(AT.send + 0.2) && cast} from={-48} style={{ right: "4cqw", top: "13cqw", rotate: "3deg" }} />
-          <AgentCard r={ROWS[3]} on={cast && (again || at(0.58))} lit={sent && at(AT.send + 0.4) && cast} from={-48} style={{ right: "5cqw", top: "42cqw", rotate: "-2deg" }} />
-
-          {/* Dana, in front, with the prompt inside her card */}
+          {/* Dana, with the prompt inside her card */}
           <motion.div
             initial={{ opacity: 0, y: 14, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.6, ease }}
-            style={{ ...frame, left: "27cqw", top: "10cqw", width: "44cqw", height: "62cqw", zIndex: 2, boxShadow: "0 30px 50px -22px rgba(16,12,60,0.65), 0 0 0 1px rgba(16,20,50,0.04)" }}
+            style={{ ...frame, left: "12cqw", top: "8cqw", width: "46cqw", height: "64cqw", zIndex: 2, boxShadow: "0 30px 50px -22px rgba(16,12,60,0.65), 0 0 0 1px rgba(16,20,50,0.04)" }}
           >
             <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: "3.4cqw", overflow: "hidden", background: "#CFDDF7" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -201,115 +143,106 @@ export function OverviewCastCharactersStory() {
               </div>
             </div>
           </motion.div>
+
+          {/* EVI, one assistant, shown as the symbol */}
+          <motion.div
+            initial={false}
+            animate={{ opacity: sent ? 1 : 0.9, scale: sent ? 1 : 0.96 }}
+            transition={{ duration: 0.5, ease }}
+            style={{ position: "absolute", left: "64cqw", top: "30cqw", display: "flex", flexDirection: "column", alignItems: "center", gap: "2cqw", zIndex: 3 }}
+          >
+            <AgentTile size="17cqw" glow={sent} />
+            <span style={{ ...label, color: "#fff", textShadow: "0 1px 8px rgba(20,16,80,0.4)", textAlign: "center", lineHeight: 1.2 }}>
+              EVI
+              <span style={{ display: "block", fontWeight: 600, opacity: 0.85, fontSize: "clamp(8.5px, 1.9cqw, 10px)" }}>{sent ? "Reading your apps…" : "AI assistant"}</span>
+            </span>
+          </motion.div>
         </motion.div>
 
-        {/* Scene 2: the work */}
+        {/* Scene 2: the plan */}
         <motion.div
           initial={false}
-          animate={{ opacity: board ? 1 : 0, y: board ? 0 : 16 }}
+          animate={{ opacity: plan ? 1 : 0, y: plan ? 0 : 16 }}
           transition={{ duration: 0.55, ease }}
           style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
         >
-          <div style={{ ...card, position: "absolute", left: 0, right: 0, top: `${BOARD_TOP}cqw`, borderRadius: 18, padding: "3cqw", boxSizing: "border-box" }}>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "2cqw", height: `${HEAD}cqw` }}>
-              <span style={{ fontSize: "clamp(11px, 3.1cqw, 14.5px)", fontWeight: 800, color: "#1F2430", letterSpacing: "-.01em", whiteSpace: "nowrap" }}>This week across EVOQ</span>
-              <span style={{ ...label, padding: "0.9cqw 2.4cqw", borderRadius: 999, background: "#EFEBFF", color: "#4B3FD6", fontSize: small, whiteSpace: "nowrap" }}>4 teams</span>
+          <div style={{ ...card, position: "absolute", left: 0, right: 0, top: "6cqw", borderRadius: 18, padding: "3cqw", boxSizing: "border-box" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "2cqw" }}>
+              <AgentTile size="8cqw" style={{ boxShadow: "0 0 0 2px #8F7BFF" }} />
+              <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: "0.4cqw" }}>
+                <span style={{ fontSize: "clamp(11px, 3.1cqw, 14.5px)", fontWeight: 800, color: "#1F2430", letterSpacing: "-.01em", whiteSpace: "nowrap" }}>EVI plan</span>
+                <span style={{ fontSize: small, fontWeight: 600, color: "#5F6B7A", whiteSpace: "nowrap" }}>Prepare my week across 4 teams</span>
+              </span>
+              <Pill bg={approved ? "rgba(34,160,90,0.14)" : ready ? "rgba(245,158,11,0.16)" : "#EFEBFF"} fg={approved ? "#167A43" : ready ? "#B45309" : "#4B3FD6"}>
+                {approved ? "Approved" : ready ? "Awaiting approval" : "Preparing"}
+              </Pill>
             </div>
-            {ROWS.map((r, i) => {
-              const finished = board && at(r.end);
-              const status = !finished ? r.before : r.sent && at(AT.approved + 0.25 + i * 0.15) ? { t: r.sent, c: GREEN } : r.after;
-              return (
-                <div key={r.key} style={{ position: "relative", height: `${ROW_H}cqw`, borderTop: "1px solid #EEF0F6" }}>
-                  <motion.span aria-hidden initial={false} animate={{ backgroundColor: status.c }} transition={{ duration: 0.45 }} style={{ position: "absolute", left: 0, top: "1.8cqw", bottom: "1.8cqw", width: "1cqw", borderRadius: 4 }} />
-                  <span style={{ position: "absolute", left: "3cqw", right: "25cqw", top: "1.9cqw", fontSize: "clamp(10.5px, 2.8cqw, 13px)", fontWeight: 700, color: "#1F2430", lineHeight: 1.2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.title}</span>
-                  <StatusPill s={status} style={{ position: "absolute", right: 0, top: "1.6cqw" }} />
-                  <span aria-hidden style={{ position: "absolute", left: "3cqw", top: "6.6cqw", display: "flex", alignItems: "center", gap: "1.6cqw", fontSize: small, color: "#5F6B7A", fontWeight: 600 }}>
-                    <ProductBadge productKey={r.app} size={16} />
-                    {r.appName}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
 
-          {/* the agent's pointer, on the status it is changing */}
-          {!reduce && (
-            <motion.svg
-              aria-hidden
-              viewBox="0 0 20 20"
-              fill="none"
-              initial={false}
-              animate={{ opacity: active >= 0 ? 1 : 0, top: `${rowTop(pointerRow) + 5.2}cqw` }}
-              transition={{ top: { duration: 0.6, ease }, opacity: { duration: 0.3 } }}
-              style={{ position: "absolute", right: "24cqw", width: "4.4cqw", height: "4.4cqw", zIndex: 3 }}
-            >
-              <path d="M17 2.5 4.5 8.8l5.7 1.5 1.8 5.9L17 2.5Z" fill="#6D5BFF" stroke="#fff" strokeWidth="1.2" strokeLinejoin="round" />
-            </motion.svg>
-          )}
+            <div style={{ marginTop: "2.4cqw" }}>
+              {STEPS.map((s) => {
+                const done = at(s.at);
+                return (
+                  <div key={s.key} style={{ position: "relative", display: "flex", alignItems: "center", gap: "2cqw", minHeight: "11.6cqw", borderTop: "1px solid #EEF0F6" }}>
+                    <Checkbox on={done} />
+                    <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: "0.9cqw" }}>
+                      <span style={{ fontSize: "clamp(10px, 2.7cqw, 13px)", fontWeight: 700, color: "#1F2430", lineHeight: 1.2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{s.title}</span>
+                      <span style={{ display: "flex", alignItems: "center", gap: "1.6cqw", fontSize: small, color: "#5F6B7A", fontWeight: 600, whiteSpace: "nowrap" }}>
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: "1.2cqw", padding: "0.5cqw 1.6cqw 0.5cqw 0.8cqw", borderRadius: 999, background: "#F4F5FA", boxShadow: "inset 0 0 0 1px rgba(16,20,50,0.06)" }}>
+                          <ProductBadge productKey={s.app} size={14} />
+                          {s.appName}
+                        </span>
+                        {s.outcome}
+                      </span>
+                    </span>
+                    <Pill
+                      bg={s.risk === "Internal" ? "#E8F1FF" : "#FDEFD3"}
+                      fg={s.risk === "Internal" ? "#1D4FB8" : "#9A5B06"}
+                      style={{ opacity: done ? 1 : 0.35, transition: "opacity .3s" }}
+                    >
+                      {s.risk}
+                    </Pill>
+                  </div>
+                );
+              })}
+            </div>
 
-          {/* one chip per agent, each over the row it is working */}
-          {ROWS.map((r, i) => (
-            <Chip
-              key={r.key}
-              on={board && active === i}
-              top={rowTop(i) + 6.4}
-              tile={<AgentTile srcs={[`${C3}/${r.key}-face.webp`]} size="8cqw" style={{ boxShadow: "0 0 0 2px #8F7BFF" }} />}
-              name={r.agent}
-              working={r.working}
-              done={r.done}
-              finished={at(r.end)}
-            />
-          ))}
-
-          {/* Ava's drafts, added one after the other */}
-          <motion.div
-            aria-hidden
-            initial={false}
-            animate={{ opacity: panel ? 1 : 0, x: panel ? 0 : 18, scale: panel ? 1 : 0.97 }}
-            transition={{ duration: 0.45, ease }}
-            style={{ position: "absolute", left: "33cqw", right: "-1cqw", top: `${rowTop(0) + 20}cqw`, height: "37cqw", zIndex: 5, borderRadius: "3.4cqw", padding: "2.4cqw", boxSizing: "border-box", background: "linear-gradient(150deg, rgba(244,240,255,0.72), rgba(255,255,255,0.5))", backdropFilter: "blur(16px) saturate(1.5)", WebkitBackdropFilter: "blur(16px) saturate(1.5)", boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.9), 0 24px 44px -18px rgba(30,20,90,0.55)", transformOrigin: "100% 0%" }}
-          >
-            <span style={{ display: "block", fontSize: small, fontWeight: 700, color: "#4B3FD6", marginBottom: "1.6cqw", whiteSpace: "nowrap" }}>Drafting follow ups</span>
-            {DRAFTS.map((d) => {
-              const shown = panel && at(d.at);
-              return (
-                <motion.div
-                  key={d.to}
+            {/* decision bar, then the receipt once Dana approves */}
+            <div style={{ position: "relative", marginTop: "2cqw", height: "10cqw" }}>
+              <motion.div
+                initial={false}
+                animate={{ opacity: ready && !approved ? 1 : 0 }}
+                transition={{ duration: 0.3 }}
+                style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "flex-end", gap: "1.8cqw" }}
+              >
+                <span style={{ ...label, color: "rgba(31,36,48,0.6)", marginRight: "auto" }}>Nothing is sent until you approve</span>
+                <span style={{ padding: "1.6cqw 3cqw", borderRadius: 999, fontSize: "clamp(9.5px, 2.4cqw, 11.5px)", fontWeight: 700, color: "#5F6B7A", boxShadow: "inset 0 0 0 1.5px #D8DBE8" }}>Dismiss</span>
+                <span style={{ padding: "1.6cqw 3cqw", borderRadius: 999, fontSize: "clamp(9.5px, 2.4cqw, 11.5px)", fontWeight: 700, color: "#3A3AC9", boxShadow: "inset 0 0 0 1.5px #CFCBFF" }}>Edit</span>
+                <motion.span
                   initial={false}
-                  animate={{ opacity: shown ? 1 : 0, y: shown ? 0 : 8, scale: shown ? 1 : 0.96 }}
-                  transition={{ duration: 0.4, ease }}
-                  style={{ display: "flex", alignItems: "center", gap: "2cqw", height: "8.4cqw", marginBottom: "1.4cqw", padding: "0 2cqw", borderRadius: "2cqw", background: "#fff", boxShadow: "0 8px 18px -10px rgba(16,20,50,0.45), 0 0 0 1px rgba(16,20,50,0.05)", boxSizing: "border-box" }}
+                  animate={{ scale: review ? [1, 1.06, 1] : 1 }}
+                  transition={{ duration: 0.5 }}
+                  style={{ padding: "1.6cqw 3.2cqw", borderRadius: 999, fontSize: "clamp(9.5px, 2.4cqw, 11.5px)", fontWeight: 700, color: "#fff", background: "#4747E0", boxShadow: review ? "0 0 0 4px rgba(71,71,224,0.2)" : "none" }}
                 >
-                  <span style={{ flexShrink: 0, width: "4.8cqw", height: "4.8cqw", borderRadius: "50%", background: "#EFEBFF", color: "#4B3FD6", display: "grid", placeItems: "center", fontSize: small, fontWeight: 800 }}>{d.to[0]}</span>
-                  <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: "0.9cqw" }}>
-                    <span style={{ fontSize: "clamp(9.5px, 2.4cqw, 12px)", fontWeight: 700, color: "#1F2430", lineHeight: 1.1, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>To {d.to}</span>
-                    <span style={{ height: "1.1cqw", width: "78%", borderRadius: 99, background: "#E7E9F3" }} />
-                  </span>
-                  <Tick size={13} color={VIOLET} />
-                </motion.div>
-              );
-            })}
-          </motion.div>
+                  Approve &amp; execute
+                </motion.span>
+              </motion.div>
 
-          {/* Dana reviews what the agents prepared */}
-          <Chip
-            on={review}
-            top={rowTop(1) + 2}
-            tile={<PersonAvatar src={DANA} size="8cqw" style={{ objectPosition: "50% 12%", boxShadow: "0 0 0 2px #fff, 0 0 0 3.5px #C9BEFF" }} />}
-            name="Dana"
-            working="Reviewing"
-            done="Approved by Dana"
-            finished={approved}
-          />
-          <motion.div
-            aria-hidden
-            initial={false}
-            animate={{ opacity: board && !review ? 1 : 0, scale: board && !review ? 1 : 0.8 }}
-            transition={{ duration: 0.45, ease }}
-            style={{ position: "absolute", right: "1cqw", top: `${rowTop(ROWS.length) - 2}cqw`, zIndex: 3 }}
-          >
-            <PersonAvatar src={DANA} size="11cqw" style={{ objectPosition: "50% 12%", boxShadow: "0 0 0 3px #fff, 0 12px 24px -10px rgba(16,20,50,0.6)" }} />
-          </motion.div>
+              <motion.div
+                initial={false}
+                animate={{ opacity: receipt ? 1 : 0, y: receipt ? 0 : 8 }}
+                transition={{ duration: 0.4, ease }}
+                style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", gap: "2cqw", padding: "0 2.4cqw", borderRadius: "2.4cqw", background: "rgba(34,160,90,0.08)", boxShadow: "inset 0 0 0 1px rgba(34,160,90,0.28)" }}
+              >
+                <Tick size={18} color={GREEN} />
+                <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: "0.4cqw" }}>
+                  <span style={{ fontSize: "clamp(9.5px, 2.5cqw, 12px)", fontWeight: 700, color: "#167A43", whiteSpace: "nowrap" }}>Receipt · 3 steps done</span>
+                  <span style={{ fontSize: small, color: "#5F6B7A", fontWeight: 600, whiteSpace: "nowrap" }}>Approved by Dana · logged to her user ID</span>
+                </span>
+                <PersonAvatar src={DANA} size="7cqw" style={{ objectPosition: "50% 12%", boxShadow: "0 0 0 2px #fff, 0 0 0 3.5px #C9BEFF" }} />
+                <span style={{ padding: "1.2cqw 2.6cqw", borderRadius: 999, fontSize: "clamp(9px, 2.2cqw, 11px)", fontWeight: 700, color: "#3A3AC9", boxShadow: "inset 0 0 0 1.5px #CFCBFF", background: "#fff" }}>Undo</span>
+              </motion.div>
+            </div>
+          </div>
         </motion.div>
       </div>
     </Stage>

@@ -7,7 +7,7 @@ import {
   Plug, Play, Radar, Search, ShieldCheck, Shuffle, Sparkles,
   Workflow, X, Zap, Activity, Database, GitBranch, LayoutDashboard, Plus, Settings, type LucideIcon,
 } from "lucide-react";
-import { C, IMG } from "./data";
+import { C } from "./data";
 import { DemoCursor, demoCursorCss, useDemo, type Act } from "../shared/appDemo";
 import { Mark, SyncMark, SyncShell } from "./Shell";
 import { CtaBand, ctaCss } from "./SyncV1";
@@ -43,7 +43,7 @@ function Hero() {
               <code className="ft-code">Required field &quot;taxRegistrationNumber&quot; is empty</code>
             </div>
             <div className="fh-card c3">
-              <div className="fh-evi"><img src={`${IMG}/characters/evi-head.webp`} alt="" /><div><b>EVI</b><small>Likely cause</small></div></div>
+              <div className="fh-evi"><img src={`/ai/evi-symbol.png`} alt="" /><div><b>EVI</b><small>Likely cause</small></div></div>
               <p>Accounts created before March have no tax ID.</p>
               <span className="ft-chip ok">Review proposal</span>
             </div>
@@ -158,7 +158,7 @@ const MonitoringVisual = () => (
   <div className="ft-card light" aria-hidden>
     <div className="ft-hd"><b>EX-20491</b><span className="ft-chip warn h-off">Partial failure</span><span className="ft-chip p h-on">Retry queued</span></div>
     <p className="mo-int">HubSpot accounts → NetSuite customers</p>
-    <div className="mo-btns"><span className="cn-btn mo-evi"><img src={`${IMG}/characters/evi-head.webp`} alt="" />Diagnose with EVI</span><span className="cn-btn">Correct configuration</span><span className="cn-btn pri mo-retry">Retry eligible (3)</span></div>
+    <div className="mo-btns"><span className="cn-btn mo-evi"><img src={`/ai/evi-symbol.png`} alt="" />Diagnose with EVI</span><span className="cn-btn">Correct configuration</span><span className="cn-btn pri mo-retry">Retry eligible (3)</span></div>
     <ol className="ft-path">
       <li className="ok"><span><Check /></span>Trigger</li>
       <li className="ok"><span><Check /></span>Retrieve record</li>
@@ -186,12 +186,12 @@ const ReportsVisual = () => (
 
 const AgentsVisual = () => (
   <div className="ft-card" aria-hidden>
-    <div className="cn-hd"><div><h4>Needs your approval</h4><p>The Sync Agent prepares each change and waits for you.</p></div></div>
+    <div className="cn-hd"><div><h4>Needs your approval</h4><p>EVI prepares each change and waits for you.</p></div></div>
     <div className="ap-list">
-      <div className="ap-row"><img src="/characters/agents/sync.webp" alt="" /><span><b>Make &quot;Tax ID&quot; optional for non-EMEA accounts</b><small>Error Diagnosis · HubSpot accounts → NetSuite customers</small></span><span className="ft-chip warn">Pending approval</span></div>
-      <div className="ap-row"><img src="/characters/agents/sync.webp" alt="" /><span><b>Retry 2 failed records</b><small>Integration Management · Shopify orders → NetSuite</small></span><span className="ft-chip warn">Pending approval</span></div>
+      <div className="ap-row"><img src="/ai/evi-symbol.png" alt="" /><span><b>Make &quot;Tax ID&quot; optional for non-EMEA accounts</b><small>Error Diagnosis · HubSpot accounts → NetSuite customers</small></span><span className="ft-chip warn">Pending approval</span></div>
+      <div className="ap-row"><img src="/ai/evi-symbol.png" alt="" /><span><b>Retry 2 failed records</b><small>Integration Management · Shopify orders → NetSuite</small></span><span className="ft-chip warn">Pending approval</span></div>
     </div>
-    <div className="ft-find act"><small>Proposal from the Sync Agent</small><p>Add a default or a conditional skip for accounts without a tax ID.</p></div>
+    <div className="ft-find act"><small>Proposal from EVI</small><p>Add a default or a conditional skip for accounts without a tax ID.</p></div>
     <div className="ft-review-chips"><span>Observed facts</span><span>Inference</span><span>Proposed changes</span><span>Before and after</span><span>Risk</span></div>
     <div className="ft-review-btns"><span>Reject</span><span className="pri">Approve Proposal</span></div>
     <span className="ft-chip ok d-on">Approved and recorded</span>
@@ -301,13 +301,13 @@ const FEATURES: Feature[] = [
     ],
   },
   {
-    id: "evi", group: "Improve and control", name: "EVI and Sync Agent", icon: Sparkles, tag: "EVI and Sync Agent", nav: "agents",
-    lead: "Ask EVI for help.", rest: "Review what the Sync Agent proposes.", visual: <AgentsVisual />,
-    what: <p>EVI helps you understand the integration screen you are working on. The Sync Agent prepares proposals for specialist integration tasks.</p>,
+    id: "evi", group: "Improve and control", name: "EVI in Sync", icon: Sparkles, tag: "EVI in Sync", nav: "agents",
+    lead: "Ask EVI for help.", rest: "Review what EVI proposes.", visual: <AgentsVisual />,
+    what: <p>EVI helps you understand the integration screen you are working on. EVI prepares proposals for specialist integration tasks.</p>,
     use: "Helps you understand a problem and prepares a fix. Nothing changes until you approve it.",
     demo: [
       { to: ".ap-row:first-child", tag: "Open what needs approval", hold: 2300, click: true },
-      { to: ".ft-find.act", tag: "The Sync Agent proposes a fix", hold: 2400, fx: 0.4 },
+      { to: ".ft-find.act", tag: "EVI proposes a fix", hold: 2400, fx: 0.4 },
       { to: ".ft-review-chips span:nth-child(2)", tag: "Facts kept apart from inference", hold: 2400 },
       { to: ".ft-review-btns span.pri", tag: "You decide", hold: 2800, click: true },
     ],
@@ -315,7 +315,7 @@ const FEATURES: Feature[] = [
   {
     id: "security", group: "Improve and control", name: "Security", icon: ShieldCheck, tag: "Security, access and governance", nav: "settings",
     lead: "Manage access to EVOQ Sync", rest: "and keep an audit history.", visual: <SecurityVisual />,
-    what: <p>EVOQ Sync includes administrative controls for managing access, security settings and agent permissions.</p>,
+    what: <p>EVOQ Sync includes administrative controls for managing access, security settings and EVI permissions.</p>,
     use: "Controls who can view and change integrations, and keeps a record of decisions.",
     demo: [
       { to: ".se-mfa .sx-switch", tag: "Turn on multi-factor", hold: 2400, click: true, fx: 0.5 },
@@ -379,7 +379,7 @@ function Win({ f, active, onEnd }: { f: Feature; active: boolean; onEnd?: () => 
             {f.visual}
             <DemoCursor d={d} acts={f.demo} />
           </div>
-          <img className="app-evi" src={`${IMG}/characters/evi-head.webp`} alt="" aria-hidden />
+          <img className="app-evi" src={`/ai/evi-symbol.png`} alt="" aria-hidden />
         </div>
       </div>
     </div>
@@ -492,7 +492,7 @@ const css = `
   .fh-card .ft-path li{font-size:11.5px}
   .fh-card .ft-code{font-size:11.5px;padding:9px 11px}
   .fh-evi{display:flex;align-items:center;gap:10px}
-  .fh-evi img{width:34px;height:34px;border-radius:50%;background:${C.tint}}
+  .fh-evi img{width:34px;height:34px;border-radius:50%;object-fit:contain;padding:6px;box-sizing:border-box;background:#fff}
   .fh-evi b{display:block;font-family:var(--font-display),system-ui,sans-serif;font-size:14px;color:${C.ink}}
   .fh-evi small{font-size:12px;color:${C.muted}}
   .fh-card>p{margin:0;font-size:13px;line-height:1.5;color:${C.body}}
@@ -628,7 +628,7 @@ const css = `
   .ft-pill{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:#fff;box-shadow:0 8px 18px -10px rgba(40,30,70,.4);font-size:14px;font-weight:600;color:${C.ink}}
   .ft-pill svg{width:16px;height:16px;color:${C.primary}}
 
-  /* EVI and Sync Agent bento */
+  /* EVI in Sync bento */
   .ft-bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
   .ft-b{display:flex;flex-direction:column;padding:30px;border-radius:24px;background:#fff;box-shadow:0 24px 50px -32px rgba(46,16,101,.5)}
   .ft-b-evi{grid-column:span 5}
@@ -745,7 +745,7 @@ const css = `
   .fb-stage.hs-in .ft-tabs li:nth-child(5){animation-delay:430ms}
   .fb-stage.hs-in .ft-tabs li:nth-child(6){animation-delay:500ms}
 
-  /* EVI and Sync Agent: EVI, the agent, then the review step */
+  /* EVI in Sync: EVI, the agent, then the review step */
   .fb-stage.hs-in .ft-b{animation:ftUp .6s cubic-bezier(.2,.7,.2,1) both}
   .fb-stage.hs-in .ft-b-evi{animation-delay:.05s}
   .fb-stage.hs-in .ft-b-agent{animation-delay:.3s}
@@ -827,7 +827,7 @@ const css = `
   .app-create{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;padding:8px 14px;border-radius:12px;background:${C.primary};color:#fff;font-size:12.5px;font-weight:600;white-space:nowrap}
   .app-create svg{width:14px;height:14px}
   .app-av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,${C.action},${C.primary});flex-shrink:0}
-  .app-evi{position:absolute;right:16px;bottom:16px;z-index:4;width:44px;height:44px;border-radius:50%;object-fit:cover;background:${C.tint};box-shadow:0 0 0 3px #fff,0 10px 22px -8px rgba(46,16,101,.55);pointer-events:none}
+  .app-evi{position:absolute;right:16px;bottom:16px;z-index:4;width:44px;height:44px;border-radius:50%;object-fit:contain;padding:9px;box-sizing:border-box;background:#fff;box-shadow:0 0 0 3px #fff,0 10px 22px -8px rgba(46,16,101,.55);pointer-events:none}
   .app-main{position:relative}
   .app-main{display:flex;flex-direction:column;min-width:0;min-height:0}
   .fm-win .app-page.fb-stage{flex:1;min-height:0;height:auto;padding:14px 18px;border-radius:0;background:#F6F5FA;overflow:hidden}
@@ -859,7 +859,7 @@ const css = `
   /* the agents and security windows */
   .ft-agents{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .ft-agents>div{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:${C.g1}}
-  .ft-agents img{width:40px;height:40px;border-radius:50%;background:${C.tint};object-fit:cover;flex-shrink:0}
+  .ft-agents img{width:40px;height:40px;border-radius:50%;background:#fff;object-fit:contain;padding:7px;box-sizing:border-box;flex-shrink:0}
   .ft-agents b{display:block;font-family:var(--font-display),system-ui,sans-serif;font-size:14.5px;color:${C.ink}}
   .ft-agents small{font-size:12.5px;color:${C.muted}}
   .ft-card .ft-review-chips{max-width:none}
@@ -956,7 +956,7 @@ const css = `
   .mo-int{margin:0;font-size:12.5px;font-weight:600;color:${C.primary}}
   .mo-btns{display:flex;flex-wrap:wrap;gap:8px}
   .mo-evi{background:${C.tint};color:${C.primary};box-shadow:none}
-  .mo-evi img{width:18px;height:18px;border-radius:50%;object-fit:cover}
+  .mo-evi img{width:18px;height:18px;border-radius:50%;object-fit:contain;background:#fff}
   .app[data-f="monitoring"] .ft-find{visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease,visibility .45s}
   .app[data-f="monitoring"]:is([data-a="2"][data-p="1"],[data-a="3"],[data-a="4"]) .ft-find{visibility:visible;opacity:1;transform:none}
   .app[data-f="monitoring"] .h-on{display:none}
@@ -1068,7 +1068,7 @@ const css = `
   .bd-bar svg{width:13px;height:13px}
   .ap-list{display:grid;gap:6px}
   .ap-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px ${C.line};transition:box-shadow .3s ease}
-  .ap-row img{width:30px;height:30px;border-radius:50%;background:${C.tint};object-fit:cover}
+  .ap-row img{width:30px;height:30px;border-radius:50%;background:#fff;object-fit:contain;padding:5px;box-sizing:border-box}
   .ap-row b{display:block;font-size:12.5px;color:${C.ink};overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .ap-row small{display:block;font-size:11.5px;color:${C.muted};overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .ap-row span:nth-child(2){min-width:0}
@@ -1103,7 +1103,7 @@ const css = `
   .app[data-f="reports"][data-a="1"] .ft-chart>span:nth-child(7) i.b{box-shadow:0 0 0 3px ${C.primary};border-radius:4px}
   .app[data-f="reports"][data-a="2"][data-p="1"] .rp-exp{box-shadow:inset 0 0 0 2px ${C.primary};color:${C.primary}}
 
-  /* demo: EVI and Sync Agent */
+  /* demo: EVI in Sync */
   .app[data-f="evi"] .ft-find.act,.app[data-f="evi"] .ft-review-chips,.app[data-f="evi"] .ft-review-btns{visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease,visibility .45s}
   .app[data-f="evi"]:is([data-a="0"][data-p="1"],[data-a="1"],[data-a="2"],[data-a="3"]) .ft-find.act{visibility:visible;opacity:1;transform:none}
   .app[data-f="evi"]:is([data-a="1"],[data-a="2"],[data-a="3"]) .ft-review-chips{visibility:visible;opacity:1;transform:none}

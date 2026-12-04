@@ -61,7 +61,7 @@ function Option1() {
 const GROUPS: { g: string; d: string; items: string[] }[] = [
   { g: "Run the day", d: "From the schedule to online booking and the follow ups that keep patients returning, the front desk and the providers work from a single day.", items: ["Calendar", "Online booking", "Follow ups"] },
   { g: "Know your patients", d: "Every enquiry and every record in a form the whole team can read, with consent, notes and the treatment plan close at hand.", items: ["Patient records", "Enquiries"] },
-  { g: "Grow and learn", d: "Plan campaigns for patients who agreed to hear from you, see what is working, and let agents surface items for your team to review.", items: ["Campaigns", "Analytics", "AI"] },
+  { g: "Grow and learn", d: "Plan campaigns for patients who agreed to hear from you, see what is working, and let EVI surface items for your team to review.", items: ["Campaigns", "Analytics", "AI"] },
 ];
 
 function Option2() {

@@ -40,7 +40,7 @@ const PRODUCTS: Product[] = [
   { key: "billing", name: "Billing", cat: "Finance", icon: I("billing-menu-icn.png"), tag: "Invoices and payments", href: "/products/billing", line: "Manage invoicing, payments and revenue-related activity.", works: ["CRM", "Inventory", "ServiceOps"] },
   { key: "inventory", name: "Inventory", cat: "Finance", icon: I("inventory-menu-icn.png"), tag: "Stock and supply", href: "/products/inventory", line: "Track stock and supply information relevant to product availability and fulfillment.", works: ["ServiceOps", "Billing"] },
   { key: "sync", name: "Sync", cat: "Platform", icon: I("sync-menu-icn.png"), tag: "Integrations", href: "/products/sync", line: "Synchronize data between EVOQ products and existing systems through supported integrations.", works: ["CRM", "Billing", "Inventory"] },
-  { key: "ai", name: "EVOQ AI", cat: "AI", icon: "/ai/ai-logo-icon.png", tag: "AI across the suite", href: "/products/ai", line: "Ask EVI for help, assign work to AI agents, or let AI work automatically across your products.", works: ["CRM", "ServiceOps", "Billing"] },
+  { key: "ai", name: "EVOQ AI", cat: "AI", icon: "/ai/ai-logo-icon.png", tag: "AI across the suite", href: "/products/ai", line: "Ask EVI for help, review the plans it prepares, or let approved tasks run automatically across your products.", works: ["CRM", "ServiceOps", "Billing"] },
 ];
 const iconOf = (n: string) => PRODUCTS.find((p) => p.name === n)?.icon ?? "";
 const FILTERS: ("All" | CatKey)[] = ["All", "Growth", "Operations", "People", "Finance", "Platform", "AI"];

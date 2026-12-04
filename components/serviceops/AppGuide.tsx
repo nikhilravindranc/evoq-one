@@ -123,23 +123,23 @@ function Money() {
   );
 }
 
-/* ---------- AI: an agent finds work, a person decides ---------- */
+/* ---------- AI: EVI finds work, a person decides ---------- */
 function Ai() {
   return (
     <div className="ai">
       <Crumb t="Home › AI › AI hub" />
-      <Hd t="AI hub" p="What EVI and the agents do, and who can use them. Nothing is sent, booked or changed until a person acts." />
-      <div className="fd-tabs"><b>Agents</b><span>Schedules</span><span>AI helpers</span><span>Activity</span></div>
+      <Hd t="AI hub" p="What EVI does, and who can use it. Nothing is sent, booked or changed until a person acts." />
+      <div className="fd-tabs"><b>Plans</b><span>Schedules</span><span>AI helpers</span><span>Activity</span></div>
       <div className="ai-cards">
         <div className="ai-c ai-d">
-          <div className="ai-h"><img src="/serviceops/v2/agents/dispatch-agent.jpg" alt="" /><b>Dispatch agent</b><em className="ag-chip ok">Enabled</em></div>
+          <div className="ai-h"><img src="/ai/evi-symbol.png" alt="" style={{ objectFit: "contain", padding: 6, background: "#fff" }} /><b>Dispatch Recovery</b><em className="ag-chip ok">Enabled</em></div>
           <p>Finds work orders that are ready to schedule, and technicians who are booked past a full day or free while work waits.</p>
           <dl><div className="ai-g"><dt>Guardrail</dt><dd>Suggests, never books. A person decides in Dispatch.</dd></div><div><dt>Reads</dt><dd>Work orders, jobs, technician schedules</dd></div></dl>
           <div className="ai-f"><Dual a="Not run yet" b="8 found, 8 to review." /></div>
           <div className="ag-btns"><span className="ag-btn pri sm ai-run">Run now</span><span className="ag-btn sm ai-review">Review results</span><span className="ag-btn sm">Open Dispatch</span></div>
         </div>
         <div className="ai-c">
-          <div className="ai-h"><img src="/serviceops/v2/agents/intake-agent.jpg" alt="" /><b>Intake agent</b><em className="ag-chip ok">Enabled</em></div>
+          <div className="ai-h"><img src="/ai/evi-symbol.png" alt="" style={{ objectFit: "contain", padding: 6, background: "#fff" }} /><b>Intake Plan</b><em className="ag-chip ok">Enabled</em></div>
           <p>Checks new requests for missing details, and open requests that look like duplicates (same customer, similar title).</p>
           <dl><div><dt>Guardrail</dt><dd>Never merges, declines or contacts anyone.</dd></div><div><dt>Reads</dt><dd>Requests</dd></div></dl>
           <div className="ai-f">4 found, 4 to review.</div>
@@ -147,10 +147,10 @@ function Ai() {
         </div>
       </div>
       <div className="ai-panel">
-        <b>Dispatch agent · ready to schedule</b>
+        <b>EVI plan · Dispatch Recovery</b>
         <span><i>WO-2026-00417</i>Treatment room 3 not cooling, Harbor Dental<em>Suggest Michael Thomas</em></span>
         <span><i>WO-2026-00418</i>Low water pressure, Lakeview Hotel<em>Suggest Ravi Kumar</em></span>
-        <small>You choose the technician and the time. The agent only suggests.</small>
+        <small>You choose the technician and the time. EVI only suggests.</small>
       </div>
     </div>
   );
@@ -297,7 +297,7 @@ export const GUIDES: Record<string, { page: ReactNode; demo: Act[]; bare?: boole
     page: <Ai />,
     demo: [
       { to: ".ai-g", tag: "Guardrails you can read", hold: 2400, fx: 0.5 },
-      { to: ".ai-run", tag: "Run an agent", hold: 2400, click: true },
+      { to: ".ai-run", tag: "Run a plan", hold: 2400, click: true },
       { to: ".ai-review", tag: "Review what it found", hold: 2500, click: true },
       { to: ".ai-panel", tag: "A person decides", hold: 2700, fx: 0.5 },
     ],

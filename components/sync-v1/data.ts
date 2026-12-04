@@ -86,7 +86,7 @@ export const KEYWORDS: { k: string; what: string; href: string }[] = [
   { k: "Middleware integration", what: "Sits between your apps, so no app has to know about the others", href: "features#integrations" },
   { k: "Monitoring and error queue", what: "Every execution, failed records grouped by cause, connection alerts", href: "features#monitoring" },
   { k: "AI companion", what: "EVI reads the screen you are on and explains, guides and prepares", href: "#evi" },
-  { k: "Agent governance", what: "Seven capabilities, each with a scope and a switch, plus an autonomy policy", href: "#control" },
+  { k: "AI governance", what: "Seven capabilities, each with a scope and a switch, plus an autonomy policy", href: "#control" },
   { k: "Audit history", what: "Every request, proposal and decision with the person and the time", href: "features#settings" },
   { k: "Templates", what: "Common app pairs ready to adjust instead of starting blank", href: "features#wizard" },
 ];

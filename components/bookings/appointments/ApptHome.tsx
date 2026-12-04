@@ -400,7 +400,7 @@ function EviCard() {
     <div className="ah-chat">
       <div className="ah-me">Find an available consultation slot with a provider this Thursday afternoon.</div>
       <div className="ah-bot">
-        <span className="ah-who"><img src="/characters/evi-face-idle.png" alt="" width={24} height={24} />EVI</span>
+        <span className="ah-who"><img src="/ai/evi-symbol.png" alt="" width={24} height={24} />EVI</span>
         <p>Two providers have a free consultation slot on Thursday afternoon.</p>
         <div className="ah-item"><img className="round" src={PH("doctor.jpg")} alt="" /><span><b>Dr. Priya</b><small>Thu 19 Nov · 14:30</small></span><em className="ap-badge ok">Free</em></div>
         <div className="ah-item"><img className="round" src={PH("nurse.jpg")} alt="" /><span><b>Ana</b><small>Thu 19 Nov · 16:00</small></span><em className="ap-badge ok">Free</em></div>
@@ -872,7 +872,7 @@ const css = `
   .ah-bot{display:grid;gap:8px;padding:12px;border-radius:4px 16px 16px 16px;background:${BAND}}
   .ah-bot p{margin:0;font-size:14px;color:${INK}}
   .ah-who{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-display),system-ui,sans-serif;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:${PRIMARY}}
-  .ah-who img{width:24px;height:24px;border-radius:50%;object-fit:cover;background:#E3DCC9;box-shadow:0 0 0 1.5px #fff,0 0 0 3px rgba(78,111,88,.5)}
+  .ah-who img{width:24px;height:24px;border-radius:50%;object-fit:contain;padding:4px;box-sizing:border-box;background:#fff;box-shadow:0 0 0 1.5px #fff,0 0 0 3px rgba(78,111,88,.5)}
   .ah-prep{display:grid;gap:4px;padding:14px 16px;border-radius:16px;background:${MIST_SOFT};box-shadow:0 0 0 1px ${LINE}}
   .ah-prep b{font-family:var(--font-display),system-ui,sans-serif;font-size:15px;color:${DEEP}}.ah-prep small{font-size:13px;color:${MUTED}}
   .ah-acts{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}

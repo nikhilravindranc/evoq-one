@@ -50,27 +50,17 @@ export function Stage({ children }: { children: ReactNode }) {
   );
 }
 
-/* EVI or an agent: rounded square with a violet ring. `srcs` are poses cross-faded by `pose`. */
-export function AgentTile({ srcs, pose = 0, size, glow, style }: { srcs: string[]; pose?: number; size: string; glow?: boolean; style?: CSSProperties }) {
+/* The EVI mark in a round white tile. `srcs` and `pose` are kept so older callers still compile; they are ignored,
+   because EVI is shown as the symbol only, never as a character. */
+export function AgentTile({ size, glow, style }: { srcs?: string[]; pose?: number; size: string; glow?: boolean; style?: CSSProperties }) {
   return (
     <motion.div
       animate={{ boxShadow: glow ? "0 0 0 2.5px #8F7BFF, 0 0 0 6px rgba(255,255,255,0.35), 0 0 34px 6px rgba(160,140,255,0.75)" : "0 0 0 2.5px #8F7BFF, 0 0 0 6px rgba(255,255,255,0.3), 0 0 0 0 rgba(160,140,255,0)" }}
       transition={{ duration: 0.6 }}
-      style={{ position: "relative", width: size, aspectRatio: "1 / 1", borderRadius: "50%", overflow: "hidden", background: "#E9E4FF", flexShrink: 0, ...style }}
+      style={{ position: "relative", width: size, aspectRatio: "1 / 1", borderRadius: "50%", overflow: "hidden", background: "#fff", flexShrink: 0, ...style }}
     >
-      {srcs.map((src, i) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <motion.img
-          key={src}
-          src={src}
-          alt=""
-          aria-hidden
-          initial={false}
-          animate={{ opacity: i === pose ? 1 : 0 }}
-          transition={{ duration: 0.5 }}
-          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
-        />
-      ))}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/ai/evi-symbol.png" alt="" aria-hidden style={{ position: "absolute", inset: "17%", width: "66%", height: "66%", objectFit: "contain" }} />
     </motion.div>
   );
 }

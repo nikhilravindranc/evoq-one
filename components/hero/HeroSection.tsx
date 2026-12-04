@@ -60,7 +60,7 @@ const GROWTH_FIGURES = [
   { src: "/team/growth-right.jpg",  pos: "50% 18%" },
 ];
 
-/* Operations' trio: a field technician (ServiceOps) and a support agent
+/* Operations' trio: a field technician (ServiceOps) and a support specialist
  * (Desk) on the flanks, a project board in progress as the large centre
  * anchor -- same "largest figure overflows lowest" hierarchy as Growth,
  * and the centre photo now carries its own product story (Projects)
@@ -95,8 +95,7 @@ const PLATFORM_FIGURES = [
   { src: "/team/plat-right.jpg",      pos: "50% 50%" },
 ];
 
-/* AI is EVOQ AI (EVI plus agents): one wide photo card, with EVI and an
-   agent character as the callout avatars instead of the photo. */
+/* AI is EVOQ AI (EVI): one wide photo card, with the EVI symbol as a callout avatar instead of the photo. */
 const AI_FIGURES = [
   { src: "/team/ai-wide2.jpg", pos: "50% 50%" },
 ];
@@ -171,7 +170,9 @@ function PersonCallout({
             objectFit: contain ? "contain" : "cover",
             objectPosition: pos,
             display: "block",
-            background: contain ? "#F1F2FF" : "#EEF1F8",
+            background: contain ? "#fff" : "#EEF1F8",
+            padding: contain ? "14%" : undefined,
+            boxSizing: "border-box",
             filter: imgFilter,
           }}
         />
@@ -270,14 +271,14 @@ function CheckIcon() {
 /* ---------------------------------------------------------------------
  * Cross-app relay. Each tab plays one short story over its photo
  * composite: a person starts something in one app (callout B), an EVI
- * agent carries it along the connector into the relay card, three EVOQ
+ * EVI carries it along the connector into the relay card, three EVOQ
  * apps light up one after another, and the result lands with a second
  * person (callout A). The point is the suite handing work along -- not a
  * single board filling in -- so the motion runs between apps.
  * ------------------------------------------------------------------- */
 type RelayStep = { app: string; name: string; status: string };
 type Relay = {
-  agent: { src: string; label: string };
+  chip: { src: string; label: string };
   steps: [RelayStep, RelayStep, RelayStep];
   outcome: { title: string; sub: string };
 };
@@ -371,7 +372,7 @@ function RelayCard({ relay, T, cardRef }: { relay: Relay; T: Timeline; cardRef: 
   );
 }
 
-/* The EVI agent riding the connector from the first person into the
+/* The EVI chip riding the connector from the first person into the
    relay card, then a single glowing packet carrying the result back out
    to the second person. Rides the measured cable paths via CSS
    offset-path, so it follows the exact curve the connector draws. */
@@ -383,8 +384,8 @@ function RelayRiders({ geom, relay, T }: { geom: ConnectorGeom; relay: Relay; T:
         className="relay-chip"
         style={{ offsetPath: `path('${geom.b}')`, animationDelay: `${T.ride}s`, animationDuration: `${T.rideDur}s` } as React.CSSProperties}
       >
-        <img src={relay.agent.src} alt="" aria-hidden />
-        {relay.agent.label}
+        <img src={relay.chip.src} alt="" aria-hidden style={{ padding: 3, boxSizing: "border-box", background: "#fff" }} />
+        {relay.chip.label}
         <span className="relay-dots"><i /><i /><i /></span>
       </span>
       <span
@@ -747,7 +748,7 @@ function GrowthComposite() {
         cursorStyle: { right: -8, top: -8, transform: "rotate(-170deg)" },
       }}
       relay={{
-        agent: { src: "/team/agent-tasks.png", label: "Creating invoice" },
+        chip: { src: "/ai/evi-symbol.png", label: "Creating invoice" },
         steps: [
           { app: "crm", name: "CRM", status: "Deal won" },
           { app: "billing", name: "Billing", status: "Invoice #2481 sent" },
@@ -760,7 +761,7 @@ function GrowthComposite() {
 }
 
 /* Operations covers six products, not two -- ServiceOps (a field tech
- * closing a job) and Desk (a support agent resolving a ticket) are the
+ * closing a job) and Desk (a support specialist resolving a ticket) are the
  * two with a natural human persona, so they get the person-cards, same
  * as CRM/Campaigns did for Growth. The centre figure is Projects itself
  * (someone actively working a project board), so that's three of six
@@ -798,7 +799,7 @@ function OperationsComposite() {
         cursorStyle: { right: -8, top: -8, transform: "rotate(-170deg)" },
       }}
       relay={{
-        agent: { src: "/team/agent-calendar.png", label: "Dispatching job" },
+        chip: { src: "/ai/evi-symbol.png", label: "Dispatching job" },
         steps: [
           { app: "desk", name: "Desk", status: "Ticket triaged" },
           { app: "serviceops", name: "ServiceOps", status: "Job #482 scheduled" },
@@ -838,7 +839,7 @@ function PeopleComposite() {
         cursorStyle: { right: -8, top: -8, transform: "rotate(-170deg)" },
       }}
       relay={{
-        agent: { src: "/team/agent-docs.png", label: "Setting up onboarding" },
+        chip: { src: "/ai/evi-symbol.png", label: "Setting up onboarding" },
         steps: [
           { app: "hrms", name: "HRMS", status: "Profile created" },
           { app: "skillberry", name: "Skillberry", status: "Training assigned" },
@@ -874,7 +875,7 @@ function FinanceComposite() {
         cursorStyle: { right: -8, top: -8, transform: "rotate(-170deg)" },
       }}
       relay={{
-        agent: { src: "/team/agent-alert.png", label: "Raising reorder" },
+        chip: { src: "/ai/evi-symbol.png", label: "Raising reorder" },
         steps: [
           { app: "inventory", name: "Inventory", status: "Low stock flagged" },
           { app: "billing", name: "Billing", status: "Supplier bill recorded" },
@@ -888,7 +889,7 @@ function FinanceComposite() {
 
 /* Platform is Sync: an integration layer between CRM, ERP, eCommerce and
  * accounting. Three photos for three of those systems, two callouts, and
- * two outcome cards for what Sync does (two-way sync, and agents retrying
+ * two outcome cards for what Sync does (two-way sync, and EVI retrying
  * failed records -- both straight from the Sync page). */
 function PlatformComposite() {
   return (
@@ -911,7 +912,7 @@ function PlatformComposite() {
         cursorStyle: { right: -8, top: -8, transform: "rotate(-170deg)" },
       }}
       relay={{
-        agent: { src: "/team/agent-sync.png", label: "Syncing order" },
+        chip: { src: "/ai/evi-symbol.png", label: "Syncing order" },
         steps: [
           { app: "sync", name: "eCommerce", status: "Order received" },
           { app: "sync", name: "ERP", status: "Sales order created" },
@@ -931,7 +932,7 @@ function AiComposite() {
       figures={AI_FIGURES}
       calloutA={{
         figureIndex: 0,
-        avatar: { src: "/evoq-ai/evi-avatar.webp", pos: "50% 40%", contain: true },
+        avatar: { src: "/ai/evi-symbol.png", pos: "50% 50%", contain: true },
         name: "EVI, Assistant",
         status: "Follow-ups ready for review",
         appKey: "ai",
@@ -948,7 +949,7 @@ function AiComposite() {
         cursorStyle: { right: -8, top: -8, transform: "rotate(-170deg)" },
       }}
       relay={{
-        agent: { src: "/team/agent-report.png", label: "Drafting follow-ups" },
+        chip: { src: "/ai/evi-symbol.png", label: "Drafting follow-ups" },
         steps: [
           { app: "crm", name: "CRM", status: "3 deals flagged" },
           { app: "campaigns", name: "Campaigns", status: "Follow-ups drafted" },

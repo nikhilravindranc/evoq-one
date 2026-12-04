@@ -9,7 +9,7 @@ import { T, SURFACE } from "./hnTheme";
 
 /* The feature section (docs/healthcare-landing-plan.md, section 4), in the approved vertical list and visual layout: a list of the eight
    features on the left (the chosen one opens its description) and its app screen on the right with two floating cards. Eight features, all from the EVOQ demo app, AI last (the only tab on the deep
-   panel). Agents are described as the app describes them: they surface items for review and never change a record until a person approves. */
+   panel). EVI is described as the app describes it: it surfaces items for review and never changes a record until a person approves. */
 
 export type Feature = { tab: string; title: string; desc: string; points: string[]; chip: string; card: { face?: string; t: string; s: string }; screen: () => ReactNode };
 
@@ -50,9 +50,9 @@ export const FEATURES: Feature[] = [
     chip: "38 enquiries in 30 days", card: { t: "Campaign enquiries", s: "4 of 7 booked, 57%" }, screen: () => <ConversionScreen />,
   },
   {
-    tab: "AI", title: "AI", desc: "Ask EVI about today's schedule, waiting patients and follow ups, and let agents surface items for your team to review.",
-    points: ["Ask EVI summarizes documented records and does not diagnose or recommend treatment", "Six agents: Follow up, Appointment, Recall, Visit Preparation, No show and Practice Insights", "Agents surface items for review", "Nothing changes until a person approves it"],
-    chip: "Documented facts", card: { t: "6 agents enabled", s: "Surface items for review" }, screen: () => <AskEviScreen />,
+    tab: "AI", title: "AI", desc: "Ask EVI about today's schedule, waiting patients and follow ups, and let EVI surface items for your team to review.",
+    points: ["Ask EVI summarizes documented records and does not diagnose or recommend treatment", "Six EVI plans: Follow up, Appointment, Recall, Visit Preparation, No show and Practice Insights", "EVI surfaces items for review", "Nothing changes until a person approves it"],
+    chip: "Documented facts", card: { t: "6 EVI plans enabled", s: "Surface items for review" }, screen: () => <AskEviScreen />,
   },
 ];
 

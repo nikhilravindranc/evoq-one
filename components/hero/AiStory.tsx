@@ -6,7 +6,7 @@ import { AgentTile, Beat, CHAR, Cursor, PersonAvatar, Stage, card, ease, label, 
 
 /* AI: EVI leads. There is no approval step here, because this beat is about answering:
    Marcus asks a question that spans three applications and EVI answers with where each
-   piece came from, then offers the next step, including handing it to an agent. */
+   piece came from, then offers the next step, including preparing a plan. */
 
 const ASK = "What changed on the Northgate account this week?";
 const AT = { send: 2.3, think: 2.5, a: 3.2, b: 3.9, c: 4.6, ctx: 5.3, chips: 5.9, done: 6.5 };
@@ -28,7 +28,7 @@ export function AiStory() {
       <div style={{ display: "grid", gridTemplateColumns: "15cqw 1fr", gap: "3cqw", alignItems: "start" }}>
         {/* EVI leads */}
         <motion.div initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, ease }} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "2cqw", paddingTop: "10cqw" }}>
-          <AgentTile srcs={[`${CHAR}/evi.webp`, `${CHAR}/evi-working.webp`, `${CHAR}/evi-done.webp`]} pose={pose} size="13cqw" glow={thinking} />
+          <AgentTile size="13cqw" glow={thinking} />
           <span style={{ ...label, color: "#fff", textShadow: "0 1px 8px rgba(20,16,80,0.4)", textAlign: "center", lineHeight: 1.2 }}>
             EVI
             <span style={{ display: "block", fontWeight: 600, opacity: 0.8, fontSize: "clamp(8.5px, 1.9cqw, 10px)" }}>AI assistant</span>
@@ -82,14 +82,14 @@ export function AiStory() {
             </Beat>
           </Beat>
 
-          {/* What to do next, including handing it to an agent */}
+          {/* What to do next, including preparing a plan */}
           <Beat on={at("chips")} style={{ display: "flex", flexWrap: "wrap", gap: "1.8cqw" }}>
             <span style={{ padding: "0 3cqw", height: "clamp(24px, 6cqw, 30px)", display: "inline-flex", alignItems: "center", borderRadius: 999, background: "#fff", boxShadow: "0 8px 18px -10px rgba(16,20,50,0.5), 0 0 0 1px rgba(71,71,224,0.2)", fontSize: "clamp(9.5px, 2.2cqw, 11.5px)", fontWeight: 600, color: "#3A3AC9", whiteSpace: "nowrap" }}>
               Draft a check-in
             </span>
             <span style={{ padding: "0 3cqw 0 1.2cqw", height: "clamp(24px, 6cqw, 30px)", display: "inline-flex", alignItems: "center", gap: "1.6cqw", borderRadius: 999, background: "#fff", boxShadow: "0 8px 18px -10px rgba(16,20,50,0.5), 0 0 0 1px rgba(71,71,224,0.2)", fontSize: "clamp(9.5px, 2.2cqw, 11.5px)", fontWeight: 600, color: "#3A3AC9", whiteSpace: "nowrap" }}>
-              <PersonAvatar src={`${CHAR}/agents/quote.webp`} size="clamp(18px, 4.6cqw, 22px)" style={{ borderRadius: "30%", boxShadow: "0 0 0 1.5px #8F7BFF" }} />
-              Hand to Quote Follow-up Agent
+              <PersonAvatar src={"/ai/evi-symbol.png"} size="clamp(18px, 4.6cqw, 22px)" style={{ borderRadius: "30%", boxShadow: "0 0 0 1.5px #8F7BFF" }} />
+              Prepare Quote Follow-up
             </span>
           </Beat>
         </div>

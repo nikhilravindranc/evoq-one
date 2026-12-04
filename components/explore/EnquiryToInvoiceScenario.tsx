@@ -97,8 +97,8 @@ export function EnquiryToInvoiceScenario() {
             <p>CRM covers steps 1 to 5. Billing is used from step 6 when both applications are in use.</p>
           </div>
           <div className="sc-box">
-            <h3>Where EVI and agents can help</h3>
-            <p>EVI can help find information and prepare next steps, and an AI agent can prepare a defined task, such as a follow-up, for your review. What is available depends on your configuration.</p>
+            <h3>Where EVI can help</h3>
+            <p>EVI can help find information and prepare next steps, and can prepare a defined task, such as a follow-up, as a plan for your review. What is available depends on your configuration.</p>
             <p><a href="/products/ai" style={{ color: P, fontWeight: 600, textDecoration: "none" }}>About EVOQ AI →</a></p>
           </div>
           <div className="sc-box note">

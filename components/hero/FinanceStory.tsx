@@ -5,7 +5,7 @@ import { ProductBadge } from "@/components/shared/ProductBadge";
 import { AgentTile, Beat, CHAR, Cursor, GhostButton, PersonAvatar, Pointer, PrimaryButton, Stage, Tick, card, ease, label, typed, useStoryClock } from "./story/kit";
 
 /* Finance: a ledger. Dana asks EVI which invoices are overdue; the total counts up and the
-   four invoices appear, EVI notes two items below reorder level in Inventory, and the Collections Agent
+   four invoices appear, EVI notes two items below reorder level in Inventory, and EVI
    drafts a reminder for each. They go out only after Dana approves. */
 
 const REQUEST = "Which invoices are overdue?";
@@ -56,7 +56,7 @@ export function FinanceStory() {
             <div style={{ ...label, color: "rgba(31,36,48,0.55)" }}>Overdue invoices</div>
             <div style={{ fontSize: "clamp(16px, 4.6cqw, 24px)", fontWeight: 800, letterSpacing: "-0.02em", color: "#1F2430", lineHeight: 1.1, fontVariantNumeric: "tabular-nums" }}>${total.toLocaleString("en-US")}</div>
           </div>
-          <AgentTile srcs={[`${CHAR}/evi.webp`, `${CHAR}/evi-working.webp`]} pose={at("row") ? 1 : 0} size="9cqw" glow={at("ledger") && !at("stock")} />
+          <AgentTile size="9cqw" glow={at("ledger") && !at("stock")} />
         </div>
         <div style={{ marginTop: "2cqw", display: "flex", flexDirection: "column" }}>
           {ROWS.map((r, i) => {
@@ -89,11 +89,11 @@ export function FinanceStory() {
         </Beat>
       </Beat>
 
-      {/* The agent */}
+      {/* The plan */}
       <Beat on={at("hand")} style={{ ...card, marginTop: "2cqw", padding: "1.8cqw 2.6cqw", display: "flex", alignItems: "center", gap: "2.6cqw" }}>
-        <AgentTile srcs={[`${CHAR}/agents/collections.webp`]} size="13cqw" glow={at("hand") && !at("ready")} />
+        <AgentTile size="13cqw" glow={at("hand") && !at("ready")} />
         <div style={{ flex: 1, minWidth: 0 }}>
-          <span style={{ ...label, color: "#3A3AC9" }}>Collections Agent</span>
+          <span style={{ ...label, color: "#3A3AC9" }}>Invoice Collection</span>
           <div style={{ position: "relative", marginTop: "1.4cqw", height: "clamp(22px, 5.6cqw, 28px)" }}>
             <motion.span animate={{ opacity: at("hand") && !at("ready") ? 1 : 0 }} transition={{ duration: 0.3 }} style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", fontSize: "clamp(9.5px, 2.2cqw, 11.5px)", color: "rgba(31,36,48,0.7)" }}>
               Drafting a reminder for each invoice…

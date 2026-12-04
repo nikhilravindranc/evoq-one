@@ -164,7 +164,7 @@ export function SyncV1Pricing() {
         ["Why is there no list price on this page?", "Pricing is tailored to the two apps, the sync direction, the complexity of the sync and your operational requirements. Request pricing for your pair and you get the figure with the setup."],
         ["What if my app is not in the list?", "Anything with a REST API can be connected through a Custom REST API Connection. New connectors are added on request."],
         ["Does syncing in both directions change the price?", "Direction is part of the quote. Two way sync needs mapping and a conflict policy on each side, so the quote reflects that work."],
-        ["Are EVI and the Sync Agent extra?", "EVI and the Sync Agent are part of the product on every integration. Ask on the walkthrough if your plan needs specific limits."],
+        ["Are EVI extra?", "EVI are part of the product on every integration. Ask on the walkthrough if your plan needs specific limits."],
         ["Is there a free trial?", "EVOQ works through a demo. On the walkthrough we set up your pair, run it on sample data and show the price."],
       ]} />
     </SyncShell>

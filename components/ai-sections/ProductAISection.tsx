@@ -40,7 +40,7 @@ export type Scene = {
   question: string;
   /** EVI's reply. Wrap words in **double asterisks** to bold them. */
   answer: string;
-  agent: string; // e.g. "Follow-up agent"
+  agent: string; // e.g. "Follow-up plan"
   status?: string; // default "Awaiting approval"
   /** 3 steps. done:true shows a green check, false shows a pending clock */
   steps: { text: string; done: boolean }[];

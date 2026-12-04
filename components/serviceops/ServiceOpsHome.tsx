@@ -12,7 +12,6 @@ import { SO_BASE, SoDemo, ServiceOpsShell } from "./ServiceOpsShell";
    P so they can be swapped in one place; app screens are captures of the seeded demo workspace. */
 
 export const APP = "/serviceops/app";
-const AG = "/serviceops/v2/agents";
 
 export const P = {
   tech: "/solutions/field-service.jpg",
@@ -506,13 +505,13 @@ function Lifecycle() {
   );
 }
 
-/* ---------- 7. integrations, EVI and the agents ---------- */
+/* ---------- 7. integrations and EVI ---------- */
 type Tile = { kind: "app" | "face" | "icon" | "logo" | "empty"; v?: string; label?: string; ic?: ReactNode };
 const T = (kind: Tile["kind"], v?: string, label?: string, ic?: ReactNode): Tile => ({ kind, v, label, ic });
 const TILES: Tile[] = [
-  T("empty"), T("icon", "", "Accounting", Ic.receipt), T("empty"), T("face", "intake-agent", "Intake Agent"), T("app", "crm", "EVOQ CRM"), T("face", "dispatch-agent", "Dispatch Agent"), T("empty"), T("icon", "", "Payments", Ic.card), T("face", "quote-follow-up-agent", "Quote Follow-up Agent"), T("empty"), T("app", "sync", "EVOQ Sync"), T("empty"),
-  T("face", "ai-receptionist", "AI Receptionist (web chat)"), T("empty"), T("app", "desk", "EVOQ Desk"), T("icon", "", "Email and messaging", Ic.chat), T("logo", "", "ServiceOps"), T("face", "evi-ai-assistant", "EVI"), T("icon", "", "CRM and communication", Ic.users), T("face", "collections-agent", "Collections Agent"), T("empty"), T("face", "risk-flags-agent", "Risk Flags Agent"), T("app", "billing", "EVOQ Billing"), T("face", "coaching-agent", "Coaching Agent"),
-  T("empty"), T("face", "field-ai", "Field AI"), T("empty"), T("app", "inventory", "EVOQ Inventory"), T("face", "job-costing-ai", "Job Costing and Profitability AI"), T("empty"), T("icon", "", "ERP and inventory", Ic.box), T("face", "review-replies-agent", "Review Replies"), T("empty"), T("empty"), T("icon", "", "Your other systems", Ic.link), T("empty"),
+  T("empty"), T("icon", "", "Accounting", Ic.receipt), T("empty"), T("empty"), T("app", "crm", "EVOQ CRM"), T("face", "", "Dispatch Recovery"), T("empty"), T("icon", "", "Payments", Ic.card), T("face", "", "Quote Follow-up"), T("empty"), T("app", "sync", "EVOQ Sync"), T("empty"),
+  T("empty"), T("empty"), T("app", "desk", "EVOQ Desk"), T("icon", "", "Email and messaging", Ic.chat), T("logo", "", "ServiceOps"), T("face", "", "EVI"), T("icon", "", "CRM and communication", Ic.users), T("face", "", "Invoice Collection"), T("empty"), T("empty"), T("app", "billing", "EVOQ Billing"), T("face", "coaching-agent", "Coaching Agent"),
+  T("empty"), T("empty"), T("empty"), T("app", "inventory", "EVOQ Inventory"), T("empty"), T("empty"), T("icon", "", "ERP and inventory", Ic.box), T("empty"), T("empty"), T("empty"), T("icon", "", "Your other systems", Ic.link), T("empty"),
 ];
 
 function Connect() {
@@ -521,14 +520,14 @@ function Connect() {
       <div className="v2-in">
         <div className="ct-head" data-rv>
           <Label>Integrations and EVI</Label>
-          <h2 className="ct-h"><span>Connect your systems.</span> <span>Let EVI and the agents help.</span></h2>
-          <p>ServiceOps shows your connected systems in its Integrations area and works alongside EVOQ applications. EVI answers questions about the records your role can open, and the agents surface work for a person to review, approve or dismiss.</p>
+          <h2 className="ct-h"><span>Connect your systems.</span> <span>Let EVI prepare the work.</span></h2>
+          <p>ServiceOps shows your connected systems in its Integrations area and works alongside EVOQ applications. EVI answers questions about the records your role can open, and prepares work for a person to review, approve or dismiss.</p>
         </div>
         <div className="tg" data-rv>
           {TILES.map((t, n) => (
             <span key={n} className={`tg-t ${t.kind}`} title={t.label} style={{ ["--c" as string]: n % 12 }}>
               {t.kind === "app" && <ProductBadge productKey={t.v!} size={44} />}
-              {t.kind === "face" && <img src={`${AG}/${t.v}.jpg`} alt="" />}
+              {t.kind === "face" && <img src="/ai/evi-symbol.png" alt="" style={{ objectFit: "contain", padding: "18%", background: "#fff" }} />}
               {t.kind === "icon" && <i>{t.ic}</i>}
               {t.kind === "logo" && <img className="so" src="/logos/serviceops-icon.png" alt="" />}
               {t.label && <em>{t.label}</em>}
@@ -538,7 +537,7 @@ function Connect() {
         <ul className="ct-legend" data-rv>
           <li><b>Your systems</b>Accounting, CRM, messaging, payments and ERP, where supported integrations exist.</li>
           <li><b>EVOQ applications</b>CRM, Desk, Inventory, Billing and Sync, when you want the rest of the company on the same footing.</li>
-          <li><b>EVI and the agents</b>Drafts and findings support review. Your team decides what to send, approve or change.</li>
+          <li><b>EVI</b>Drafts and findings support review. Your team decides what to send, approve or change.</li>
         </ul>
       </div>
     </section>
