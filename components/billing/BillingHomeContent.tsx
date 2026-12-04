@@ -1037,7 +1037,7 @@ export function BillingHomeContent() {
         </div>
       </section>
       {/* ============ Make billing easier from the first invoice to the final paym ============ */}
-      <section className="relative overflow-hidden pb-16 lg:pb-20" style={{ background: "var(--billing-surface, #eef1ef)" }} data-reveal-group="" data-stagger="0.09" data-delay-children="0.05" data-duration="0.58" data-margin="-8%">
+      <section className="relative overflow-hidden pb-20 lg:pb-28" style={{ background: "var(--billing-surface, #eef1ef)" }} data-reveal-group="" data-stagger="0.09" data-delay-children="0.05" data-duration="0.58" data-margin="-8%">
         <div className="relative mx-auto max-w-6xl px-5">
           <div className="flex flex-col overflow-hidden rounded-[20px] lg:flex-row lg:items-center" style={{ background: "#e1e9e4", boxShadow: "0 34px 76px -34px rgba(14, 52, 44, 0.22)", "--reveal-y": "28px" } as React.CSSProperties} data-reveal="">
             <div className="flex justify-center p-6 pb-0 lg:flex-1 lg:justify-end lg:p-12">

@@ -77,7 +77,7 @@ function Hero() {
 /* ------------------------------------------------------------------ 9. CTA */
 function Cta() {
   return (
-    <section id="talk" style={{ background: PG, padding: "28px 0 88px", backgroundImage: `linear-gradient(${CG}40 1px, transparent 1px), linear-gradient(90deg, ${CG}40 1px, transparent 1px)`, backgroundSize: "40px 40px" }}>
+    <section id="talk" style={{ background: PG, padding: "56px 0", backgroundImage: `linear-gradient(${CG}40 1px, transparent 1px), linear-gradient(90deg, ${CG}40 1px, transparent 1px)`, backgroundSize: "40px 40px" }}>
       <div className="mf-wrap">
         <div style={{ position: "relative", overflow: "hidden", borderRadius: 26, background: G, color: "#fff", boxShadow: "0 50px 90px -50px rgba(17,24,39,.7)" }}>
           <div aria-hidden="true" style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px)", backgroundSize: "36px 36px", maskImage: "linear-gradient(90deg, #000, rgba(0,0,0,.25))", WebkitMaskImage: "linear-gradient(90deg, #000, rgba(0,0,0,.25))" }} />
