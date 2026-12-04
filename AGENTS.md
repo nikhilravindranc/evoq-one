@@ -31,7 +31,7 @@ Routes (no `-new` suffix; the earlier `/solutions/healthcare-new/*` URLs and the
 - `/solutions/healthcare` — `app/solutions/healthcare/page.tsx`, renders `HnRouter` (the "who is it for" router page)
 - `/solutions/healthcare/clinics?for=<view>` — one route, 16 views (practice type, specialty, role). `resolveView`, `legacyView`
   and `viewHref` in `hnClinicsViews.ts` / `hnClinicsLinks.ts` handle the query
-- `/solutions/healthcare/hospitals` — `HnHospitals` (still the older review version)
+- `/solutions/healthcare/hospitals` — `HnHospitals` (still the older review version; a rebuild was tried and reverted on 2026-12-04, see `docs/healthcare-hospitals-*.md`)
 
 Components live in `components/healthcare/` with an `Hn` prefix:
 
@@ -40,6 +40,7 @@ Components live in `components/healthcare/` with an `Hn` prefix:
 - Clinics views: `hnClinicsKit.ts` (types, feature library), `hnClinicsViews.ts` (pilot views, merge, card images),
   `hnClinicsMore.ts` (the other 13 views), `HnClinicsView.tsx` (page body)
 - Screens: `HnScreens.tsx`, `HnScreensMore.tsx` (app screens redrawn as code), `hnSampleTheme.ts` (swaps sample words per specialty)
+- `HnSecurity.tsx`: the Security and data protection section, on the main page only (plain text cards, no logos or certification names; not on the Hospitals page for now)
 - Photos in `public/healthcare/hn`, `public/healthcare/stock`; avatars in `public/healthcare/avatars`
 - Plans and copy rules: `docs/healthcare-*.md`
 
@@ -81,7 +82,7 @@ by about/contact/implementation/integrations/why-evoq — leave that one as-is.
 ## Pending work / roadmap
 
 - Demo form sends no data yet (see Healthcare microsite structure)
-- Rebuild the Hospitals page on the clinics page pattern
+- Rebuild the Hospitals page (plans in `docs/healthcare-hospitals-*.md`)
 - Footer still lists legacy Resources/Customers links (awaiting decision)
 
 ## URL structure

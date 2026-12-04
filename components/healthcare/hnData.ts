@@ -12,6 +12,7 @@ export const SOLUTIONS = [
   { name: "Practice Operations", mark: "Practice Management", href: "/solutions/healthcare/clinics", line: "Provider schedules, appointments and visit details." },
   { name: "Patient Engagement", mark: "Campaigns", href: "/solutions/healthcare/clinics", line: "Email and SMS to patient segments." },
   { name: "Patient Access & Payments", mark: "Bookings", href: "/products/bookings/appointments", line: "Online booking, invoices and payments." },
+  { name: "Growth and Insights", mark: "Growth and Insights", href: "/solutions/healthcare/clinics", line: "See where enquiries come from and how many become appointments." },
 ] as const;
 
 export const PRODUCTS = [

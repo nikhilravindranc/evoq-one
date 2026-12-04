@@ -8,6 +8,7 @@ import { HnSolutionsTabs } from "./HnSolutionsTabs";
 import { HnFeatures } from "./HnFeatures";
 import { AllScreenStyles } from "./HnScreensMore";
 import { HnConnected } from "./HnConnected";
+import { HnSecurity } from "./HnSecurity";
 
 /* The main healthcare page (docs/healthcare-landing-plan.md, section 4): hero, the patient journey, outcomes, the five solutions (Tebra style tabs
    with one common button to the Solutions page), the feature section (AI last), how it works with other systems, and the closing. */
@@ -24,6 +25,7 @@ export function HnRouter() {
       <HnSolutionsTabs />
       <HnFeatures />
       <HnConnected />
+      <HnSecurity />
       <Close rich title="Request a demo for your clinic or hospital." body="Tell us how your practice runs today, and we will walk through it in EVOQ Healthcare." where="closing, main page" />
     </HnShell>
   );

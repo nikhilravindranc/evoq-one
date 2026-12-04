@@ -21,6 +21,7 @@ const PROBLEMS: { p: string; apps: string[] }[] = [
   { p: "Patients cannot find an open slot", apps: ["Patient Access & Payments"] },
   { p: "Payments are chased by hand", apps: ["Patient Access & Payments"] },
   { p: "Patients miss follow up visits", apps: ["Patient Engagement"] },
+  { p: "Enquiry sources are unclear", apps: ["Growth and Insights"] },
 ];
 
 const STEPS = [

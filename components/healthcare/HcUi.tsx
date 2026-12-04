@@ -5,6 +5,7 @@ import { C, ICON } from "./hcData";
 const DRAWN: Record<string, { bg: string; path: ReactPath }> = {
   "Practice Management": { bg: "#2064B6", path: "M8 4.5h8M9 3v3M15 3v3M6.5 6.5h11a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 17V8a1.5 1.5 0 0 1 1.5-1.5zM9 13l2 2 4-4" },
   Surveys: { bg: "#0D9488", path: "M8 6.5h8a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 16 17.5H8A1.5 1.5 0 0 1 6.5 16V8A1.5 1.5 0 0 1 8 6.5zM9 12l2 2 4-4" },
+  "Growth and Insights": { bg: "#0E8FA5", path: "M7 17.5v-5M12 17.5v-9M17 17.5v-6.5" },
   Loyalty: { bg: "#D9488A", path: "M12 18.5s-5.5-3.4-5.5-7.4a3 3 0 0 1 5.5-1.6 3 3 0 0 1 5.5 1.6c0 4-5.5 7.4-5.5 7.4z" },
 };
 type ReactPath = string;
