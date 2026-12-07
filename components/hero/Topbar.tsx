@@ -155,10 +155,6 @@ const SOLUTIONS: {
     name: "Healthcare",
     sub: "For clinics and hospitals",
     href: "/solutions/healthcare",
-    children: [
-      { name: "For clinics", href: "/solutions/healthcare/clinics" },
-      { name: "For hospitals", href: "/solutions/healthcare/hospitals" },
-    ],
   },
   {
     name: "Manufacturing",

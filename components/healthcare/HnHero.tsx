@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Arrow } from "./HnUi";
-import { BASE } from "./hnData";
+import { Arrow, Demo } from "./HnUi";
 import { HERO_MOSAIC } from "./hnImages";
 import type { CSSProperties } from "react";
 import { T, SURFACE } from "./hnTheme";
@@ -30,8 +29,8 @@ export function HnHero({ anchor = "overview" }: { anchor?: string } = {}) {
             <h1><span>Healthcare, <b>human-centric.</b></span> <span>Care, connected.</span></h1>
             <p className="hh-sub">EVOQ Healthcare brings clinical care, patient engagement and healthcare operations together in one connected ecosystem. Simplify everyday workflows, empower your teams with AI and create more seamless, personal experiences across the patient journey.</p>
             <div className="hh-btns">
-              <Link href={`${BASE}/clinics`} className="hn-btn primary">For clinics<Arrow /></Link>
-              <Link href={`${BASE}/hospitals`} className="hn-btn ghost">For hospitals<Arrow /></Link>
+              <Demo label="Book a Demo" where="hero, main page" />
+              <Link href="#journey" className="hn-btn ghost">See How It Works<Arrow /></Link>
             </div>
           </div>
           <div className="hh-mosaic">

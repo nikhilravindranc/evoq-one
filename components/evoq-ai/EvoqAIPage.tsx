@@ -1,6 +1,5 @@
 "use client";
 
-import { AiThreeSurfaces } from "./AiThreeSurfaces";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion, useInView, useReducedMotion, type Variants } from "framer-motion";
 import Link from "next/link";
@@ -842,151 +841,6 @@ export function EvoqAIPage() {
         </div>
       </section>
 
-      {/* ===== 2. MEET EVOQ AI ===== */}
-      <section id="meet-evoq-ai" className="relative overflow-hidden" style={{ scrollMarginTop: 96, background: "linear-gradient(180deg, #FBFBFF 0%, #F1EFFF 100%)" }}>
-        <div className="pointer-events-none absolute -left-32 top-10 h-[460px] w-[460px] rounded-full opacity-60 blur-3xl" style={{ background: "radial-gradient(closest-side, #E4E1FF, rgba(228,225,255,0))" }} />
-        <div className="pointer-events-none absolute -right-24 top-0 h-[520px] w-[520px] rounded-full opacity-50 blur-3xl" style={{ background: "radial-gradient(closest-side, #DAD6FF, rgba(218,214,255,0))" }} />
-        <div className="pointer-events-none absolute -bottom-32 right-10 h-[420px] w-[620px] rounded-full opacity-40 blur-3xl" style={{ background: "radial-gradient(closest-side, #E7E3FF, rgba(231,227,255,0))" }} />
-        <div className="pointer-events-none absolute inset-0 opacity-[0.35]" style={{ backgroundImage: "radial-gradient(rgba(86,72,240,0.16) 1px, transparent 1px)", backgroundSize: "30px 30px", maskImage: "linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent)", WebkitMaskImage: "linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent)" }} />
-
-        <div className="relative px-5 sm:px-6 lg:px-6">
-          <div className="mx-auto max-w-[1300px] py-20 lg:py-24">
-            <motion.div {...reveal()} className="mx-auto max-w-[760px] text-center">
-              <p className="text-[13px] font-extrabold uppercase tracking-[0.28em]" style={{ color: "#2A28F0" }}>Meet EVOQ AI</p>
-              <h2 className="mt-5 font-[var(--font-display)] text-[30px] font-extrabold leading-[1.15] tracking-[-0.02em] sm:text-[38px]" style={{ color: "#0B1230" }}>
-                <span style={{ color: "#2A28F0" }}>EVI</span> prepares the work.<br />You approve it.
-              </h2>
-              <p className="mx-auto mt-5 max-w-[640px] text-[16px] leading-[1.7]" style={{ color: C.body }}>
-                Get answers, find what matters, and take the next step with EVI. Hand EVI specific tasks across your EVOQ apps and review the plan before anything happens.
-              </p>
-            </motion.div>
-
-            <div className="mt-20 grid gap-14 lg:mt-24 lg:grid-cols-[1.05fr_1fr] lg:items-start lg:gap-10">
-              {/* EVI: character and conversation, no window chrome */}
-              <motion.div {...reveal(0.1, 34, -30)} className="relative z-10">
-                <div className="grid items-end gap-5">
-                  <div className="flex flex-col gap-4">
-                    <motion.div className="flex justify-end" initial={{ opacity: 0, y: 14, scale: 0.97 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={VP} transition={{ duration: 0.5, delay: 0.7, ease: EASE }}>
-                      <p className="rounded-[20px] rounded-br-[6px] px-5 py-3 text-[14.5px] font-semibold text-white" style={{ background: "#5648F0", boxShadow: "0 16px 34px -16px rgba(86,72,240,0.9)" }}>
-                        Which opportunities need follow-up this week?
-                      </p>
-                    </motion.div>
-                    <motion.div className="flex items-start gap-3" initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={VP} transition={{ duration: 0.55, delay: 1.3, ease: EASE }}>
-                      <Image src="/ai/evi-symbol.png" alt="" width={96} height={96} sizes="96px" className="h-11 w-11 shrink-0 rounded-full bg-[#F0EEFF] object-contain p-2" />
-                      <p className="rounded-[20px] rounded-tl-[6px] px-4 py-3 text-[14.5px] leading-[1.55]" style={{ background: "#fff", border: "1px solid #ECEAFB", color: "#0B1230", boxShadow: "0 16px 34px -22px rgba(60,50,200,0.5)" }}>
-                        I found 3 opportunities that need follow-up this week, including <strong>Northgate Logistics</strong> and <strong>Beta Inc.</strong>
-                        <br />
-                        Here are the next actions.
-                      </p>
-                    </motion.div>
-                    <motion.div className="flex flex-wrap gap-2 pl-14" initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={VP} transition={{ duration: 0.5, delay: 1.8, ease: EASE }}>
-                      {["Draft follow-up emails", "Schedule calls", "Open deals"].map((t) => (
-                        <span key={t} className="rounded-full px-3.5 py-1.5 text-[12.5px] font-bold" style={{ background: "#ECEBFC", color: "#4B3FF0" }}>{t}</span>
-                      ))}
-                    </motion.div>
-                  </div>
-                </div>
-
-                <div className="mt-7 flex items-start gap-4 px-1">
-                  <span className="mt-1.5 shrink-0 rounded-full px-5 py-2 text-[13px] font-extrabold tracking-[0.12em] text-white" style={{ background: "#5648F0" }}>EVI</span>
-                  <div>
-                    <h4 className="font-[var(--font-display)] text-[16px] font-extrabold leading-[1.25]" style={{ color: "#0B1230" }}>AI. Assist. Act.</h4>
-                    <p className="mt-2 text-[14.5px] leading-[1.65]" style={{ color: C.body }}>
-                      EVI is your AI assistant across EVOQ. Ask questions, find information, understand what&apos;s happening, prepare work, or get help with the next step.
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-
-              {/* Tasks */}
-              <motion.div {...reveal(0.2, 34, 30)} className="relative lg:pt-0">
-                {/* task flow: one soft ribbon through three orbs, ending in an arrowhead (coordinates follow the supplied design) */}
-                <div className="pointer-events-none relative z-[5] hidden h-[140px] lg:block">
-                  <div className="absolute h-[160px]" style={{ top: -18, left: "-39%", width: "141%" }}>
-                    <svg className="absolute inset-0 h-full w-full" viewBox="-260 0 940 160" preserveAspectRatio="none" fill="none" aria-hidden="true">
-                      <defs>
-                        <linearGradient id="task-ribbon" x1="-260" y1="0" x2="680" y2="0" gradientUnits="userSpaceOnUse">
-                          <stop offset="0" stopColor="#B9B5F8" stopOpacity="0" />
-                          <stop offset="0.28" stopColor="#B4AFF7" stopOpacity="0.55" />
-                          <stop offset="0.7" stopColor="#8B84F3" />
-                          <stop offset="1" stopColor="#5648F0" />
-                        </linearGradient>
-                      </defs>
-                      <motion.path
-                        d="M-250 42 C -180 6, -90 26, 53 67 C 130 88, 175 38, 248 38 C 312 38, 332 78, 400 100 C 440 112, 468 118, 487 118 C 545 114, 600 84, 650 56"
-                        stroke="url(#task-ribbon)"
-                        strokeWidth="5"
-                        strokeLinecap="round"
-                        vectorEffect="non-scaling-stroke"
-                        initial={{ pathLength: 0 }}
-                        whileInView={{ pathLength: 1 }}
-                        viewport={VP}
-                        transition={{ duration: 1.8, delay: 0.3, ease: "easeInOut" }}
-                      />
-                      <circle cx="365" cy="72" r="4.5" fill="#B3AEF6" />
-                      <circle cx="-150" cy="112" r="3" fill="#CFCBFA" />
-                    </svg>
-                    <motion.svg
-                      className="absolute"
-                      style={{ left: `${((640 + 260) / 940) * 100}%`, top: 36, width: 38, height: 38 }}
-                      viewBox="0 0 38 38"
-                      aria-hidden="true"
-                      initial={{ opacity: 0, scale: 0.4 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      viewport={VP}
-                      transition={{ type: "spring", stiffness: 200, damping: 14, delay: 1.9 }}
-                    >
-                      <path d="M3 12 L35 3 L22 33 L17 20 Z" fill="#5648F0" stroke="#5648F0" strokeWidth="3" strokeLinejoin="round" />
-                    </motion.svg>
-
-                    {[
-                      { cx: 53, cy: 67, size: 58, halo: "#CBDEFF", icon: <ChartGlyph /> },
-                      { cx: 248, cy: 38, size: 62, halo: "#FFD6B0", icon: <GearGlyph /> },
-                      { cx: 487, cy: 118, size: 58, halo: "#B9EBD0", icon: <DocGlyph /> },
-                    ].map((o, i) => (
-                      <motion.span
-                        key={i}
-                        className="absolute flex items-center justify-center rounded-full"
-                        style={{
-                          left: `${((o.cx + 260) / 940) * 100}%`,
-                          top: o.cy - o.size / 2,
-                          width: o.size,
-                          height: o.size,
-                          marginLeft: -o.size / 2,
-                          background: o.halo,
-                          boxShadow: `0 0 0 6px ${o.halo}99, 0 10px 22px -10px ${o.halo}`,
-                        }}
-                        initial={{ opacity: 0, scale: 0.4 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={VP}
-                        transition={{ type: "spring", stiffness: 200, damping: 14, delay: 0.8 + i * 0.35 }}
-                      >
-                        {o.icon}
-                      </motion.span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="rounded-[28px] p-7 sm:p-9" style={{ background: "rgba(255,255,255,0.9)", border: "1px solid #ECEAFB", boxShadow: "0 40px 90px -50px rgba(60,50,200,0.45)" }}>
-                  <span className="inline-block rounded-full px-4 py-2 text-[12.5px] font-extrabold uppercase tracking-[0.14em]" style={{ background: "#ECEBFC", color: "#4B3FF0" }}>Tasks</span>
-                  <h4 className="mt-6 font-[var(--font-display)] text-[16px] font-extrabold leading-[1.25]" style={{ color: "#0B1230" }}>Give EVI a defined task.</h4>
-                  <p className="mt-4 text-[15.5px] leading-[1.7]" style={{ color: C.body }}>
-                    EVI handles defined tasks that need multiple steps, decisions, or actions. It works with information across EVOQ apps, then returns a plan for you to approve before anything is sent or changed.
-                  </p>
-                  <a
-                    href="#ask-assign-act"
-                    className="mt-7 inline-flex items-center gap-3 rounded-[14px] px-7 py-4 text-[16px] font-bold text-white no-underline transition-transform hover:-translate-y-0.5"
-                    style={{ background: "#4B3FF0", boxShadow: "0 18px 36px -16px rgba(75,63,240,0.75)" }}
-                  >
-                    Explore how tasks work
-                    <ArrowIcon size={18} stroke="#fff" />
-                  </a>
-                </div>
-              </motion.div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* ===== 3. ASK, ASSIGN, ACT ===== */}
       <section id="ask-assign-act" className="relative" style={{ scrollMarginTop: 96, background: "#FFFFFF" }}>
@@ -1118,7 +972,6 @@ export function EvoqAIPage() {
       </section>
 
       {/* ===== 4. AI ACROSS THE SYSTEMS YOU USE ===== */}
-      <AiThreeSurfaces />
 
       <section id="cross-system" className="relative overflow-hidden" style={{ scrollMarginTop: 96, background: "linear-gradient(180deg, #EEF4FF 0%, #E2ECFF 100%)" }}>
         <div className="px-5 sm:px-6 lg:px-6">
@@ -1138,7 +991,7 @@ export function EvoqAIPage() {
                 </p>
 
                 <a
-                  href="#three-surfaces"
+                  href="#ask-assign-act"
                   className="mt-9 inline-flex items-center gap-3 rounded-[14px] px-7 py-4 text-[16px] font-bold text-white no-underline transition-transform hover:-translate-y-0.5"
                   style={{ background: "#3D2BF0", boxShadow: "0 18px 36px -16px rgba(61,43,240,0.7)" }}
                 >
