@@ -1,12 +1,10 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Caveat } from "next/font/google";
+import { useState, type ReactNode } from "react";
 import { I } from "../theme";
 import { ProductBadge } from "@/components/shared/ProductBadge";
 import { AP_BASE, ApptShell, StartButton } from "./ApptShell";
-import { ApptEviAgents } from "./ApptEviAgents";
 import { BAND, DEEP, INK, LINE, MIST, MIST_SOFT, MUTED, NEUTRAL, PRIMARY, VIS } from "./palette";
 
 /* Appointment Scheduling, Home. Content from the microsite brief: online booking, appointment management,
@@ -14,9 +12,9 @@ import { BAND, DEEP, INK, LINE, MIST, MIST_SOFT, MUTED, NEUTRAL, PRIMARY, VIS } 
    how to get started. White and pale grey sections, real photography, and plain lists instead of card
    grids; the moss green stays on buttons, labels and small marks. Sample data in every product view. */
 
-const hand = Caveat({ subsets: ["latin"], weight: ["600"] });
-
-const PH = (f: string) => `/healthcare/pm/${f}`;
+/* The /healthcare/pm photos are not in the repository, so the sample staff and client faces come from the avatars that are. */
+const PEOPLE: Record<string, string> = { "doctor.jpg": "priya", "nurse.jpg": "emily", "stock-provider-smile.jpg": "olivia", "stock-patient.jpg": "james" };
+const PH = (f: string) => `/healthcare/avatars/${PEOPLE[f] ?? "priya"}.jpg`;
 const ST = (f: string) => `/healthcare/stock/${f}`;
 
 const Win = ({ url, children, className = "" }: { url: string; children: ReactNode; className?: string }) => (
@@ -63,187 +61,79 @@ function HeroVisual() {
   );
 }
 
-/* ---------- 2. online booking: one booking page, all six capabilities ---------- */
-const BOOK = [
-  { t: "Service selection", d: "Present available services with descriptions and appointment durations." },
-  { t: "Provider selection", d: "Let clients choose a preferred provider where applicable." },
-  { t: "Location selection", d: "Allow clients to choose where their appointment will take place." },
-  { t: "Available time slots", d: "Display appointment times according to configured availability." },
-  { t: "Booking details", d: "Collect contact information and relevant appointment details." },
-  { t: "Online booking page", d: "Share your booking page directly or add it to your website." },
-];
-
+/* ---------- 2. online booking: a compact booking page ---------- */
 const SVC = [["Initial consultation", "30 min"], ["Follow up visit", "20 min"], ["Physiotherapy session", "45 min"]];
 const LOC = [["Riverside Clinic", "Ground floor · 6 rooms"], ["City Centre", "Level 2 · 4 rooms"], ["Video appointment", "Online"]];
 const PROV = [["Dr. Priya", PH("doctor.jpg")], ["Ana", PH("nurse.jpg")], ["Joy", PH("stock-provider-smile.jpg")]];
 const SLOTS = ["09:00", "09:30", "10:00", "11:00", "14:30", "15:00"];
-const PICKS = ["svc", "pro", "loc", "slot"] as const;
-const DEFAULTS = { svc: 0, pro: 0, loc: 0, slot: 4 };
 
-/* The arrow is drawn to fit the measured gap between a tip and the area it points at. */
-function arrowShape(w: number) {
-  const y0 = 22, y1 = 31, x1 = w - 8;
-  const c1x = w * 0.3, c1y = -4, c2x = w * 0.62, c2y = 58;
-  const ang = Math.atan2(y1 - c2y, x1 - c2x);
-  const head = (t: number) => `M${x1} ${y1}L${(x1 - 13 * Math.cos(ang + t)).toFixed(1)} ${(y1 - 13 * Math.sin(ang + t)).toFixed(1)}`;
-  return { line: `M3 ${y0}C${c1x.toFixed(1)} ${c1y} ${c2x.toFixed(1)} ${c2y} ${x1} ${y1}`, head: head(0.5) + head(-0.5) };
-}
-
-type Geo = { w: number; sx0: number; sx1: number; top: number; gl: number; gr: number };
-
-/* A walkthrough on the booking page: one tip at a time, pointing at the area to complete next. Completing
-   the area (or pressing Next) moves the tip on. Large screens put the tip beside the window; smaller ones
-   show it in a bar above the window. */
+/* A compact booking page: every step is filled in so the visitor sees the whole page at once, and each step still responds to a click.
+   The earlier six step walkthrough with tips and arrows was dropped: it made this section the longest on the page and most visitors would not wait for it. */
 function BookingSection() {
-  const [step, setStep] = useState(0);
-  const [pick, setPick] = useState<Partial<Record<(typeof PICKS)[number], number>>>({});
-  const [geo, setGeo] = useState<Geo | null>(null);
-  const [seen, setSeen] = useState(false);
-  const [auto, setAuto] = useState(true);
-  const annot = useRef<HTMLDivElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
-  const done = step >= 6;
-
-  const advance = (from: number) => setStep((s) => (s === from ? from + 1 : s));
-  const choose = (key: (typeof PICKS)[number], i: number, from: number) => { setPick((p) => ({ ...p, [key]: i })); advance(from); };
-  const next = () => {
-    if (step < 4) { const k = PICKS[step]; setPick((p) => (p[k] === undefined ? { ...p, [k]: DEFAULTS[k] } : p)); }
-    setStep((s) => Math.min(6, s + 1));
-  };
-  const restart = () => { setPick({}); setStep(0); };
-
-  useEffect(() => {
-    const measure = () => {
-      const a = annot.current, st = stage.current, g = a?.querySelector<HTMLElement>(`[data-g="${Math.min(step, 5)}"]`);
-      if (!a || !st || !g) return;
-      const ar = a.getBoundingClientRect(), sr = st.getBoundingClientRect(), gr = g.getBoundingClientRect();
-      setGeo({ w: ar.width, sx0: sr.left - ar.left, sx1: sr.right - ar.left, top: gr.top - ar.top, gl: gr.left - ar.left, gr: gr.right - ar.left });
-    };
-    const raf = requestAnimationFrame(measure);
-    const ro = new ResizeObserver(() => requestAnimationFrame(measure));
-    if (annot.current) ro.observe(annot.current);
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); };
-  }, [step]);
-
-  /* plays once by itself the first time the section is on screen; any click or key press takes over */
-  useEffect(() => {
-    const el = annot.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) setSeen(true); }, { threshold: 0.4 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  useEffect(() => {
-    if (!auto || !seen || step >= 6) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setTimeout(() => {
-      if (step < 4) { const k = PICKS[step]; setPick((p) => ({ ...p, [k]: DEFAULTS[k] })); }
-      setStep((s) => (s === step ? s + 1 : s));
-    }, step === 0 ? 2200 : 2600);
-    return () => clearTimeout(t);
-  }, [auto, seen, step]);
-
-  const gc = (n: number) => `ah-g${step === n ? " on" : step < n ? " fut" : ""}`;
-  const cur = BOOK[Math.min(step, 5)];
-  const body = done ? (
-    <button type="button" className={`ah-replay ${hand.className}`} onClick={restart}>Replay walkthrough</button>
-  ) : (
-    <>
-      <span className="ah-tip-t"><em className="ah-cap-n">{step + 1}</em><b className={hand.className}>{cur.t}</b></span>
-      <small>{cur.d}</small>
-      <span className="ah-tip-f"><span className="ah-count">{step + 1} of 6</span><button type="button" className="ah-next" onClick={next}>Next {I.arrow}</button></span>
-    </>
-  );
-
-  const left = step <= 2;
-  let tipStyle: React.CSSProperties | undefined;
-  let arrow: { style: React.CSSProperties; w: number } | null = null;
-  if (geo) {
-    tipStyle = left
-      ? { top: geo.top - 8, left: 0, width: Math.max(180, geo.sx0 - 60) }
-      : { top: geo.top - 8, left: geo.sx1 + 60, width: Math.max(180, geo.w - geo.sx1 - 60) };
-    const x0 = left ? geo.sx0 - 54 : geo.gr + 4;
-    const w = left ? geo.gl - 4 - x0 : geo.sx1 + 54 - x0;
-    if (!done && w > 40) arrow = { w, style: { left: x0, width: w, top: geo.top - 10, transform: left ? undefined : "scaleX(-1)" } };
-  }
-  const shape = arrow ? arrowShape(arrow.w) : null;
+  const [svc, setSvc] = useState(0);
+  const [pro, setPro] = useState(0);
+  const [loc, setLoc] = useState(0);
+  const [slot, setSlot] = useState(4);
+  const [ok, setOk] = useState(false);
 
   return (
-    <section className="ap-out ap-sec ap-band" id="booking">
+    <section className="ap-out ap-sec ah2 ap-band" id="booking">
       <div className="ap-in">
         <div className="ap-head c wide" data-rv="0">
           <span className="ap-label">Online appointment booking</span>
           <h2 className="ap-h2">Make it easier for clients to book the services they need.</h2>
-          <p className="ap-lead">Give clients a clear path from choosing a service to confirming an appointment. They can select a provider, find an available time and submit their details through your online booking page.</p>
+          <p className="ap-lead">Clients choose a service and a provider, find an available time and confirm on your online booking page.</p>
         </div>
 
-        <div className="ah-annot" ref={annot} data-rv="1" onPointerDownCapture={() => setAuto(false)} onKeyDownCapture={() => setAuto(false)}>
-          <div className="ah-strip" key={`s${step}`} aria-live="polite">{body}</div>
-
-          <div className="ah-stage" ref={stage}>
-            <Win url="book.riverside-clinic.example" className="ah-bkwin">
-              <div className="ah-bk-top"><span className="ah-logo">R</span><b>Riverside Clinic</b><small>Book an appointment</small></div>
-              <div className="ah-bk">
-                <div className="ah-bk-col">
-                  <div className={gc(0)} data-g="0">
-                    <div className="ah-bk-h"><b>1</b>Service</div>
-                    {SVC.map(([n, d], i) => (
-                      <button key={n} type="button" className={`ah-row${pick.svc === i ? " sel" : ""}`} onClick={() => choose("svc", i, 0)}>
-                        <span className="ah-radio" /><span><b>{n}</b><small>{d} · In person</small></span>
-                      </button>
-                    ))}
-                  </div>
-                  <div className={gc(1)} data-g="1">
-                    <div className="ah-bk-h"><b>2</b>Provider</div>
-                    <div className="ah-pros">
-                      {PROV.map(([n, im], i) => (
-                        <button key={n} type="button" className={pick.pro === i ? "sel" : ""} onClick={() => choose("pro", i, 1)}><img src={im} alt="" />{n}</button>
-                      ))}
-                    </div>
-                  </div>
-                  <div className={gc(2)} data-g="2">
-                    <div className="ah-bk-h"><b>3</b>Location</div>
-                    {LOC.map(([n, d], i) => (
-                      <button key={n} type="button" className={`ah-row${pick.loc === i ? " sel" : ""}`} onClick={() => choose("loc", i, 2)}>
-                        <span className="ah-radio" /><span><b>{n}</b><small>{d}</small></span>
-                      </button>
+        <div className="ah2-bkwrap" data-rv="1">
+          <Win url="book.riverside-clinic.example" className="ah-bkwin ah2-win">
+            <div className="ah-bk-top"><span className="ah-logo">R</span><b>Riverside Clinic</b><small>Book an appointment</small></div>
+            <div className="ah2-bk">
+              <div className="ah-g">
+                <div className="ah-bk-h"><b>1</b>Service</div>
+                {SVC.map(([n, d], i) => (
+                  <button key={n} type="button" className={`ah-row${svc === i ? " sel" : ""}`} onClick={() => { setSvc(i); setOk(false); }}>
+                    <span className="ah-radio" /><span><b>{n}</b><small>{d} · In person</small></span>
+                  </button>
+                ))}
+              </div>
+              <div className="ah2-mid">
+                <div className="ah-g">
+                  <div className="ah-bk-h"><b>2</b>Provider</div>
+                  <div className="ah-pros">
+                    {PROV.map(([n, im], i) => (
+                      <button key={n} type="button" className={pro === i ? "sel" : ""} onClick={() => { setPro(i); setOk(false); }}><img src={im} alt="" />{n}</button>
                     ))}
                   </div>
                 </div>
-                <div className="ah-bk-col">
-                  <div className={gc(3)} data-g="3">
-                    <div className="ah-bk-h"><b>4</b>Time</div>
-                    <div className="ah-seg">{["Wed 18", "Thu 19", "Fri 20"].map((d, n) => <span key={d} className={n === 1 ? "on" : ""}>{d}</span>)}</div>
-                    <div className="ah-slots">
-                      {SLOTS.map((t, n) => (
-                        <button key={t} type="button" disabled={n === 2} className={pick.slot === n ? "on" : n === 2 ? "off" : ""} onClick={() => choose("slot", n, 3)}>{t}</button>
-                      ))}
-                    </div>
-                  </div>
-                  <div className={gc(4)} data-g="4">
-                    <div className="ah-bk-h"><b>5</b>Your details</div>
-                    <div className="ah-form">
-                      {[["Full name", "Sam Lee"], ["Email", "sam@example.com"], ["Reason for the visit", "Back pain for two weeks"]].map(([k, v]) => <label key={k}>{k}<span>{v}</span></label>)}
-                    </div>
-                    <button type="button" className={`ah-btn-mock${step > 4 ? " ok" : ""}`} onClick={() => advance(4)}>{step > 4 ? <>{I.check}Booking confirmed</> : "Confirm booking"}</button>
-                  </div>
-                  <div className={gc(5)} data-g="5">
-                    <div className="ah-bk-h"><b>6</b>Booking page</div>
-                    <div className="ah-link"><span>book.riverside-clinic.example</span><button type="button" className="ah-copy" onClick={() => advance(5)}>{done ? "Copied" : "Copy link"}</button></div>
-                  </div>
+                <div className="ah-g">
+                  <div className="ah-bk-h"><b>3</b>Location</div>
+                  {LOC.map(([n, d], i) => (
+                    <button key={n} type="button" className={`ah-row${loc === i ? " sel" : ""}`} onClick={() => { setLoc(i); setOk(false); }}>
+                      <span className="ah-radio" /><span><b>{n}</b><small>{d}</small></span>
+                    </button>
+                  ))}
                 </div>
               </div>
-            </Win>
-          </div>
-
-          {geo && tipStyle && <div className={`ah-wtip ${left ? "l" : "r"}`} key={`t${step}`} style={tipStyle}>{body}</div>}
-          {arrow && shape && (
-            <svg key={`a${step}`} className="ah-warr" style={arrow.style} width={arrow.w} height={64} viewBox={`0 0 ${arrow.w} 64`} fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path className="ln" d={shape.line} /><path className="hd" d={shape.head} />
-            </svg>
-          )}
+              <div className="ah2-end">
+                <div className="ah-g">
+                  <div className="ah-bk-h"><b>4</b>Time</div>
+                  <div className="ah-seg">{["Wed 18", "Thu 19", "Fri 20"].map((d, n) => <span key={d} className={n === 1 ? "on" : ""}>{d}</span>)}</div>
+                  <div className="ah-slots">
+                    {SLOTS.map((t, n) => (
+                      <button key={t} type="button" disabled={n === 2} className={slot === n ? "on" : n === 2 ? "off" : ""} onClick={() => { setSlot(n); setOk(false); }}>{t}</button>
+                    ))}
+                  </div>
+                </div>
+                <div className="ah-g">
+                  <div className="ah-bk-h"><b>5</b>Your details</div>
+                  <div className="ah2-form">{[["Full name", "Sam Lee"], ["Email", "sam@example.com"]].map(([k, v]) => <label key={k}>{k}<span>{v}</span></label>)}</div>
+                  <button type="button" className={`ah-btn-mock${ok ? " ok" : ""}`} onClick={() => setOk(true)}>{ok ? <>{I.check}Booking confirmed</> : "Confirm booking"}</button>
+                </div>
+              </div>
+            </div>
+          </Win>
         </div>
-        <p className="ap-note">{I.check}Clients can book at a time that suits them, without having to coordinate every appointment through calls and messages.</p>
       </div>
     </section>
   );
@@ -333,51 +223,6 @@ const LIFE = [
   { t: "Rescheduling & cancellations", d: "Manage appointment changes and apply configured booking policies." },
   { t: "Waitlists", d: "Keep track of clients waiting for a suitable appointment and identify opportunities when availability opens up." },
 ];
-function LifeView({ i }: { i: number }) {
-  if (i === 0)
-    return (
-      <div className="ah-card">
-        <span className="ah-k">Before your visit</span>
-        {[["Date of birth", "12 Mar 1990"], ["Is this your first visit?", "Yes"], ["Any allergies?", "None"], ["Insurance provider", "Optional"]].map(([k, v]) => <div key={k} className="ah-q"><span>{k}</span><b>{v}</b></div>)}
-      </div>
-    );
-  if (i === 1)
-    return (
-      <div className="ah-msgs">
-        <div className="ah-msg"><span className="ah-ch">Email · Booked</span><b>Your appointment is confirmed</b><small>Thu 19 Nov, 14:30 with Dr. Priya</small></div>
-        <div className="ah-msg"><span className="ah-ch">SMS · Day before</span><b>Reminder: tomorrow at 14:30</b><small>Reply C to confirm or R to reschedule</small></div>
-        <div className="ah-msg team"><span className="ah-ch">Provider · Morning</span><b>Your day: 7 appointments</b><small>First at 09:00, Lee, consultation</small></div>
-      </div>
-    );
-  if (i === 2)
-    return (
-      <div className="ah-card">
-        <span className="ah-k">Payment</span>
-        <div className="ah-q"><span>Initial consultation</span><b>$80.00</b></div>
-        <div className="ah-q"><span>Deposit at booking</span><b>$20.00</b></div>
-        <div className="ah-q"><span>Due at the visit</span><b>$60.00</b></div>
-        <span className="ap-badge ok">{I.check}Deposit paid</span>
-      </div>
-    );
-  if (i === 3)
-    return (
-      <div className="ah-card">
-        <span className="ah-k">Policy</span>
-        <div className="ah-q"><span>Free changes</span><b>Up to 24 hours before</b></div>
-        <div className="ah-q"><span>Late cancellation</span><b>Deposit kept</b></div>
-        <div className="ah-move"><span>Thu 14:30</span>{I.arrow}<span className="on">Fri 09:30</span></div>
-        <small className="ah-fine">The client and the provider are both told about the change.</small>
-      </div>
-    );
-  return (
-    <div className="ah-card">
-      <span className="ah-k">Waitlist · Physiotherapy</span>
-      {[["Ana Ruiz", "Any weekday morning"], ["Tom Hart", "Thursdays"], ["Mei Lin", "After 15:00"]].map(([n, p], k) => <div key={n} className={`ah-q${k === 0 ? " hot" : ""}`}><span>{n}</span><b>{p}</b></div>)}
-      <span className="ap-badge moss">{I.clock}Slot opened Fri 09:30 · offer to Ana</span>
-    </div>
-  );
-}
-
 /* ---------- 6. industries ---------- */
 const INDUSTRIES = [
   { t: "Healthcare & clinics", d: "Schedule consultations, follow-up appointments and provider visits. Manage practitioner availability, appointment durations and location-based schedules.", img: ST("care-clinics-2.jpg"), alt: "Clinician speaking with a patient at a desk" },
@@ -396,12 +241,6 @@ const INT_L = [
 const INT_R = [
   { ic: I.layers, t: "Payment integrations", d: "Support appointment payment requirements through available payment connections." },
   { ic: I.space, t: "EVOQ applications", d: "Extend appointment operations through relevant EVOQ applications, including CRM and other connected services." },
-];
-const SYNC: [ReactNode, string][] = [
-  [<span key="c" className="ah-dot">{I.rules}</span>, "Added to the provider's calendar"],
-  [<span key="m" className="ah-dot">{I.message}</span>, "Confirmation sent by email and SMS"],
-  [<ProductBadge key="b" productKey="billing" size={34} />, "Deposit recorded in EVOQ Billing"],
-  [<ProductBadge key="r" productKey="crm" size={34} />, "Linked to the client in EVOQ CRM"],
 ];
 const APPS = [["bookings", "Bookings"], ["crm", "CRM"], ["billing", "Billing"], ["campaigns", "Campaigns"], ["desk", "Desk"], ["sync", "Sync"]];
 
@@ -446,159 +285,130 @@ export function ApptHome() {
     >
       <style>{css}</style>
 
-      {/* 2. online appointment booking */}
+      {/* 2. online appointment booking: a compact booking page */}
       <BookingSection />
 
-      {/* 3. appointment management */}
-      <section className="ap-out ap-sec ap-white" id="management">
-        <div className="ap-in ah-two">
-          <div data-rv="0">
-            <span className="ap-label">Appointment management</span>
-            <h2 className="ap-h2" style={{ marginTop: 14 }}>A clear view of every appointment and provider schedule.</h2>
-            <p className="ap-lead">Keep track of daily appointments, provider availability and booking updates through a centralized scheduling interface.</p>
-            <ul className="ah-tight">
-              {["Day, week and month views", "By provider, service and location", "Appointment status tracking", "Manual creation and updates", "Rescheduling and cancellations", "Upcoming and past appointments"].map((t) => <li key={t}>{I.check}{t}</li>)}
-            </ul>
+      {/* 3. appointments and availability: one product window, two panes */}
+      <section className="ap-out ap-sec ah2 ap-white" id="management">
+        <div className="ap-in">
+          <div className="ap-head c wide" data-rv="0">
+            <span className="ap-label">Appointments &amp; availability</span>
+            <h2 className="ap-h2">Manage appointments and control availability.</h2>
           </div>
-          <div className="ah-comp mg" data-rv="1">
-            <span className="ah-blob" aria-hidden />
-            <img className="ah-comp-photo" src={PH("stock-provider-smile.jpg")} alt="Physiotherapist smiling in a clinic" loading="lazy" />
-            <ScheduleCard />
-            <div className="ah-comp-note">
-              <span className="ah-avs">{[PH("doctor.jpg"), PH("nurse.jpg"), PH("stock-provider-smile.jpg")].map((im) => <img key={im} src={im} alt="" />)}</span>
-              <span><b>3 providers · 12 appointments today</b><small>2 changes waiting for review</small></span>
+          <div className="ah2-duo" data-rv="1">
+            <div className="ah2-pane">
+              <div className="ah2-ph">
+                <span className="ah2-pi">{I.appt}</span>
+                <span><b>Appointment management</b><small>Day, week and month views by provider, service and location, with appointment status tracking.</small></span>
+              </div>
+              <ScheduleCard />
+              <div className="ah2-stats">
+                <span><b>12</b>appointments today</span>
+                <span><b>3</b>providers</span>
+                <span><b>2</b>changes to review</span>
+              </div>
+            </div>
+            <div className="ah2-pane tint" id="availability">
+              <div className="ah2-ph">
+                <span className="ah2-pi">{I.rules}</span>
+                <span><b>Availability &amp; scheduling controls</b><small>Operating hours, provider availability, buffers, intervals and booking policies.</small></span>
+              </div>
+              <RulesView />
+              <div className="ah2-stats">
+                <span><b>60 days</b>advance booking</span>
+                <span><b>1</b>daily break</span>
+                <span><b>24 hours</b>for free changes</span>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4. availability and scheduling controls */}
-      <section className="ap-out ap-sec ap-band" id="availability">
-        <div className="ap-in ah-two">
-          <div data-rv="0">
-            <span className="ap-label">Availability &amp; scheduling controls</span>
-            <h2 className="ap-h2" style={{ marginTop: 14 }}>Set the rules behind every available time slot.</h2>
-            <p className="ap-lead">Configure schedules around service durations, provider working hours, preparation time and booking policies.</p>
-            <ul className="ah-tight">
-              {["Operating hours by location", "Individual provider availability", "Service-specific durations", "Preparation and buffer times", "Intervals and advance limits", "Blocked dates and breaks", "Cancellation policies", "Capacity and scheduling rules"].map((t) => <li key={t}>{I.check}{t}</li>)}
-            </ul>
-          </div>
-          <div className="ah-comp av" data-rv="1">
-            <span className="ah-blob" aria-hidden />
-            <RulesView />
-          </div>
-        </div>
-      </section>
-
-      {/* 5. the appointment lifecycle */}
-      <section className="ap-out ap-sec ap-white" id="lifecycle">
+      {/* 4. the appointment lifecycle: five steps in a row, no images */}
+      <section className="ap-out ap-sec ah2 ap-band" id="lifecycle">
         <div className="ap-in">
           <div className="ap-head c wide" data-rv="0">
             <span className="ap-label">Manage the appointment lifecycle</span>
             <h2 className="ap-h2">More control over the work surrounding each booking.</h2>
-            <p className="ap-lead">An appointment involves more than selecting a date and time. Collect the right information, keep clients informed and manage the updates that happen before and after a scheduled visit.</p>
           </div>
-          <div className="ah-life">
+          <div className="ah2-life">
             {LIFE.map((l, n) => (
-              <div key={l.t} className="ah-life-i" data-rv={n % 3}>
-                <div className="ah-life-t"><span className="ah-n">{n + 1}</span><h3>{l.t}</h3></div>
+              <div key={l.t} className="ah2-lc" data-rv={n % 3}>
+                <span className="ah-n">{n + 1}</span>
+                <h3>{l.t}</h3>
                 <p>{l.d}</p>
-                <div className="ah-vis"><LifeView i={n} /></div>
               </div>
             ))}
           </div>
-          <p className="ap-note">{I.check}Keep the details and administrative tasks associated with each appointment within view.</p>
-          <div className="ap-ctas" style={{ justifyContent: "center" }}><a href={`${AP_BASE}/features`} className="ap-btn secondary">Explore features</a></div>
         </div>
       </section>
 
-      {/* 6. industries */}
-      <section className="ap-out ap-sec ap-band" id="industries">
+      {/* 5. industries: six in a row, names only */}
+      <section className="ap-out ap-sec ah2 ap-white" id="industries">
         <div className="ap-in">
-          <div className="ap-head" data-rv="0">
+          <div className="ap-head c wide" data-rv="0">
             <span className="ap-label">Appointment scheduling across industries</span>
             <h2 className="ap-h2">Different services. Different scheduling needs.</h2>
-            <p className="ap-lead">Appointment requirements vary by industry. EVOQ Appointments supports service-based scheduling across a range of organizations, with services, providers, durations and availability configured around how each organization operates.</p>
           </div>
-          <div className="ah-ind">
+          <div className="ah2-ind">
             {INDUSTRIES.map((x, n) => (
               <article key={x.t} data-rv={n % 3}>
                 <img src={x.img} alt={x.alt} loading="lazy" />
                 <h3>{x.t}</h3>
-                <p>{x.d}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 7. EVI and agents */}
-      <ApptEviAgents />
-
-      {/* 8. integrations and the EVOQ ecosystem */}
-      <section className="ap-out ap-sec ap-band" id="integrations">
-        <div className="ap-in">
-          <div className="ap-head c" data-rv="0">
+      {/* 6. integrations and the EVOQ ecosystem, kept short */}
+      <section className="ap-out ap-sec ah2 ap-band" id="integrations">
+        <div className="ap-in ah2-int">
+          <div data-rv="0">
             <span className="ap-label">Integrations &amp; EVOQ ecosystem</span>
-            <h2 className="ap-h2">Appointment scheduling within your wider operations.</h2>
-            <p className="ap-lead">Appointments are often part of a larger client relationship. Connect scheduling with supported applications to help information move between the systems involved in managing enquiries, client relationships, payments and communication.</p>
+            <h2 className="ap-h2" style={{ marginTop: 14 }}>Appointment scheduling within your wider operations.</h2>
+            <p className="ap-lead">Connect scheduling with supported calendar, communication and payment services, and with other EVOQ applications.</p>
           </div>
-          <div className="ah-hub">
-            <div className="ah-hub-col l">{INT_L.map((n) => <div key={n.t} className="ah-node"><span className="ah-ic">{n.ic}</span><span><b>{n.t}</b><small>{n.d}</small></span></div>)}</div>
-            <div className="ah-core" data-rv="1">
-              <div className="ah-core-h"><img className="round" src={PH("doctor.jpg")} alt="" /><span><b>Initial consultation</b><small>AP 31027 · Thu 19 Nov, 14:30</small></span><em className="ap-badge ok">Confirmed</em></div>
-              <ul>{SYNC.map(([ic, t]) => <li key={t}>{ic}{t}<em>{I.check}</em></li>)}</ul>
+          <div data-rv="1">
+            <div className="ah2-ints">
+              {[...INT_L, ...INT_R].map((n) => <span key={n.t} className="ah2-int-i"><span className="ah-ic">{n.ic}</span>{n.t}</span>)}
             </div>
-            <div className="ah-hub-col">{INT_R.map((n, k) => <div key={n.t} className="ah-node"><span className="ah-ic">{n.ic}</span><span><b>{n.t}</b><small>{n.d}</small>{k === 1 && <span className="ah-apps">{APPS.map(([a, n]) => <span key={a} title={`EVOQ ${n}`}><ProductBadge productKey={a} size={30} /></span>)}</span>}</span></div>)}</div>
+            <div className="ah2-apps">{APPS.map(([a, n]) => <span key={a}><ProductBadge productKey={a} size={26} />{n}</span>)}</div>
           </div>
-          <p className="ap-note">{I.layers}Keep appointment scheduling aligned with the wider tools and processes your organization relies on.</p>
         </div>
       </section>
 
-      {/* 9. why EVOQ Appointments: a photo and a plain list */}
-      <section className="ap-out ap-sec ap-white" id="why">
+      {/* 7. why EVOQ Appointments, and how to get started */}
+      <section className="ap-out ap-sec ah2 ap-white" id="why">
         <div className="ap-in">
           <div className="ap-head c wide" data-rv="0">
             <span className="ap-label">Why EVOQ Appointments</span>
             <h2 className="ap-h2">Appointment management that reflects how services are delivered.</h2>
-            <p className="ap-lead">A booking calendar is only part of appointment operations. Service configuration, provider availability, booking requirements and ongoing appointment administration all influence how well scheduling works. EVOQ Appointments brings these capabilities into a service-based scheduling experience.</p>
           </div>
-          <div className="ah-why">
-            <img className="ah-why-img" src={PH("stock-patient.jpg")} alt="Provider welcoming a client at a clinic desk" loading="lazy" data-rv="0" />
-            <ul data-rv="1">
-              {WHY.map((w) => (
-                <li key={w.t}>
-                  <span className="ah-why-ic">{w.ic}</span>
-                  <span><b>{w.t}</b><small>{w.d}</small></span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* 10. get started */}
-      <section className="ap-out ap-sec ap-band" id="start">
-        <div className="ap-in">
-          <div className="ap-head c wide" data-rv="0">
-            <span className="ap-label">Get started with Appointments</span>
-            <h2 className="ap-h2">Set up your appointment operations around the way you work.</h2>
-            <p className="ap-lead">Start with your organization profile and configure the details that shape your booking experience.</p>
-          </div>
-          <ol className="ah-start">
-            {START.map((s, n) => (
-              <li key={s.t} data-rv={n % 3}>
-                <span className="ah-start-n">{String(n + 1).padStart(2, "0")}</span>
-                <h3>{s.t}</h3>
-                <p>{s.d}</p>
-              </li>
+          <div className="ah2-why">
+            {WHY.map((w, n) => (
+              <div key={w.t} className="ah2-wc" data-rv={n % 3}>
+                <span className="ah2-wi">{w.ic}</span>
+                <b>{w.t}</b>
+                <small>{w.d}</small>
+              </div>
             ))}
-          </ol>
+          </div>
+          <div className="ah2-gs" id="start" data-rv="1">
+            <div className="ah2-gh">
+              <div><span className="ap-label">Get started</span><h3>Set up Appointments around the way you work.</h3></div>
+            </div>
+            <ol>
+              {START.map((s, n) => (
+                <li key={s.t}><span className="ah2-sn">{n + 1}</span><b>{s.t}</b><small>{s.d}</small></li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
       {/* 11. final call to action */}
-      <section className="ap-close">
+      <section className="ap-close ah2-close">
         <div className="ap-close-in" data-rv="0">
           <span className="ap-cs ring" aria-hidden /><span className="ap-cs dots" aria-hidden /><span className="ap-cs sun" aria-hidden />
           <div className="ap-close-c">
@@ -931,4 +741,68 @@ const css = `
     .ah-ctl{flex-direction:column;align-items:flex-start;gap:6px}.ah-ctl b{text-align:left}
     .ah-item{grid-template-columns:44px minmax(0,1fr)}.ah-item .ap-badge{grid-column:2;justify-self:start}
   }
+
+  /* the shortened page: tighter sections, one row where a grid used to wrap */
+  .ap-sec.ah2{padding-top:60px;padding-bottom:60px}
+  .ah2 .ap-head{margin-bottom:28px}
+  .ah2-bkwrap{max-width:1040px;margin:0 auto}
+  .ah2-win .ah-win-b{padding:16px 20px 22px}
+  .ah2-bk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;align-items:start}
+  .ah2-mid,.ah2-end{display:grid;gap:22px;align-content:start}
+  .ah2-form{display:grid;gap:7px}
+  .ah2-form label{display:grid;gap:3px;font-size:11.5px;font-weight:600;color:${NEUTRAL}}
+  .ah2-form label span{padding:8px 11px;border-radius:9px;background:#fff;box-shadow:0 0 0 1.5px ${LINE};font-size:13px;font-weight:500;color:${INK}}
+  .ah2-life{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+  .ah2-lc{padding:20px 18px 22px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px ${LINE}}
+  .ah2 .ah2-lc h3{margin:12px 0 6px;font-size:16.5px;line-height:1.25;color:${DEEP}}
+  .ah2-lc p{margin:0;font-size:14px;line-height:1.5;color:${MUTED}}
+  .ah2-ind{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+  .ah2-ind article{display:grid;gap:10px;align-content:start}
+  .ah2-ind img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;display:block}
+  .ah2 .ah2-ind h3{margin:0;font-size:15px;line-height:1.25;color:${DEEP}}
+  .ah2-int{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+  .ah2-ints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .ah2-int-i{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px ${LINE};font-size:14.5px;font-weight:600;color:${DEEP}}
+  .ah2-apps{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .ah2-apps > span{display:inline-flex;align-items:center;gap:8px;padding:5px 13px 5px 6px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px ${LINE};font-size:13px;font-weight:600;color:${DEEP}}
+  @media (max-width:980px){.ah2-life{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:860px){.ah2-ind{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:900px){.ah2-bk,.ah2-int{grid-template-columns:minmax(0,1fr)}.ah2-bk{gap:22px}.ah2-int{gap:26px}}
+  @media (max-width:640px){.ap-sec.ah2{padding-top:44px;padding-bottom:44px}.ah2-life{grid-template-columns:minmax(0,1fr)}.ah2-ind{grid-template-columns:repeat(2,minmax(0,1fr))}.ah2-ints{grid-template-columns:minmax(0,1fr)}}
+
+  /* appointments and availability: one window, two panes of equal height */
+  .ah2-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:26px;background:#fff;box-shadow:0 36px 70px -44px rgba(30,45,34,.4),0 0 0 1px ${LINE};overflow:hidden}
+  .ah2-pane{display:flex;flex-direction:column;gap:18px;padding:28px 30px 30px}
+  .ah2-pane.tint{background:${MIST_SOFT};border-left:1px solid ${LINE}}
+  .ah2-ph{display:flex;gap:14px;align-items:flex-start}
+  .ah2-pi{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:${PRIMARY};color:#fff}
+  .ah2-pi svg{width:20px;height:20px}
+  .ah2-ph b{display:block;font-family:var(--font-display),system-ui,sans-serif;font-size:19px;line-height:1.25;color:${DEEP}}
+  .ah2-ph small{display:block;margin-top:5px;font-size:14.5px;line-height:1.5;color:${MUTED}}
+  .ah2-pane .ah-dcard{position:relative;left:auto;top:auto;width:100%;max-width:none;box-shadow:0 0 0 1px ${LINE};border-radius:16px}
+  .ah2-pane .ah-rules{max-width:none;padding:16px 18px;gap:9px;border-radius:16px;box-shadow:0 0 0 1px ${LINE}}
+  .ah2-pane .ah-rules .ah-ctl:nth-of-type(5),.ah2-pane .ah-rules .ah-ctl:nth-of-type(6){display:none}
+  .ah2-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:auto}
+  .ah2-stats span{display:grid;gap:2px;padding:12px 14px;border-radius:14px;background:${BAND};font-size:12.5px;color:${MUTED}}
+  .ah2-stats b{font-family:var(--font-display),system-ui,sans-serif;font-size:22px;line-height:1.1;color:${DEEP}}
+  /* why EVOQ Appointments: six cards, then the getting started steps */
+  .ah2-why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .ah2-wc{display:grid;gap:6px;align-content:start;padding:22px 22px 24px;border-radius:20px;background:${BAND}}
+  .ah2-wi{display:grid;place-items:center;width:42px;height:42px;margin-bottom:8px;border-radius:12px;background:#fff;color:${PRIMARY};box-shadow:0 0 0 1px ${LINE}}
+  .ah2-wi svg{width:20px;height:20px}
+  .ah2-wc b{font-family:var(--font-display),system-ui,sans-serif;font-size:17px;line-height:1.25;color:${DEEP}}
+  .ah2-wc small{font-size:14.5px;line-height:1.5;color:${MUTED}}
+  .ah2-gs{margin-top:20px;padding:28px 30px 30px;border-radius:24px;background:${MIST_SOFT};box-shadow:0 0 0 1px ${LINE}}
+  .ah2-gh{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+  .ah2-gh .ap-label{display:block;margin-bottom:6px}
+  .ah2 .ah2-gh h3{margin:0;font-size:22px;line-height:1.25;color:${DEEP}}
+  .ah2-gs ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+  .ah2-gs li{display:grid;gap:5px;align-content:start;padding-top:14px;border-top:2px solid ${PRIMARY}}
+  .ah2-sn{display:grid;place-items:center;width:26px;height:26px;margin-bottom:4px;border-radius:50%;background:${PRIMARY};color:#fff;font-size:13px;font-weight:700}
+  .ah2-gs li b{font-size:15px;line-height:1.25;color:${DEEP}}
+  .ah2-gs li small{font-size:13px;line-height:1.45;color:${MUTED}}
+  .ap-close.ah2-close{padding:56px 20px}
+  @media (max-width:980px){.ah2-gs ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:900px){.ah2-duo{grid-template-columns:minmax(0,1fr)}.ah2-pane.tint{border-left:0;border-top:1px solid ${LINE}}.ah2-why{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:640px){.ah2-pane{padding:22px 18px 24px}.ah2-why{grid-template-columns:minmax(0,1fr)}.ah2-gs{padding:22px 18px 24px}.ah2-gs ol{grid-template-columns:repeat(2,minmax(0,1fr))}.ap-close.ah2-close{padding:36px 12px}}
 `;
