@@ -13,6 +13,9 @@ import { T, SURFACE } from "./hnTheme";
 import { CARD_IMG, PANEL, SOLUTION_ICON, VIEWS, isBuilt, resolveView, type FlowUi, type Group, type HeroCard, type ScreenKey, type View, type ViewId } from "./hnClinicsViews";
 import { goView, viewHref } from "./hnClinicsLinks";
 import { trackCta } from "@/lib/track";
+import { pageCss } from "./hnData";
+import { HnSolutionsTabs } from "./HnSolutionsTabs";
+import { HnFeatures } from "./HnFeatures";
 
 /* The Clinics page body (docs/healthcare-clinics-microsite-plan.md, sections 5 to 8). One template; the view comes from ?for=<id>. Every section
    changes with the view, and the explorer goes one level below the solutions, to the features inside each. */
@@ -279,6 +282,7 @@ export function ClinicsBody() {
 function OverviewBody() {
   return (
     <>
+      <style>{pageCss}</style>
       <section id="choose" className="cx-sec scroll-mt-24">
         <div className="cx-wrap">
           <h2 className="cx-h2">Choose a practice type, a specialty or a role.</h2>
@@ -306,6 +310,8 @@ function OverviewBody() {
           </div>
         </div>
       </section>
+      <HnSolutionsTabs />
+      <HnFeatures />
       <Closing id="overview" title={OVERVIEW.closing.title} line={OVERVIEW.closing.line} where="closing, clinics overview" chip={OVERVIEW.chips[0]} />
     </>
   );

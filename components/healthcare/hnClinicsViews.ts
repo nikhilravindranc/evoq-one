@@ -279,8 +279,8 @@ export const PANEL: { title: string; items: PanelItem[] }[] = [
     { id: "group", label: "Group practice", line: "Several locations", icon: "chart" },
   ] },
   { title: "By specialty", items: [
-    { id: "dental", label: "Dental", icon: "tooth" },
     { id: "aesthetics", label: "Aesthetics and wellness", icon: "heart" },
+    { id: "dental", label: "Dental", icon: "tooth" },
     { id: "dermatology", label: "Dermatology", icon: "mirror" },
     { id: "physiotherapy", label: "Physiotherapy", icon: "refresh" },
     { id: "general", label: "General", icon: "heart" },

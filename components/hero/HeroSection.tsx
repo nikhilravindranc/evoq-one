@@ -1367,6 +1367,7 @@ export function HeroSection() {
                     display: "flex",
                     gap: 14,
                     alignItems: "center",
+                    flexWrap: "wrap",
                     marginTop: 28,
                   }}
                 >
@@ -1395,6 +1396,28 @@ export function HeroSection() {
                     Book a demo
                     <ArrowRight color="#3A3AC9" />
                   </button>
+                  <a
+                    href="/products"
+                    onClick={() => trackCta("explore_all_products", "hero")}
+                    className="hero-cta-secondary"
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 8,
+                      padding: "13px 24px",
+                      background: "transparent",
+                      color: "#fff",
+                      borderRadius: 999,
+                      fontFamily: "var(--font-sans)",
+                      fontSize: 15,
+                      fontWeight: 600,
+                      textDecoration: "none",
+                      boxShadow: "inset 0 0 0 1.5px rgba(255,255,255,0.7)",
+                    }}
+                  >
+                    Explore all products
+                    <ArrowRight color="#fff" />
+                  </a>
                 </div>
 
               </div>

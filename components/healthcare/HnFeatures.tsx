@@ -5,12 +5,11 @@ import { EnquiriesFlowScreen } from "./HnScreens";
 import { AskEviScreen, CalendarScreen, CampaignAudienceScreen, ConversionScreen, FollowUpsScreen, OnlineBookingScreen, PatientRecordScreen } from "./HnScreensMore";
 import { Ico, type IconName } from "./HnIcons";
 import { HnCarouselShowcase } from "./HnCarouselShowcase";
-import { SOLUTION_BACKDROPS } from "./hnImages";
 
-/* The feature section (docs/healthcare-landing-plan.md, section 4): the eight features, all from the EVOQ demo app, AI last. The section uses the
-   tab-and-card UI (HnCarouselShowcase): a row of tabs and one wide card per feature that slides sideways, with the text on the left and the app screen
-   on a photograph on the right. The Solutions section above uses the list-and-screen UI, so the two sections look different. EVI is described as the
-   app describes it: it surfaces items for review and never changes a record until a person approves it. */
+/* The feature section (docs/healthcare-landing-plan.md, section 4): the eight features, all from the EVOQ demo app, AI last. The order follows the heading and the
+   working day: the Calendar first, then booking and records, then enquiries, follow ups, campaigns and reports. All eight tabs sit in one row (HnCarouselShowcase) and the chosen feature
+   shows its app screen full width on a light gradient. It is on the Clinics page. EVI is described as the app describes it: it surfaces items for review
+   and never changes a record until a person approves it. */
 
 export type Feature = { tab: string; title: string; desc: string; points: string[]; chip: string; card: { face?: string; t: string; s: string }; screen: () => ReactNode };
 
@@ -67,9 +66,8 @@ export function HnFeatures() {
     <HnCarouselShowcase
       id="features"
       ariaLabel="Features"
-      backdrops={SOLUTION_BACKDROPS}
       head={<h2 className="hn-h2" style={{ maxWidth: 760, textWrap: "balance" }}>Calendar, follow ups, campaigns and reports for your team.</h2>}
-      items={FEATURES.map((x) => ({ tab: x.tab, icon: (size: number) => (ICON[x.tab] === "spark" ? SPARK : <Ico n={ICON[x.tab] as IconName} size={size} />), line: x.desc, points: x.points, screen: x.screen }))}
+      items={FEATURES.map((x) => ({ tab: x.tab, icon: (size: number) => (ICON[x.tab] === "spark" ? SPARK : <Ico n={ICON[x.tab] as IconName} size={size} />), screen: x.screen }))}
     />
   );
 }
