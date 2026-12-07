@@ -1,18 +1,12 @@
-/* Hero copy: the overview shown when the page opens, and one message per category.
+/* Hero copy: one message per category. The page opens on Growth and the tour moves through the categories.
    The category lines describe exactly what that tab's story on the right shows.
    Voice rules: no dashes or hyphens, no "one", no unsupported claims.
    `label` is the small line above the headline; `apps` are the apps in that category. */
 
 export type HeroTab = "growth" | "operations" | "people" | "finance" | "platform" | "ai";
-export type HeroView = "overview" | HeroTab;
+export type HeroView = HeroTab;
 
-export const HERO_COPY: Record<HeroView, { label: string; lead?: string; headline: string; text: string }> = {
-  overview: {
-    label: "EVOQ",
-    lead: "Run your operations from",
-    headline: "one workspace.",
-    text: "EVI handles the work across your apps: on demand when you ask, and automatically in the background when you are busy. You review and approve only what matters.",
-  },
+export const HERO_COPY: Record<HeroView, { label: string; headline: string; text: string }> = {
   growth: {
     label: "Growth · CRM, Campaigns, ConfigX",
     headline: "Know which deals need a follow up this week.",
@@ -45,11 +39,9 @@ export const HERO_COPY: Record<HeroView, { label: string; lead?: string; headlin
   },
 };
 
-/* The auto tour: the overview first, then each category, then back to the overview.
-   Dwell times in milliseconds; each story runs about 9 seconds. */
-export const TOUR: HeroView[] = ["overview", "growth", "operations", "people", "finance", "platform", "ai"];
+/* The auto tour: each category in turn, then round again. Dwell times in milliseconds; each story runs about 9 seconds. */
+export const TOUR: HeroView[] = ["growth", "operations", "people", "finance", "platform", "ai"];
 export const DWELL_MS: Record<HeroView, number> = {
-  overview: 19800, // one loop of the overview: the cast, then the board filling app by app (about 19.75 seconds)
   growth: 12500,
   operations: 12500,
   people: 12500,

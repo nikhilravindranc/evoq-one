@@ -13,7 +13,6 @@ import { PeopleStory } from "./PeopleStory";
 import { FinanceStory } from "./FinanceStory";
 import { PlatformStory } from "./PlatformStory";
 import { AiStory } from "./AiStory";
-import { OverviewCastCharactersStory } from "./OverviewCastCharactersStory";
 import { HERO_COPY, TOUR, DWELL_MS, type HeroTab, type HeroView } from "./heroCopy";
 import { track } from "@/lib/track";
 
@@ -982,17 +981,15 @@ const GRAIN_SVG = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/20
 
 export function HeroSection() {
   const [showGetStarted, setShowGetStarted] = useState(false);
-  const [view, setView] = useState<HeroView>("overview");
+  const [view, setView] = useState<HeroView>("growth");
   const reduceMotion = useReducedMotion();
   const frameRef = useRef<HTMLDivElement>(null);
   const [logoPos, setLogoPos] = useState<{ x: string; y: string }>({ x: "69%", y: "51%" });
   const [topbarLogoPos, setTopbarLogoPos] = useState<{ x: string; y: string }>({ x: "6%", y: "8%" });
 
-  // The tour: the EVOQ overview first, then each category, then back to the overview, looping.
+  // The tour: each category in turn, then round again.
   // Choosing a category hands control to the visitor and stops the tour, so the copy never moves
-  // under them. Going back to the overview starts the tour again from the overview, which plays
-  // its spotlight and then moves on to the first category. People who prefer reduced motion stay
-  // on whatever they pick; nothing advances on its own.
+  // under them. People who prefer reduced motion stay on whatever they pick; nothing advances on its own.
   const tourTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const stopTour = () => {
     if (tourTimer.current) clearTimeout(tourTimer.current);
@@ -1013,25 +1010,15 @@ export function HeroSection() {
 
   useEffect(() => {
     if (reduceMotion) return;
-    startTour("overview");
+    startTour("growth");
     return stopTour;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reduceMotion]);
 
-  const backToOverview = () => {
-    setView("overview");
-    track("hero_view", { view: "overview", source: "link" });
-    if (reduceMotion) stopTour();
-    else startTour("overview");
-  };
-
-  // Choosing the selected chip again goes back to the overview, which restarts the tour.
+  // Choosing a category stops the tour and holds that category, including when it is the one already showing.
   const choose = (tab: HeroTab) => {
-    if (view === tab) {
-      backToOverview();
-      return;
-    }
     stopTour();
+    if (view === tab) return;
     setView(tab);
     track("hero_view", { view: tab, source: "click" });
   };
@@ -1198,14 +1185,15 @@ export function HeroSection() {
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             >
               <div>
-                {/* All seven messages share one grid cell, so the hero keeps a steady height as the
-                    message changes. The overview is the page heading; category messages swap in. */}
+                {/* The page heading, for screen readers and search. The visible heading is the message below. */}
+                <h1 className="sr-only">EVOQ: apps built to work together.</h1>
+                {/* All six messages share one grid cell, so the hero keeps a steady height as the
+                    message changes. */}
                 <div style={{ display: "grid", containerType: "inline-size" }}>
                   {(Object.keys(HERO_COPY) as HeroView[]).map((k) => {
                     const c = HERO_COPY[k];
                     const on = view === k;
-                    const isOverview = k === "overview";
-                    const Heading = isOverview ? "h1" : "h2";
+                    const Heading = "h2";
                     return (
                       <div
                         key={k}
@@ -1224,34 +1212,6 @@ export function HeroSection() {
                             : "opacity .22s ease, transform .22s ease, visibility 0s linear .22s",
                         }}
                       >
-                        <div style={{ height: 30, marginBottom: 16 }}>
-                          {!isOverview && (
-                            <button
-                              type="button"
-                              onClick={backToOverview}
-                              tabIndex={on ? 0 : -1}
-                              aria-label="Back to the EVOQ overview"
-                              className="hero-back"
-                              style={{
-                                display: "inline-flex",
-                                alignItems: "center",
-                                gap: 6,
-                                padding: "5px 12px 5px 9px",
-                                borderRadius: 999,
-                                border: "1px solid rgba(255,255,255,0.28)",
-                                background: "rgba(255,255,255,0.1)",
-                                color: "rgba(255,255,255,0.92)",
-                                fontFamily: "var(--font-sans)",
-                                fontSize: 12.5,
-                                fontWeight: 600,
-                                cursor: "pointer",
-                              }}
-                            >
-                              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                              EVOQ overview
-                            </button>
-                          )}
-                        </div>
                         <div
                           style={{
                             fontFamily: "var(--font-sans)",
@@ -1270,26 +1230,17 @@ export function HeroSection() {
                           style={{
                             fontFamily: "var(--font-display)",
                             fontWeight: 700,
-                            // Titles are sized from the text column, not the window: the overview title always fits on
-                            // two lines (also on tablets, where the column is narrow), and category headlines shrink in
-                            // step instead of stacking up to five lines. Phones use their own sizes (see sections.css).
-                            fontSize: isOverview ? "clamp(26px, 8.3cqw, 48px)" : "clamp(26px, 8cqw, 38px)",
-                            lineHeight: isOverview ? 1.08 : 1.12,
+                            // Titles are sized from the text column, not the window, so headlines shrink in step instead of
+                            // stacking up to five lines. Phones use their own sizes (see sections.css).
+                            fontSize: "clamp(26px, 8cqw, 38px)",
+                            lineHeight: 1.12,
                             letterSpacing: "-0.03em",
                             color: "#fff",
                             margin: 0,
                             textWrap: "balance",
                           }}
                         >
-                          {c.lead ? (
-                            <>
-                              {c.lead}
-                              <br />
-                              <span style={{ color: "#BDBDFF" }}>{c.headline}</span>
-                            </>
-                          ) : (
-                            c.headline
-                          )}
+                          {c.headline}
                         </Heading>
                         <p
                           style={{
@@ -1330,8 +1281,6 @@ export function HeroSection() {
                         key={tab.key}
                         role="tab"
                         aria-selected={isActive}
-                        aria-label={isActive ? `${tab.label}, selected. Select again to return to the overview.` : undefined}
-                        title={isActive ? "Select again to return to the overview" : undefined}
                         onClick={() => choose(tab.key)}
                         style={{
                           display: "inline-flex",
@@ -1541,8 +1490,7 @@ export function HeroSection() {
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   style={{ width: "100%" }}
                 >
-                  {view === "overview" ? <OverviewCastCharactersStory />
-                    : view === "growth" ? <GrowthStory />
+                  {view === "growth" ? <GrowthStory />
                     : view === "operations" ? <OpsStory />
                     : view === "people" ? <PeopleStory />
                     : view === "finance" ? <FinanceStory />
