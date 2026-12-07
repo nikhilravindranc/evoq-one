@@ -1,13 +1,13 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { EnquiriesFlowScreen } from "./HnScreens";
+import { EnquiriesListScreen } from "./HnScreens";
 import { AskEviScreen, CalendarScreen, CampaignAudienceScreen, ConversionScreen, FollowUpsScreen, OnlineBookingScreen, PatientRecordScreen } from "./HnScreensMore";
 import { Ico, type IconName } from "./HnIcons";
 import { HnCarouselShowcase } from "./HnCarouselShowcase";
 
-/* The feature section (docs/healthcare-landing-plan.md, section 4): the eight features, all from the EVOQ demo app, AI last. The order follows the heading and the
-   working day: the Calendar first, then booking and records, then enquiries, follow ups, campaigns and reports. All eight tabs sit in one row (HnCarouselShowcase) and the chosen feature
+/* The feature section (docs/healthcare-landing-plan.md, section 4): the eight features, all from the EVOQ demo app, AI last, in the order of the clinic's touchpoints:
+   enquiries, online booking, the calendar, patient records, follow ups, campaigns, reports, then AI. All eight tabs sit in one row (HnCarouselShowcase) and the chosen feature
    shows its app screen full width on a light gradient. It is on the Clinics page. EVI is described as the app describes it: it surfaces items for review
    and never changes a record until a person approves it. */
 
@@ -15,9 +15,9 @@ export type Feature = { tab: string; title: string; desc: string; points: string
 
 export const FEATURES: Feature[] = [
   {
-    tab: "Calendar", title: "Calendar", desc: "Schedule providers and rooms side by side, and track patients from arrival to completion.",
-    points: ["Day, week and month views", "Providers and rooms side by side", "Patient flow from scheduled to completed", "Gaps, cancellations and no shows flagged for review"],
-    chip: "Dr. Rao is free from 11:30 AM to 1:30 PM", card: { face: "sarah", t: "Sarah Johnson", s: "Waiting 12 min" }, screen: () => <CalendarScreen />,
+    tab: "Enquiries", title: "Enquiries", desc: "Record enquiries from any source with a status, an owner and a next follow up date.",
+    points: ["Website form, phone, walk in, referral, social media, campaign and online booking", "List, board and flow views", "Status from new to appointment booked", "Overdue follow ups flagged in the list"],
+    chip: "12 follow-ups overdue", card: { t: "23% enquiry to appointment", s: "48 enquiries, last 90 days" }, screen: () => <EnquiriesListScreen />,
   },
   {
     tab: "Online booking", title: "Online booking", desc: "Let patients book themselves from a page on your website, with times that follow your rules.",
@@ -25,14 +25,14 @@ export const FEATURES: Feature[] = [
     chip: "7 services people can book", card: { t: "Add to your website", s: "Paste a short snippet" }, screen: () => <OnlineBookingScreen />,
   },
   {
+    tab: "Calendar", title: "Calendar", desc: "Schedule providers and rooms side by side, and track patients from arrival to completion.",
+    points: ["Day, week and month views", "Providers and rooms side by side", "Patient flow from scheduled to completed", "Gaps, cancellations and no shows flagged for review"],
+    chip: "Dr. Rao is free from 11:30 AM to 1:30 PM", card: { face: "sarah", t: "Sarah Johnson", s: "Waiting 12 min" }, screen: () => <CalendarScreen />,
+  },
+  {
     tab: "Patient records", title: "Patient records", desc: "The visit history, notes, consent, photos and treatment plan sit together on the patient's record.",
     points: ["Alerts and medical information on file", "Signed consent and forms", "Treatment plans with the steps completed", "Clinical notes written inside the visit"],
     chip: "Signed consent on file", card: { t: "Treatment plan", s: "3 of 6 steps completed" }, screen: () => <PatientRecordScreen />,
-  },
-  {
-    tab: "Enquiries", title: "Enquiries", desc: "Record enquiries from any source with a status, an owner and a next follow up date.",
-    points: ["Website form, phone, walk in, referral, social media, campaign and online booking", "List, board and flow views", "Status from new to appointment booked", "Overdue follow ups flagged in the list"],
-    chip: "12 follow-ups overdue", card: { t: "23% enquiry to appointment", s: "48 enquiries, last 90 days" }, screen: () => <EnquiriesFlowScreen />,
   },
   {
     tab: "Follow ups", title: "Follow ups", desc: "Assign overdue and upcoming follow ups, and close them out from a list.",
@@ -45,7 +45,7 @@ export const FEATURES: Feature[] = [
     chip: "Only people who agreed to marketing", card: { t: "14 left out", s: "No marketing consent recorded" }, screen: () => <CampaignAudienceScreen />,
   },
   {
-    tab: "Analytics", title: "Analytics", desc: "Reports that answer a question, with a note under the figure on how it is worked out.",
+    tab: "Reports", title: "Reports", desc: "Reports that answer a question, with a note under the figure on how it is worked out.",
     points: ["Clinic, patients, acquisition, services, capacity and financials", "Enquiry to appointment conversion by source, service and campaign", "Date range and location filters", "Nothing shown that the records cannot support"],
     chip: "38 enquiries in 30 days", card: { t: "Campaign enquiries", s: "4 of 7 booked, 57%" }, screen: () => <ConversionScreen />,
   },
@@ -59,7 +59,7 @@ export const FEATURES: Feature[] = [
 const SPARK = (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" /><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z" /></svg>
 );
-const ICON: Record<string, IconName | "spark"> = { Calendar: "calendar", "Online booking": "clock", "Patient records": "visit", Enquiries: "message", "Follow ups": "refresh", Campaigns: "bell", Analytics: "chart", AI: "spark" };
+const ICON: Record<string, IconName | "spark"> = { Calendar: "calendar", "Online booking": "clock", "Patient records": "visit", Enquiries: "message", "Follow ups": "refresh", Campaigns: "bell", Reports: "chart", AI: "spark" };
 
 export function HnFeatures() {
   return (

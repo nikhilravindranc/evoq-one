@@ -412,7 +412,7 @@ export function ApptHome() {
         <div className="ap-close-in" data-rv="0">
           <span className="ap-cs ring" aria-hidden /><span className="ap-cs dots" aria-hidden /><span className="ap-cs sun" aria-hidden />
           <div className="ap-close-c">
-            <h2 className="ap-h2">Give every appointment a clearer path from booking to completion.</h2>
+            <h2 className="ap-h2">A clearer path from booking to completion.</h2>
             <p className="ap-lead">Manage services, provider schedules, availability and client bookings with EVOQ Appointments.</p>
             <div className="ap-ctas"><StartButton location="close" /><a href={`${AP_BASE}/features`} className="ap-btn secondary">Explore features</a></div>
           </div>
@@ -802,7 +802,17 @@ const css = `
   .ah2-gs li b{font-size:15px;line-height:1.25;color:${DEEP}}
   .ah2-gs li small{font-size:13px;line-height:1.45;color:${MUTED}}
   .ap-close.ah2-close{padding:56px 20px}
+  .ah2-close .ap-close-in{padding:72px 40px;background:linear-gradient(160deg,#2B4333 0%,${DEEP} 100%)}
+  .ah2-close .ap-close-c{max-width:760px}
+  .ah2-close .ap-close-c .ap-h2{font-size:42px;line-height:1.12;letter-spacing:-.02em;color:#fff;text-wrap:balance;margin:0}
+  .ah2-close .ap-close-c .ap-lead{font-size:18px;line-height:1.55;color:rgba(255,255,255,.82);max-width:560px;margin:16px auto 0;text-wrap:balance}
+  .ah2-close .ap-close-c .ap-ctas{margin-top:28px;gap:12px}
+  .ah2-close .ap-ctas .ap-btn{background:#fff;color:${DEEP};border:1px solid #fff}
+  .ah2-close .ap-ctas .ap-btn.secondary{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55)}
+  .ah2-close .ap-ctas .ap-btn.secondary:hover{background:rgba(255,255,255,.1)}
+  .ah2-close .ap-cs.ring{border-color:#fff;opacity:.14}
+  .ah2-close .ap-cs.dots{background-image:radial-gradient(#fff 1.4px,transparent 1.6px);opacity:.22}
   @media (max-width:980px){.ah2-gs ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
   @media (max-width:900px){.ah2-duo{grid-template-columns:minmax(0,1fr)}.ah2-pane.tint{border-left:0;border-top:1px solid ${LINE}}.ah2-why{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media (max-width:640px){.ah2-pane{padding:22px 18px 24px}.ah2-why{grid-template-columns:minmax(0,1fr)}.ah2-gs{padding:22px 18px 24px}.ah2-gs ol{grid-template-columns:repeat(2,minmax(0,1fr))}.ap-close.ah2-close{padding:36px 12px}}
+  @media (max-width:640px){.ah2-pane{padding:22px 18px 24px}.ah2-why{grid-template-columns:minmax(0,1fr)}.ah2-close .ap-close-in{padding:44px 18px}.ah2-close .ap-close-c .ap-h2{font-size:30px}.ah2-gs{padding:22px 18px 24px}.ah2-gs ol{grid-template-columns:repeat(2,minmax(0,1fr))}.ap-close.ah2-close{padding:36px 12px}}
 `;

@@ -181,6 +181,40 @@ export function EnquiriesFlowScreen() {
   );
 }
 
+/* ---------- Enquiries, List view (a table of enquiries with source, status, next step and owner) ---------- */
+const ENQ: { n: string; s: string; src: string; st: string; next: string; od?: boolean; who: string }[] = [
+  { n: "Owen Reeves", s: "General enquiry", src: "Website form · Oct 6", st: "New", next: "Make first contact · Oct 8", who: "Meera Iyer" },
+  { n: "Maya Jensen", s: "Dental consultation", src: "Campaign · Oct 6", st: "New", next: "Make first contact · Oct 6", od: true, who: "Meera Iyer" },
+  { n: "Caleb Frost", s: "Consultation", src: "Walk in · Oct 6", st: "Contacted", next: "Follow up on questions · Oct 5", od: true, who: "Meera Iyer" },
+  { n: "Caleb Quinn", s: "Dental consultation", src: "Campaign · Oct 6", st: "Booked", next: "Appointment booked", who: "Meera Iyer" },
+];
+
+export function EnquiriesListScreen() {
+  return (
+    <Frame page="Enquiries" label="The Enquiries screen of the EVOQ app in its List view, redrawn with sample data: 48 enquiries, 12 new, 11 booked.">
+      <div className="sk-head">
+        <div><strong>Enquiries</strong><small>People who have asked about your services, from first contact to booked appointment</small></div>
+        <div className="sk-chips"><span><b>48</b>All enquiries</span><span><b>12</b>New</span><span><b>11</b>Booked</span></div>
+      </div>
+      <div className="sk-seg" aria-hidden="true"><span className="on">List</span><span>Board</span><span>Flow</span></div>
+      <div className="sk-panel sk-enq">
+        <div className="sk-enq-h" aria-hidden="true"><span>Patient</span><span>Source</span><span>Status</span><span>Next step</span><span>Owner</span></div>
+        <ul>
+          {ENQ.map((e) => (
+            <li key={e.n}>
+              <span className="p"><Face name={e.n} s={28} /><span className="sk-who"><b>{e.n}</b><small>{e.s}</small></span></span>
+              <span>{e.src}</span>
+              <span><Pill tone={e.st === "New" ? "new" : e.st === "Booked" ? "arr" : "visit"}>{e.st}</Pill></span>
+              <span className={e.od ? "od" : ""}>{e.next}{e.od ? " (overdue)" : ""}</span>
+              <span className="o"><Face name={e.who} s={24} />{e.who.split(" ")[0]}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Frame>
+  );
+}
+
 /* ---------- Analytics, Overview ---------- */
 const FIGS = [
   { n: "27", l: "Appointments", d: "Appointment records dated in the range, all statuses." },
@@ -264,6 +298,15 @@ const css = `
   .sk-bars li{display:grid;grid-template-columns:112px 1fr 24px;align-items:center;gap:10px;font-size:13px}
   .sk-bars i{display:block;height:10px;border-radius:99px}
   .sk-bars b{text-align:right}
+  .sk-enq{padding:2px 16px 8px}
+  .sk-enq-h,.sk-enq li{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.05fr) 96px minmax(0,1.7fr) minmax(0,.8fr);gap:12px;align-items:center}
+  .sk-enq-h{padding:12px 0 10px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:${T.soft}}
+  .sk-enq ul{list-style:none;margin:0;padding:0}
+  .sk-enq li{padding:11px 0;border-top:1px solid ${T.line};font-size:13px;color:${T.slate}}
+  .sk-enq .p{display:flex;align-items:center;gap:10px;min-width:0}
+  .sk-enq .od{color:#B23A0E;font-weight:600}
+  .sk-enq .o{display:flex;align-items:center;gap:8px;font-weight:600;color:${T.navy}}
+  @media (max-width:760px){.sk-enq-h{display:none}.sk-enq li{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.sk-enq li > span:nth-child(2),.sk-enq li > span:nth-child(5){display:none}.sk-enq li > span:nth-child(4){grid-column:1 / -1}}
   .sk-list ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px}
   .sk-list li{padding-top:0}
   .sk-list .r{display:flex;align-items:center;gap:10px}

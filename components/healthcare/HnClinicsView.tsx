@@ -10,7 +10,7 @@ import { AskEviScreen, RolesScreen, BillingScreen, CalendarScreen, CampaignAudie
 import { retheme } from "./hnSampleTheme";
 import { C } from "./hcData";
 import { T, SURFACE } from "./hnTheme";
-import { CARD_IMG, PANEL, SOLUTION_ICON, VIEWS, isBuilt, resolveView, type FlowUi, type Group, type HeroCard, type ScreenKey, type View, type ViewId } from "./hnClinicsViews";
+import { CARD_IMG, SOLUTION_ICON, VIEWS, resolveView, type FlowUi, type Group, type HeroCard, type ScreenKey, type View, type ViewId } from "./hnClinicsViews";
 import { goView, viewHref } from "./hnClinicsLinks";
 import { trackCta } from "@/lib/track";
 import { pageCss } from "./hnData";
@@ -30,10 +30,10 @@ const SCREENS: Record<ScreenKey, () => ReactNode> = {
 
 const OVERVIEW = {
   metaTitle: "EVOQ for clinics | Find the view for your clinic",
-  metaDescription: "Choose a practice type, a specialty or a role, and the page shows the features, screens and questions that fit. Request a demo.",
+  metaDescription: "Pick a practice type, a specialty or a role from the menu, and the page shows the features, screens and questions that fit. Request a demo.",
   eyebrow: "Clinics",
   headline: "Find the view for your clinic.",
-  line: "Choose a practice type, a specialty or a role, and the page shows the features, screens and questions that fit.",
+  line: "Pick your practice type, specialty or role from the Who we're for menu, or explore the solutions and features below.",
   chips: ["Practice type: new, solo, small and group", "Specialty: dental, aesthetics and more"],
   photo: { src: "/healthcare/hn/clinic-multi.webp", alt: "A bright clinic corridor with consultation rooms", pos: "50% 50%" },
   icons: ["users", "heart", "calendar"] as const,
@@ -72,7 +72,7 @@ export function ClinicsHero() {
           <p className="cx-hsub">{d.line}</p>
           <div className="cx-hbtns">
             <Demo where={`hero, clinics ${id}`} />
-            <a href={v ? "#features" : "#choose"} className="hn-btn ghost">{v ? "Explore the features" : "Choose a view"}<Arrow /></a>
+            <a href="#features" className="hn-btn ghost">Explore the features<Arrow /></a>
           </div>
         </div>
         {v?.heroCard ? (
@@ -283,33 +283,6 @@ function OverviewBody() {
   return (
     <>
       <style>{pageCss}</style>
-      <section id="choose" className="cx-sec scroll-mt-24">
-        <div className="cx-wrap">
-          <h2 className="cx-h2">Choose a practice type, a specialty or a role.</h2>
-          <div className="cx-choose">
-            {PANEL.map((g) => (
-              <div key={g.title} className="cx-cg">
-                <p className="cx-k">{g.title}</p>
-                <ul>
-                  {g.items.map((it) => {
-                    const inner = (
-                      <>
-                        <i className="cx-cic">{it.face ? <Image src={`/healthcare/avatars/${it.face}.jpg`} alt="" width={40} height={40} /> : it.icon ? <Ico n={it.icon} size={20} /> : null}</i>
-                        <span><b>{it.label}</b>{it.line ? <small>{it.line}</small> : null}</span>
-                      </>
-                    );
-                    return (
-                      <li key={it.id}>
-                        {isBuilt(it.id) ? <a href={viewHref(it.id)} className="cx-cc" onClick={(e) => pick(e, it.id)}>{inner}<Arrow size={14} /></a> : <span className="cx-cc off" aria-disabled="true" title="Not built yet">{inner}</span>}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
       <HnSolutionsTabs />
       <HnFeatures />
       <Closing id="overview" title={OVERVIEW.closing.title} line={OVERVIEW.closing.line} where="closing, clinics overview" chip={OVERVIEW.chips[0]} />

@@ -172,7 +172,7 @@ export function ApptShell({ page = "home", hero, children }: { page?: ApPage; he
         </header>
         <StickyBar page={page} />
         <main>{children}</main>
-        <Footer />
+        <Footer background={`linear-gradient(160deg,#2B4333 0%,${DEEP} 100%)`} />
         <StartModal location={from} onClose={close} />
       </div>
     </StartCtx.Provider>
