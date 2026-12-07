@@ -131,7 +131,9 @@ const css = `
   .ht-text li > span{flex:none;display:flex;align-items:center;justify-content:center;width:22px;height:22px;margin-top:1px;border-radius:50%;background:${C.BLUE};color:#fff}
   .ht-vis{position:relative;display:grid;place-items:center;padding:22px;border-radius:26px;overflow:hidden;background-size:cover;background-position:center;isolation:isolate}
   .ht-scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,rgba(238,246,255,.28),rgba(225,242,247,.12))}
-  .ht-screen{width:100%;max-width:640px}
+  .ht-screen{width:100%;max-width:640px;height:100%;overflow:hidden;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+  /* every screen gets the same short window, cropped at the bottom with a soft fade, so the cards stay short whichever feature is chosen */
+  .ht-vis{height:480px;align-items:start;padding-top:22px;padding-bottom:0}
   /* inside the cards each screen shows its essentials, so the five cards stay a similar height */
   .ht-screen .sk-card.second{display:none}
   .ht-screen .sk-filters,.ht-screen .sk-tabs,.ht-screen .sk-stats,.ht-screen .sk-figs small,.ht-screen .sk-head small,.ht-screen .sk-qs .sk-sub{display:none}
@@ -139,7 +141,7 @@ const css = `
   .ht-screen .sk-rows li:nth-child(n+4),.ht-screen .sk-inv li:nth-child(n+4){display:none}
   .ht-screen .sk-more{display:none}
 
-  @media (max-width:1100px){.ht-vis{padding:22px 16px}.ht-card{grid-template-columns:1fr;gap:24px;align-content:start;padding:28px;flex-basis:min(760px, 90%)}.ht-track::after{flex-basis:max(1px, calc(100% - min(760px, 90%) - 20px))}}
+  @media (max-width:1100px){.ht-vis{padding:22px 16px 0;height:440px}.ht-card{grid-template-columns:1fr;gap:24px;align-content:start;padding:28px;flex-basis:min(760px, 90%)}.ht-track::after{flex-basis:max(1px, calc(100% - min(760px, 90%) - 20px))}}
   @media (max-width:860px){
     .ht-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}
     .ht-tabs::-webkit-scrollbar{display:none}
@@ -148,7 +150,7 @@ const css = `
     .ht-card{flex-basis:92%;padding:22px 16px;border-radius:26px;gap:20px}
     .ht-track::after{flex-basis:max(1px, calc(100% - 92% - 14px))}
     .ht-card .ht-title h3{font-size:22px!important}
-    .ht-vis{padding:16px 8px;border-radius:20px}
+    .ht-vis{padding:16px 8px 0;border-radius:20px;height:400px}
     .ht-head{align-items:flex-start;flex-direction:column;gap:16px}
   }
   @media (max-width:860px){.ht-stage{--pad:20px;--cw:calc((100% - 40px) * .92)}.ht-arrow{width:40px;height:40px;margin-top:-20px}.ht-arrow.prev{left:calc(var(--pad) + 4px)}.ht-arrow.next{left:calc(var(--pad) + var(--cw) - 44px)}}
