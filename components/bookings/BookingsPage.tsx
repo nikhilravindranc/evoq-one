@@ -35,7 +35,7 @@ const ORG = [
   { icon: I.rules, title: "Availability and booking rules", text: "Define the conditions under which spaces, services or other resources can be reserved." },
   { icon: I.oversight, title: "Reservation oversight", text: "Give staff a way to review booking information and understand the status of reservations." },
   { icon: I.message, title: "Booking communication", text: "Provide visitors with the information they need about their reservations, according to the available communication capabilities." },
-  { icon: I.layers, title: "Category-specific requirements", text: "Account for differences between time-slot bookings, space reservations, accommodation stays and scheduled activities." },
+  { icon: I.layers, title: "Category-specific requirements", text: "Account for differences between time-slot bookings, space reservations, accommodation reservations and scheduled activities." },
 ];
 
 const INDUSTRIES = ["Office or coworking space", "Religious institution or community center", "Clinic or healthcare practice", "Consulting or professional services", "Hotel, resort or villa operator", "Club, recreation center or event venue", "Other"];
@@ -44,13 +44,13 @@ const TIMEFRAMES = ["Within 3 months", "3 to 6 months", "6 to 12 months", "Just 
 
 /* ---------- hero showcase (conceptual) ----------
    One booking per category, each card showing the detail that matters for that kind of booking:
-   a time slot for a room, a provider and slot for an appointment, a date range for a stay,
+   a time slot for a room, a provider and slot for an appointment, a date range for accommodation,
    participants for a facility. Names and details are illustrative. */
 const tileStyle = (i: number) => ({ "--i": i }) as CSSProperties;
 const TYPES = [
   { key: "space", label: "Spaces" },
   { key: "appt", label: "Appointments" },
-  { key: "stay", label: "Stays" },
+  { key: "stay", label: "Accommodation" },
   { key: "activity", label: "Facilities" },
 ] as const;
 type TypeKey = (typeof TYPES)[number]["key"];
@@ -113,7 +113,7 @@ function HeroShowcase() {
           <figure className="bk-tile-media">
             <img src={IMG.stay} alt="Resort villa beside a pool" loading="eager" />
             <figcaption className="bk-tcard">
-              <div className="bk-tcard-top"><span className="bk-ttype">{I.stay}Stay</span><span className="bk-badge warn">Pending</span></div>
+              <div className="bk-tcard-top"><span className="bk-ttype">{I.stay}Accommodation</span><span className="bk-badge warn">Pending</span></div>
               <b>Garden Villa</b>
               <div className="bk-trange">
                 <span><small>Check-in</small>Sat, 12 Dec</span>
@@ -222,7 +222,7 @@ function EnquiryForm({ category, setCategory }: { category: string; setCategory:
 /* ---------- platform: other EVOQ applications ----------
    Descriptions come from the product pages. The small UIs are illustrative. */
 const PLATFORM: { key: string; name: string; href: string; text: string; ui: ReactNode; here?: boolean }[] = [
-  { key: "bookings", name: "Bookings", href: "#top", here: true, text: "Room reservations, appointments, stays and facility bookings in one product.",
+  { key: "bookings", name: "Bookings", href: "#top", here: true, text: "Space, appointment, accommodation and facility bookings in one product.",
     ui: <div className="bk-pui"><div className="r"><b>Meeting Room 3</b><span className="bk-badge ok">Confirmed</span></div><small>Thu, 19 Nov · 10:30 – 11:30 AM</small></div> },
   { key: "crm", name: "CRM", href: "/products/crm", text: "Track leads, contacts, deals and follow-ups through each stage of the sales process.",
     ui: <div className="bk-pui"><div className="r" style={{ justifyContent: "flex-start", gap: 10 }}><img className="av" src="/healthcare/avatars/sophia.jpg" alt="" /><div style={{ display: "grid" }}><b>Hannah Weber</b><small>Westbridge Labs</small></div><span className="bk-badge ok" style={{ marginLeft: "auto" }}>Qualified</span></div></div> },
@@ -652,8 +652,8 @@ export function BookingsPage() {
             <div className="bk-hero-panel">
             <div className="bk-hero-copy">
               <span className="bk-hero-tag"><i>{I.rules}</i>EVOQ Bookings</span>
-              <h1 className="bk-h1">One booking system for rooms, appointments, stays and facilities.</h1>
-              <p className="bk-lead">From reserving rooms and shared spaces to scheduling appointments, booking accommodation and accessing facilities, EVOQ Bookings brings different reservation needs under one product.</p>
+              <h1 className="bk-h1">One booking system for spaces, appointments, accommodation and facilities.</h1>
+              <p className="bk-lead">From reserving rooms and shared spaces to scheduling appointments, booking accommodation and reserving facilities, EVOQ Bookings brings different reservation needs under one product.</p>
               <div className="bk-ctas">
                 <a href="#enquiry" className="bk-btn primary" onClick={(e) => { e.preventDefault(); toEnquiry(undefined, "bookings_hero"); }}>Discuss Your Requirements</a>
                 <a href="#booking-types" className="bk-btn secondary" onClick={() => trackCta("explore_booking_types", "bookings_hero")}>Explore Booking Types</a>
@@ -673,7 +673,7 @@ export function BookingsPage() {
                 {[
                   [I.space, "Meeting room", "1 hour · 8 seats", "Time slot"],
                   [I.appt, "Consultation", "45 min · with a provider", "Appointment"],
-                  [I.stay, "Resort stay", "3 nights · 2 guests", "Date range"],
+                  [I.stay, "Resort room", "3 nights · 2 guests", "Date range"],
                 ].map(([icon, name, meta, by]) => (
                   <div key={name as string} className="bk-rule">
                     <i>{icon}</i>
@@ -684,7 +684,7 @@ export function BookingsPage() {
               </div>
             </div>
             <div>
-              <p>A meeting room, a medical consultation and a resort stay each require a different booking experience. The resource, availability rules and information required for a reservation depend on what is being booked.</p>
+              <p>A meeting room, a medical consultation and a resort room each require a different booking experience. The resource, availability rules and information required for a reservation depend on what is being booked.</p>
               <p>EVOQ Bookings brings these scenarios into a shared product concept, with room for booking experiences to address the requirements of different organizations and industries.</p>
               <div className="bk-merge" aria-hidden>
                 <div className="bk-merge-top">

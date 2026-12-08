@@ -13,9 +13,10 @@ function HeroSection() {
     <section className="fac-out fac-hero">
       <div className="fac-in">
         <div className="fac-hero-content">
-          <span className="fac-label">EVOQ Bookings · Activities & Facility Booking</span>
+          <span className="fac-label">Venue, Facility & Activity Booking</span>
           <h1 className="fac-h1">Accept online reservations for your courts, pools, halls and event venues.</h1>
           <p className="fac-hero-desc">Manage your resources and schedules, control who can book and when, and run the reservations, activities and events.</p>
+          <p className="fac-hero-desc">Gyms, swimming pools, sports courts, recreational amenities, activities and event venues.</p>
           <div className="fac-hero-cta">
             <StartButton location="hero" className="fac-btn primary lg">Book a demo</StartButton>
             <button type="button" className="fac-btn secondary">Talk to an expert</button>

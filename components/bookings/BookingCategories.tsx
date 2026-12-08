@@ -11,13 +11,14 @@ import { DEEP, I, INK, LINE, MUTED, NEUTRAL, OK, SAGE, SAND, U } from "./theme";
 export const LIVE_PAGES: Record<string, string> = {
   space: "/products/bookings/spaces",
   appt: "/products/bookings/appointments",
+  activity: "/products/bookings/facilities",
 };
 
 export const CATEGORIES = [
-  { key: "space", name: "Spaces", title: "Make space reservations easier to organize.", text: "From meeting rooms and prayer rooms to halls and shared facilities, give people a clear way to explore spaces and request reservations according to availability and usage requirements.", fit: "Offices, coworking spaces, religious institutions and community centers.", img: U("1497366754035-f200968a6e72", 1200), alt: "Corridor of glass-walled meeting rooms", option: "Meeting rooms, prayer rooms and shared spaces" },
-  { key: "appt", name: "Appointments", title: "Make time for the services people need.", text: "Support booking scenarios where availability depends on a service, provider or appointment duration. From consultations and treatments to professional services, the booking process should reflect how each appointment is scheduled.", fit: "Clinics, healthcare practices, consultants and service providers.", img: "/healthcare/pm/stock-frontdesk.jpg", alt: "Visitor speaking with a receptionist at a clinic front desk", option: "Consultations, treatments and professional services" },
-  { key: "stay", name: "Stays", title: "Give guests a clearer way to plan their stay.", text: "Hotel rooms, resort stays and villas involve date-based availability and accommodation requirements. A hospitality booking experience needs to account for the details that matter when guests plan a stay.", fit: "Hotels, resorts, villa operators and accommodation providers.", img: U("1611892440504-42a792e24d32", 1200), alt: "Hotel bedroom opening onto a private garden", option: "Hotel rooms, resort stays and villas" },
-  { key: "activity", name: "Facilities", title: "Make facilities and activities available to reserve.", text: "Clubs, recreation centers and venues offer more than rooms. Their bookable options may include activity sessions, event spaces, recreational facilities and member amenities, each with its own reservation requirements.", fit: "Clubs, resorts, recreation centers and event venues.", img: U("1782958995190-75701221aab4", 1200), alt: "Indoor swimming pool with lanes and natural light", option: "Club facilities, activities and event spaces" },
+  { key: "space", name: "Spaces", label: "Space Booking", title: "Make space reservations easier to organize.", text: "From meeting rooms and prayer rooms to halls and shared facilities, give people a clear way to explore spaces and request reservations according to availability and usage requirements.", fit: "Meeting rooms, prayer rooms, conference rooms, shared workspaces and club rooms.", img: U("1497366754035-f200968a6e72", 1200), alt: "Corridor of glass-walled meeting rooms", option: "Meeting rooms, prayer rooms, conference rooms, shared workspaces and club rooms" },
+  { key: "appt", name: "Appointments", label: "Appointment Scheduling", title: "Make time for the services people need.", text: "Support booking scenarios where availability depends on a service, provider or appointment duration. From consultations and treatments to professional services, the booking process should reflect how each appointment is scheduled.", fit: "Consultations, treatments and professional service scheduling.", img: "/healthcare/pm/stock-frontdesk.jpg", alt: "Visitor speaking with a receptionist at a clinic front desk", option: "Consultations, treatments and professional service scheduling" },
+  { key: "stay", name: "Accommodation", label: "Accommodation Reservations", title: "Give guests a clearer way to plan their stay.", text: "Hotel rooms, resort stays and villas involve date-based availability and accommodation requirements. A hospitality booking experience needs to account for the details that matter when guests plan a stay.", fit: "Hotel rooms, resorts, villas and holiday rentals.", img: U("1611892440504-42a792e24d32", 1200), alt: "Hotel bedroom opening onto a private garden", option: "Hotel rooms, resorts, villas and holiday rentals" },
+  { key: "activity", name: "Facilities", label: "Venue, Facility & Activity Booking", title: "Make facilities and activities available to reserve.", text: "Clubs, recreation centers and venues offer more than rooms. Their bookable options may include activity sessions, event spaces, recreational facilities and member amenities, each with its own reservation requirements.", fit: "Gyms, swimming pools, sports courts, recreational amenities, activities and event venues.", img: U("1782958995190-75701221aab4", 1200), alt: "Indoor swimming pool with lanes and natural light", option: "Gyms, swimming pools, sports courts, recreational amenities, activities and event venues" },
 ] as const;
 
 /* ---------- the booking UI shown on the stage, one per category (illustrative) ---------- */
@@ -108,6 +109,9 @@ const css = `
   .bc-name{display:flex;align-items:center;gap:10px;font-family:var(--font-display),system-ui,sans-serif;font-size:14px;font-weight:600;color:${MUTED}}
   .bc-name i{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;background:var(--tone);color:#fff;flex-shrink:0}
   .bc-name i svg{width:17px;height:17px}
+  .bc-nm{display:grid;gap:1px;min-width:0}
+  .bc-nm b{font-size:16px;font-weight:700;color:${INK};line-height:1.2}
+  .bc-nm small{font-size:12.5px;font-weight:500;color:${MUTED};line-height:1.3}
   .bc-body h3{margin:14px 0 0!important;font-size:20px;line-height:1.25;letter-spacing:-.01em}
   .bc-fit{margin:10px 0 0;font-size:14.5px;line-height:1.55;color:${MUTED}}
   .bc-go{position:static;display:inline-flex;align-items:center;gap:6px;width:fit-content;margin-top:auto;padding:18px 0 0;border:0;background:none;font:inherit;font-family:var(--font-display),system-ui,sans-serif;font-size:14.5px;font-weight:600;color:var(--tone);text-decoration:none;cursor:pointer;transition:gap .2s ease}
@@ -146,7 +150,7 @@ export function BookingCategories({ onDiscuss }: { onDiscuss: (option: string, k
                   <div className="bc-ui-wrap" aria-hidden><StageUI k={c.key} /></div>
                 </div>
                 <div className="bc-body">
-                  <span className="bc-name"><i>{I[c.key]}</i>{c.name}</span>
+                  <span className="bc-name"><i>{I[c.key]}</i><span className="bc-nm"><b>{c.name}</b><small>{c.label}</small></span></span>
                   <h3>{c.title}</h3>
                   <p className="bc-fit">{c.fit}</p>
                   {href ? (

@@ -35,8 +35,10 @@ export function SpaceHome() {
       hero={
         <div className="sr-hd-in sh-hero-grid">
           <div className="sh-hero-copy">
+            <span className="sr-label">Space Booking</span>
             <h1 className="sh-h1">Space reservations, handled start to finish.</h1>
             <p className="sr-lead">Visitors pick a space and a time on your booking page. Your team approves requests, moves bookings and sees every location in a single calendar.</p>
+            <p className="sr-lead sh-cover">Meeting rooms, prayer rooms, conference rooms, shared workspaces and club rooms.</p>
             <div className="sr-ctas">
               <DemoButton location="space_home_hero" className="sr-btn light" />
               <a href="#how-it-works" className="sh-hero-link">See how it works {I.arrow}</a>
@@ -104,6 +106,8 @@ const css = `
   .sh-hero-grid{position:relative;padding:48px 0 56px;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:40px;align-items:center}
   .sh-h1{font-family:var(--font-display),system-ui,sans-serif;font-size:48px;line-height:1.06;letter-spacing:-.025em;font-weight:600;margin:0!important;text-wrap:balance;color:#fff;text-shadow:0 2px 22px rgba(40,20,12,.5)}
   .sh-hero-copy .sr-lead{margin-top:20px}
+  .sh-hero-copy .sr-label{margin-bottom:14px}
+  .sh-hero-copy .sh-cover{margin-top:12px;font-size:16px}
   .sh-hero-copy .sr-ctas{align-items:center;gap:22px;margin-top:32px}
   .sh-hero-link{display:inline-flex;align-items:center;gap:7px;color:#fff;font-family:var(--font-display),system-ui,sans-serif;font-weight:600;font-size:15px;text-decoration:none;border-bottom:1.5px solid rgba(255,255,255,.45);padding-bottom:2px}
   .sh-hero-link:hover{border-bottom-color:#fff}

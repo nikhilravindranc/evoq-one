@@ -14,11 +14,11 @@ export type BookingsPage = "home" | "features" | "pricing";
 
 const BASE = "/products/bookings";
 const FAMILY: { key: string; name: string; desc: string; href?: string }[] = [
-  { key: "overview", name: "EVOQ Bookings", desc: "One booking system for rooms, appointments, stays and facilities.", href: BASE },
-  { key: "spaces", name: "Spaces", desc: "Space and room reservations for offices, venues and communities.", href: `${BASE}/spaces` },
-  { key: "appointments", name: "Appointments", desc: "Service-based scheduling across providers and locations.", href: `${BASE}/appointments` },
-  { key: "stays", name: "Stays", desc: "Hotel rooms, resort stays and villas." },
-  { key: "facilities", name: "Facilities", desc: "Clubs, courts, studios and event venues.", href: `${BASE}/facilities` },
+  { key: "overview", name: "EVOQ Bookings", desc: "One booking system for spaces, appointments, accommodation and facilities.", href: BASE },
+  { key: "spaces", name: "Spaces", desc: "Space Booking", href: `${BASE}/spaces` },
+  { key: "appointments", name: "Appointments", desc: "Appointment Scheduling", href: `${BASE}/appointments` },
+  { key: "stays", name: "Accommodation", desc: "Accommodation Reservations" },
+  { key: "facilities", name: "Facilities", desc: "Venue, Facility & Activity Booking", href: `${BASE}/facilities` },
 ];
 
 const SpacesMark = () => (
@@ -95,7 +95,7 @@ export function BookingsNav({ product, page = "home", tone = "light" }: { produc
           { key: "overview", name: "Overview", href: BASE, on: true },
           { key: "spaces", name: "Spaces", href: `${BASE}/spaces` },
           { key: "appointments", name: "Appointments", href: `${BASE}/appointments` },
-          { key: "stays", name: "Stays" },
+          { key: "stays", name: "Accommodation" },
           { key: "facilities", name: "Facilities", href: `${BASE}/facilities` },
         ]
       : [

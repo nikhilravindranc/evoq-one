@@ -270,9 +270,10 @@ export function ApptHome() {
       hero={
         <div className="ap-hd-in ah-hero">
           <div className="ah-hero-copy">
-            <span className="ap-label">EVOQ Appointments</span>
+            <span className="ap-label">Appointment Scheduling</span>
             <h1 className="ah-h1">Appointment scheduling, from first booking to final update.</h1>
             <p className="ap-lead">Give clients an easier way to book services while keeping provider schedules, availability and appointment operations under control.</p>
+            <p className="ah-sub">Consultations, treatments and professional service scheduling.</p>
             <p className="ah-sub">EVOQ Appointments brings online booking and appointment management together, helping service-led organizations coordinate appointments across providers, services and locations.</p>
             <div className="ap-ctas">
               <StartButton location="hero" />
