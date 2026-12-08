@@ -10,7 +10,7 @@ import { AskEviScreen, RolesScreen, BillingScreen, CalendarScreen, CampaignAudie
 import { retheme } from "./hnSampleTheme";
 import { C } from "./hcData";
 import { T, SURFACE } from "./hnTheme";
-import { CARD_IMG, SOLUTION_ICON, VIEWS, resolveView, type FlowUi, type Group, type HeroCard, type ScreenKey, type View, type ViewId } from "./hnClinicsViews";
+import { CARD_IMG, PANEL, SOLUTION_ICON, VIEWS, isBuilt, resolveView, type FlowUi, type Group, type HeroCard, type ScreenKey, type View, type ViewId } from "./hnClinicsViews";
 import { goView, viewHref } from "./hnClinicsLinks";
 import { trackCta } from "@/lib/track";
 import { pageCss } from "./hnData";
@@ -283,6 +283,23 @@ function OverviewBody() {
   return (
     <>
       <style>{pageCss}</style>
+      <section className="cx-sec cx-prac">
+        <div className="cx-wrap">
+          <h2 className="cx-h2">From a solo practice to a group of clinics.</h2>
+          <div className="cx-prows">
+            {PANEL.slice(0, 2).map((g) => (
+              <div key={g.title}>
+                <p className="cx-k">{g.title.replace("By ", "").replace(/^./, (c) => c.toUpperCase())}</p>
+                <div className="cx-specs">
+                  {g.items.filter((it) => isBuilt(it.id)).map((it) => (
+                    <a key={it.id} href={viewHref(it.id)} className="cx-sp" onClick={(e) => pick(e, it.id)}>{it.label}</a>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
       <HnSolutionsTabs />
       <HnFeatures />
       <Closing id="overview" title={OVERVIEW.closing.title} line={OVERVIEW.closing.line} where="closing, clinics overview" chip={OVERVIEW.chips[0]} />
@@ -583,6 +600,11 @@ export const clinicsCss = `
   .cx-ttbl th{padding:6px 4px;text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:${C.SOFT}}
   .cx-ttbl td{padding:7px 4px;border-top:1px solid #EEF2F5;color:${C.NAVY};font-variant-numeric:tabular-nums}
   .cx-ttbl th:not(:first-child),.cx-ttbl td:not(:first-child){text-align:right}
+  .cx-prac{padding:44px 0 8px}
+  .hs-root .cx-prac .cx-h2{font-size:26px!important;line-height:1.2!important}
+  .cx-prows{display:grid;gap:14px;margin-top:20px}
+  .cx-prows>div{display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center;gap:6px 16px}
+  .cx-prows .cx-k{margin:0}
   .cx-specsec{padding:40px 0 8px}
   .cx-specs{display:flex;flex-wrap:wrap;gap:10px}
   .cx-sp{padding:10px 16px;border-radius:999px;background:#fff;border:1px solid ${C.LINE};font-size:14.5px;font-weight:600;color:${C.NAVY};text-decoration:none;transition:border-color .2s,color .2s}
@@ -800,6 +822,11 @@ export const clinicsCss = `
   }
   @media (max-width:760px){
     .cx-sec{padding:48px 0}
+    .cx-prac{padding:32px 0 4px}
+    .cx-prows>div{grid-template-columns:minmax(0,1fr);gap:10px}
+    .cx-prac .cx-specs{gap:8px}
+    .cx-prac .cx-sp{padding:8px 13px;font-size:13.5px}
+    .hs-root .cx-prac .cx-h2{font-size:22px!important}
     .hs-root .cx-h2{font-size:27px!important}
     .cx-top{padding:20px 0 0 14px;height:auto}.cx-scw{height:360px;padding-top:6px}.cx-chips{display:none}.cx-fl{grid-template-columns:1fr;padding:6px 18px 16px}
     .cx-beside{flex-direction:column;padding:24px 20px}
