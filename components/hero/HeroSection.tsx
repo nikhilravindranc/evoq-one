@@ -4,7 +4,6 @@ import { useEffect, useId, useRef, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Topbar } from "./Topbar";
 import { ArrowRight } from "./icons";
-import { GetStartedModal } from "@/components/shared/GetStartedModal";
 import { trackCta } from "@/lib/track";
 import { ProductBadge } from "@/components/shared/ProductBadge";
 import { OpsStory } from "./OpsStory";
@@ -980,7 +979,6 @@ const GRADIENT =
 const GRAIN_SVG = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.7 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")`;
 
 export function HeroSection() {
-  const [showGetStarted, setShowGetStarted] = useState(false);
   const [view, setView] = useState<HeroView>("growth");
   const reduceMotion = useReducedMotion();
   const frameRef = useRef<HTMLDivElement>(null);
@@ -1320,11 +1318,9 @@ export function HeroSection() {
                     marginTop: 28,
                   }}
                 >
-                  <button
-                    onClick={() => {
-                      trackCta("book_demo", "hero");
-                      setShowGetStarted(true);
-                    }}
+                  <a
+                    href="/solutions"
+                    onClick={() => trackCta("explore_solutions", "hero")}
                     className="hero-cta-btn"
                     style={{
                       display: "inline-flex",
@@ -1337,17 +1333,16 @@ export function HeroSection() {
                       fontFamily: "var(--font-sans)",
                       fontSize: 15,
                       fontWeight: 600,
-                      border: 0,
-                      cursor: "pointer",
+                      textDecoration: "none",
                       boxShadow: "0 12px 30px -12px rgba(10,10,80,0.55)",
                     }}
                   >
-                    Book a demo
+                    Explore solutions
                     <ArrowRight color="#3A3AC9" />
-                  </button>
+                  </a>
                   <a
                     href="/products"
-                    onClick={() => trackCta("explore_all_products", "hero")}
+                    onClick={() => trackCta("explore_products", "hero")}
                     className="hero-cta-secondary"
                     style={{
                       display: "inline-flex",
@@ -1364,7 +1359,7 @@ export function HeroSection() {
                       boxShadow: "inset 0 0 0 1.5px rgba(255,255,255,0.7)",
                     }}
                   >
-                    Explore all products
+                    Explore products
                     <ArrowRight color="#fff" />
                   </a>
                 </div>
@@ -1503,7 +1498,6 @@ export function HeroSection() {
           </div>
         </div>
       </div>
-      <GetStartedModal isOpen={showGetStarted} onClose={() => setShowGetStarted(false)} title="Book a demo" source="home_hero" />
     </div>
   );
 }
