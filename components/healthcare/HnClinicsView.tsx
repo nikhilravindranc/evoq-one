@@ -7,7 +7,8 @@ import { Ico } from "./HnIcons";
 import { Arrow, Demo } from "./HnUi";
 import { Face, TodayScreen, EnquiriesFlowScreen, EnquiriesListScreen, AnalyticsScreen } from "./HnScreens";
 import { AskEviScreen, RolesScreen, BillingScreen, CalendarScreen, CampaignAudienceScreen, CampaignsScreen, ConversionScreen, EnquiriesBoardScreen, FollowUpsScreen, OnlineBookingScreen, PatientRecordScreen } from "./HnScreensMore";
-import { retheme } from "./hnSampleTheme";
+import { DentalBillingScreen, DentalBookingScreen, DentalCalendarScreen, DentalClaimsScreen, DentalLabScreen, DentalPlansScreen, DentalRecallScreen, DentalRecordScreen, DentalTodayScreen } from "./HnScreensDental";
+import { retheme, type SampleTheme } from "./hnSampleTheme";
 import { C } from "./hcData";
 import { T, SURFACE } from "./hnTheme";
 import { CARD_IMG, PANEL, SOLUTION_ICON, VIEWS, isBuilt, resolveView, type FlowUi, type HeroCard, type ScreenKey, type View, type ViewId } from "./hnClinicsViews";
@@ -29,7 +30,18 @@ const SCREENS: Record<ScreenKey, () => ReactNode> = {
   billing: BillingScreen, followups: FollowUpsScreen, enquiries: EnquiriesBoardScreen, enquiryList: EnquiriesListScreen, campaigns: CampaignsScreen,
   audience: CampaignAudienceScreen, agents: AskEviScreen, flow: EnquiriesFlowScreen, analytics: AnalyticsScreen,
   conversion: ConversionScreen, roles: RolesScreen,
+  dentalPlans: DentalPlansScreen, dentalClaims: DentalClaimsScreen, dentalLab: DentalLabScreen,
 };
+
+/* The dental profile of the app has its own screens (tooth chart, treatment plans, claims, lab cases), so a dental view draws those and does
+   not reword the aesthetics ones. Every other view still rewords the shared screens with retheme(). */
+const DENTAL: Partial<Record<ScreenKey, () => ReactNode>> = {
+  today: DentalTodayScreen, calendar: DentalCalendarScreen, record: DentalRecordScreen, booking: DentalBookingScreen, billing: DentalBillingScreen, followups: DentalRecallScreen,
+};
+function screenFor(key: ScreenKey, theme: SampleTheme): ReactNode {
+  const own = theme === "dental" ? DENTAL[key] : undefined;
+  return own ? own() : retheme(SCREENS[key](), theme);
+}
 
 const OVERVIEW = {
   metaTitle: "EVOQ for clinics | Find the view for your clinic",
@@ -452,7 +464,7 @@ function Bento({ v }: { v: View }) {
 function Collage({ theme, keys }: { theme: View["theme"]; keys: View["collage"] }) {
   return (
     <div className="cx-col" aria-hidden="true">
-      {keys.map((k, i) => <div key={k} className={`cx-cs s${i + 1}`}>{retheme(SCREENS[k](), theme)}</div>)}
+      {keys.map((k, i) => <div key={k} className={`cx-cs s${i + 1}`}>{screenFor(k, theme)}</div>)}
     </div>
   );
 }
@@ -496,7 +508,7 @@ const FEATURES_LINE: Partial<Record<ViewId, string>> = {
   small: "Enquiries, referrals, follow ups and campaigns, as they appear in EVOQ.",
   group: "Locations, roles and permissions, and reports across the group, as they appear in EVOQ.",
   general: "Enquiries, referrals, recall lists and reports, as they appear in EVOQ.",
-  dental: "Treatment plans, recall lists, campaigns and invoices, as they appear in EVOQ.",
+  dental: "Treatment plans, insurance claims, lab cases, recall lists and invoices, as they appear in EVOQ.",
   aesthetics: "Consent, photos, campaigns and follow ups, as they appear in EVOQ.",
   dermatology: "Photos, notes, review visits and recall lists, as they appear in EVOQ.",
   physiotherapy: "Missed appointments, recall lists, follow ups and the calendar, as they appear in EVOQ.",
@@ -522,7 +534,7 @@ function ViewSolutions({ v }: { v: View }) {
         icon: <Ico n={SOLUTION_ICON[x.solution]} size={20} />,
         chip: x.chips[0],
         card: x.chips[1] ? { t: x.chips[1], s: x.features.map((f) => f.name).join(", ") } : undefined,
-        screen: () => retheme(SCREENS[x.features[0].screen](), v.theme),
+        screen: () => screenFor(x.features[0].screen, v.theme),
       }))}
     />
   );
@@ -547,7 +559,7 @@ function ViewFeatures({ v }: { v: View }) {
       ariaLabel="Features"
       selected={tab}
       arrows
-      windowHeight={500}
+      windowHeight={566}
       onSelect={setTab}
       head={<Head title="Features for the work your team does." sub={FEATURES_LINE[v.id]} />}
       items={flat.map(({ g, f }) => ({
@@ -555,7 +567,7 @@ function ViewFeatures({ v }: { v: View }) {
         icon: (size: number) => <Ico n={SOLUTION_ICON[g.solution]} size={size} />,
         solution: g.solution,
         line: f.line,
-        screen: () => retheme(SCREENS[f.screen](), v.theme),
+        screen: () => screenFor(f.screen, v.theme),
       }))}
     />
   );

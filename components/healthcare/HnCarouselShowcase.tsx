@@ -79,6 +79,9 @@ const css = `
   .ht-nav.l svg{margin-right:10px}.ht-nav.r svg{margin-left:10px}
   .ht-nav:hover svg{color:${C.BLUE}}.ht-nav:focus-visible{outline:3px solid ${C.BLUE};outline-offset:-3px}
   .ht-panel.win .ht-screen{height:var(--win);overflow:hidden;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+  /* every app window in a fixed height section fills that height, so a short screen shows more of its own empty canvas instead of ending early */
+  .ht-panel.win .ht-screen .sk-frame{min-height:100%;display:flex;flex-direction:column}
+  .ht-panel.win .ht-screen .sk-frame>.sk-body{flex:1;align-content:start}
   .ht-tab{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;border-radius:16px;border:0;background:transparent;font-family:inherit;font-size:15px;font-weight:600;color:${C.SOFT};cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
   .ht-tab:hover{background:${C.TINT};color:${C.NAVY}}
   .ht-tab.on{background:${C.BLUE};color:#fff}

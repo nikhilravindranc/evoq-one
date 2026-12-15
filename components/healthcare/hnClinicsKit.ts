@@ -10,7 +10,7 @@ export type ViewId =
   | "general" | "dental" | "aesthetics" | "dermatology" | "physiotherapy" | "multi-specialty" | "more-specialties"
   | "owner" | "practice-manager" | "provider" | "front-desk" | "marketing";
 
-export type ScreenKey = "today" | "calendar" | "record" | "booking" | "billing" | "followups" | "enquiries" | "enquiryList" | "campaigns" | "audience" | "agents" | "flow" | "analytics" | "conversion" | "roles";
+export type ScreenKey = "today" | "calendar" | "record" | "booking" | "billing" | "followups" | "enquiries" | "enquiryList" | "campaigns" | "audience" | "agents" | "flow" | "analytics" | "conversion" | "roles" | "dentalPlans" | "dentalClaims" | "dentalLab";
 export type SolutionName = "Patient Relationships" | "Practice Operations" | "Patient Engagement" | "Patient Access & Payments" | "Growth and Insights";
 
 export const SOLUTION_ICON: Record<SolutionName, IconName> = {

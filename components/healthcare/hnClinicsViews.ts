@@ -53,10 +53,12 @@ const PILOTS: Partial<Record<ViewId, View>> = {
     explorer: {
       title: "The features dental clinics use, by solution.", line: PICK,
       groups: [
-        { solution: "Practice Operations", mark: "begin", chips: ["Calendar: double bookings flagged", "Treatment plan: 3 of 6 steps done"], features: [
+        { solution: "Practice Operations", mark: "begin", chips: ["Calendar: double bookings flagged", "Treatment plan: fees and insurance estimate"], features: [
           { name: "Calendar", line: "Day, week and month views by provider and room, with double bookings flagged.", screen: "calendar" },
           { name: "Today", line: "Arrivals, who is waiting and who is next, with shortcuts for check in and check out.", screen: "today" },
-          { name: "Patient record", line: "The treatment plan, notes, consent and history sit together.", screen: "record" },
+          { name: "Patient record", line: "The tooth chart, the insurance card and the treatment plan in phases sit on the patient record.", screen: "record" },
+          { name: "Treatment plans", line: "Patients with planned treatment in one list, with fees, the insurance estimate and what the patient pays.", screen: "dentalPlans" },
+          { name: "Lab cases", line: "Crowns, dentures and night guards at the lab, with due dates and overdue cases flagged.", screen: "dentalLab" },
         ] },
         { solution: "Patient Engagement", mark: "begin", chips: ["Recall list: patients due back, for review", "Campaign: eligibility checked before scheduling"], features: [
           { name: "Recall list", line: "EVI lists patients due back, and your team reviews the list.", screen: "agents" },
@@ -66,6 +68,7 @@ const PILOTS: Partial<Record<ViewId, View>> = {
         { solution: "Patient Access & Payments", chips: ["Booking page: dentists, services and rules", "Invoice: partially paid"], features: [
           { name: "Online booking", line: "A booking page with your dentists, services and rules, which can sit on your website.", screen: "booking" },
           { name: "Billing", line: "Invoices with payments recorded and balances, with online payments added on top.", screen: "billing" },
+          { name: "Insurance claims", line: "Claims by status, with the amount expected from the carrier. Your team moves a claim through its steps by hand.", screen: "dentalClaims" },
         ] },
         { solution: "Patient Relationships", chips: ["Follow up: recall, due Thursday", "Enquiry source: website form"], features: [
           { name: "Enquiries", line: "Enquiries carry a source, a status and an owner.", screen: "enquiries" },
