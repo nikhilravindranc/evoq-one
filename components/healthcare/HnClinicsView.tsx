@@ -1,21 +1,24 @@
 "use client";
 
-import { useEffect, useRef, useState, type FocusEvent, type ReactNode, type RefObject } from "react";
+import { useEffect, useMemo, useRef, useState, type FocusEvent, type ReactNode, type RefObject } from "react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { Ico } from "./HnIcons";
 import { Arrow, Demo } from "./HnUi";
-import { Face, TodayScreen, EnquiriesFlowScreen, AnalyticsScreen } from "./HnScreens";
+import { Face, TodayScreen, EnquiriesFlowScreen, EnquiriesListScreen, AnalyticsScreen } from "./HnScreens";
 import { AskEviScreen, RolesScreen, BillingScreen, CalendarScreen, CampaignAudienceScreen, CampaignsScreen, ConversionScreen, EnquiriesBoardScreen, FollowUpsScreen, OnlineBookingScreen, PatientRecordScreen } from "./HnScreensMore";
 import { retheme } from "./hnSampleTheme";
 import { C } from "./hcData";
 import { T, SURFACE } from "./hnTheme";
-import { CARD_IMG, PANEL, SOLUTION_ICON, VIEWS, isBuilt, resolveView, type FlowUi, type Group, type HeroCard, type ScreenKey, type View, type ViewId } from "./hnClinicsViews";
+import { CARD_IMG, PANEL, SOLUTION_ICON, VIEWS, isBuilt, resolveView, type FlowUi, type HeroCard, type ScreenKey, type View, type ViewId } from "./hnClinicsViews";
 import { goView, viewHref } from "./hnClinicsLinks";
 import { trackCta } from "@/lib/track";
 import { pageCss } from "./hnData";
-import { HnSolutionsTabs } from "./HnSolutionsTabs";
+import { HnSolutionsTabs, SOLUTION_LINE } from "./HnSolutionsTabs";
 import { HnFeatures } from "./HnFeatures";
+import { HnListShowcase } from "./HnListShowcase";
+import { HnCarouselShowcase } from "./HnCarouselShowcase";
+import { Head } from "./HnUi";
 
 /* The Clinics page body (docs/healthcare-clinics-microsite-plan.md, sections 5 to 8). One template; the view comes from ?for=<id>. Every section
    changes with the view, and the explorer goes one level below the solutions, to the features inside each. */
@@ -23,7 +26,7 @@ import { HnFeatures } from "./HnFeatures";
 /* Each screen is a plain function, so calling it returns its element tree; retheme() then swaps the sample words for the view. */
 const SCREENS: Record<ScreenKey, () => ReactNode> = {
   today: TodayScreen, calendar: CalendarScreen, record: PatientRecordScreen, booking: OnlineBookingScreen,
-  billing: BillingScreen, followups: FollowUpsScreen, enquiries: EnquiriesBoardScreen, campaigns: CampaignsScreen,
+  billing: BillingScreen, followups: FollowUpsScreen, enquiries: EnquiriesBoardScreen, enquiryList: EnquiriesListScreen, campaigns: CampaignsScreen,
   audience: CampaignAudienceScreen, agents: AskEviScreen, flow: EnquiriesFlowScreen, analytics: AnalyticsScreen,
   conversion: ConversionScreen, roles: RolesScreen,
 };
@@ -328,13 +331,11 @@ function ViewBody({ v }: { v: View }) {
         </div>
       </section>
 
-      <section id="features" className="cx-sec scroll-mt-24">
-        <div className="cx-wrap">
-          <h2 className="cx-h2">{v.explorer.title}</h2>
-          <p className="cx-sub">{v.explorer.line}</p>
-          <Explorer v={v} key={v.id} />
-        </div>
-      </section>
+      <div className={v.singleProvider ? "cx-solo" : undefined}>
+        <style>{pageCss}</style>
+        <ViewSolutions v={v} />
+        <ViewFeatures v={v} key={v.id} />
+      </div>
 
       {v.beside ? (
         <section className="cx-sec tint">
@@ -486,65 +487,77 @@ function Closing({ id, title, line, where, chip, collage }: { id: string; title:
   );
 }
 
-/* ---------- the features explorer ---------- */
+/* ---------- the solutions and the features, as two sections ---------- */
 
-function Explorer({ v }: { v: View }) {
-  const groups = v.explorer.groups;
-  const [g, setG] = useState(0);
-  const [f, setF] = useState(0);
+/* what each page's features cover, in a line under the Features title */
+const FEATURES_LINE: Partial<Record<ViewId, string>> = {
+  new: "Calendar, booking page, roles and invoices, as they appear in EVOQ.",
+  solo: "Today's list, the calendar, patient records and invoices, as they appear in EVOQ.",
+  small: "Enquiries, referrals, follow ups and campaigns, as they appear in EVOQ.",
+  group: "Locations, roles and permissions, and reports across the group, as they appear in EVOQ.",
+  general: "Enquiries, referrals, recall lists and reports, as they appear in EVOQ.",
+  dental: "Treatment plans, recall lists, campaigns and invoices, as they appear in EVOQ.",
+  aesthetics: "Consent, photos, campaigns and follow ups, as they appear in EVOQ.",
+  dermatology: "Photos, notes, review visits and recall lists, as they appear in EVOQ.",
+  physiotherapy: "Missed appointments, recall lists, follow ups and the calendar, as they appear in EVOQ.",
+  "multi-specialty": "Calendars by provider, referrals, follow ups and reports, as they appear in EVOQ.",
+  "more-specialties": "Referrals, recall lists, campaigns and reports, as they appear in EVOQ.",
+  owner: "Reports, marketing insights, roles and permissions, and billing, as they appear in EVOQ.",
+  "practice-manager": "Today's list, enquiries, follow ups and campaign audiences, as they appear in EVOQ.",
+  provider: "Today's list, patient records, follow ups and visit preparation, as they appear in EVOQ.",
+  "front-desk": "Arrivals, the calendar, patient search and online booking, as they appear in EVOQ.",
+  marketing: "Marketing insights, reports, campaigns and campaign audiences, as they appear in EVOQ.",
+};
+
+function ViewSolutions({ v }: { v: View }) {
+  return (
+    <HnListShowcase
+      id="solutions"
+      ariaLabel="Solutions"
+      compact
+      head={<Head title="Solutions that cover the patient from enquiry to return visit." sub="Enquiries, consent, booking, payments and campaigns connect to the patient record, so your team works from the facts on file." />}
+      items={v.explorer.groups.map((x) => ({
+        tab: x.solution,
+        desc: SOLUTION_LINE[x.solution] ?? "",
+        icon: <Ico n={SOLUTION_ICON[x.solution]} size={20} />,
+        chip: x.chips[0],
+        card: x.chips[1] ? { t: x.chips[1], s: x.features.map((f) => f.name).join(", ") } : undefined,
+        screen: () => retheme(SCREENS[x.features[0].screen](), v.theme),
+      }))}
+    />
+  );
+}
+
+function ViewFeatures({ v }: { v: View }) {
+  const flat = useMemo(() => v.explorer.groups.flatMap((g, gi) => g.features.map((f, fi) => ({ g, gi, f, fi }))), [v]);
+  const [tab, setTab] = useState(0);
+  /* a step on the visit opens its feature here */
   useEffect(() => {
-    const on = (e: Event) => { const [a, b] = (e as CustomEvent<[number, number]>).detail; if (groups[a]) { setG(a); setF(b); } };
+    const on = (e: Event) => {
+      const [a, b] = (e as CustomEvent<[number, number]>).detail;
+      const i = flat.findIndex((x) => x.gi === a && x.fi === b);
+      if (i >= 0) setTab(i);
+    };
     window.addEventListener("cx-explore", on);
     return () => window.removeEventListener("cx-explore", on);
-  }, [groups]);
-  const group: Group = groups[g];
-  const ref = useRef<HTMLDivElement>(null);
-  const list = useRef<HTMLDivElement>(null);
-  /* one feature after another, then the next solution, then back to the first */
-  const ap = useAutoplay(ref, () => {
-    if (f + 1 < group.features.length) setF(f + 1);
-    else { setG((g + 1) % groups.length); setF(0); }
-  }, `${g}-${f}`, group.features.length, f);
-  useEffect(() => { keepInView(list.current, g); }, [g]);
-  const feat = group.features[Math.min(f, group.features.length - 1)];
-
+  }, [flat]);
   return (
-    <div className={`cx-ex${v.singleProvider ? " cx-solo" : ""}${ap.available ? " is-auto" : ""}`} ref={ref} {...ap.bind}>
-      <div className="cx-gl" ref={list} role="tablist" aria-label="Solutions" aria-orientation="vertical">
-        {groups.map((x, i) => (
-          <button key={x.solution} type="button" role="tab" id={`cx-g-${i}`} aria-selected={i === g} aria-controls="cx-card" tabIndex={i === g ? 0 : -1} className={`cx-gb${i === g ? " on" : ""}`}
-            onClick={() => { setG(i); setF(0); }}
-            onKeyDown={(e) => { const k = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0; if (!k) return; e.preventDefault(); const m = (i + k + groups.length) % groups.length; setG(m); setF(0); (e.currentTarget.parentElement?.children[m] as HTMLElement | undefined)?.focus(); }}>
-            <i><Ico n={SOLUTION_ICON[x.solution]} size={19} /></i>
-            <span><b>{x.solution}</b>{x.mark ? <em className={x.mark}>{x.mark === "begin" ? "Begin here" : "Add when you want it"}</em> : null}</span>
-          </button>
-        ))}
-        <div className="cx-glf"><Demo where={`features, clinics ${v.id}`} /></div>
-      </div>
-
-      <div className="cx-card2" id="cx-card" role="tabpanel" aria-live="off" aria-labelledby={`cx-g-${g}`}>
-        <div className="cx-top">
-          <div className="cx-tt">
-            <span className="cx-tic"><Ico n={SOLUTION_ICON[group.solution]} size={26} /></span>
-            <div>
-              <h3>{group.solution}</h3>
-              <p><b>{feat.name}.</b> {feat.line}</p>
-            </div>
-          </div>
-          <div className="cx-scw">
-            <div className="cx-chips">{group.chips.map((c) => <span key={c}>{c}</span>)}</div>
-            <div className="cx-scr" data-s={feat.screen} key={`${g}-${f}`}>{retheme(SCREENS[feat.screen](), v.theme)}</div>
-          </div>
-        </div>
-        <ul className="cx-fl">
-          {group.features.map((x, i) => (
-            <li key={x.name}>
-              <button type="button" className={i === f ? "on" : ""} aria-pressed={i === f} onClick={() => setF(i)}>{x.name}<Arrow size={16} /></button>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
+    <HnCarouselShowcase
+      id="features"
+      ariaLabel="Features"
+      selected={tab}
+      arrows
+      windowHeight={500}
+      onSelect={setTab}
+      head={<Head title="Features for the work your team does." sub={FEATURES_LINE[v.id]} />}
+      items={flat.map(({ g, f }) => ({
+        tab: f.name,
+        icon: (size: number) => <Ico n={SOLUTION_ICON[g.solution]} size={size} />,
+        solution: g.solution,
+        line: f.line,
+        screen: () => retheme(SCREENS[f.screen](), v.theme),
+      }))}
+    />
   );
 }
 

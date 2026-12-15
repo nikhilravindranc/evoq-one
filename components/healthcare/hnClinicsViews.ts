@@ -70,7 +70,7 @@ const PILOTS: Partial<Record<ViewId, View>> = {
         { solution: "Patient Relationships", chips: ["Follow up: recall, due Thursday", "Enquiry source: website form"], features: [
           { name: "Enquiries", line: "Enquiries carry a source, a status and an owner.", screen: "enquiries" },
           { name: "Follow ups", line: "Recall, review and other types, with a due date and an owner. Overdue ones show in Needs attention.", screen: "followups" },
-          { name: "Referrals", line: "A patient referral is recorded with its source and next step.", screen: "flow" },
+          { name: "Referrals", line: "A patient referral is recorded with its source and next step.", screen: "enquiryList" },
         ] },
         { solution: "Growth and Insights", chips: ["Enquiry to appointment, by source", "A note under the figure"], features: [
           { name: "Analytics", line: "Reports with a note under the figure on how it is worked out.", screen: "analytics" },

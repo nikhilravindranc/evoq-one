@@ -10,7 +10,7 @@ export type ViewId =
   | "general" | "dental" | "aesthetics" | "dermatology" | "physiotherapy" | "multi-specialty" | "more-specialties"
   | "owner" | "practice-manager" | "provider" | "front-desk" | "marketing";
 
-export type ScreenKey = "today" | "calendar" | "record" | "booking" | "billing" | "followups" | "enquiries" | "campaigns" | "audience" | "agents" | "flow" | "analytics" | "conversion" | "roles";
+export type ScreenKey = "today" | "calendar" | "record" | "booking" | "billing" | "followups" | "enquiries" | "enquiryList" | "campaigns" | "audience" | "agents" | "flow" | "analytics" | "conversion" | "roles";
 export type SolutionName = "Patient Relationships" | "Practice Operations" | "Patient Engagement" | "Patient Access & Payments" | "Growth and Insights";
 
 export const SOLUTION_ICON: Record<SolutionName, IconName> = {
@@ -87,7 +87,7 @@ export const FEAT = {
   billing: { name: "Billing", line: "Invoices with payments recorded and balances.", screen: "billing" },
   enquiries: { name: "Enquiries", line: "Enquiries carry a source, a status and an owner.", screen: "enquiries" },
   followups: { name: "Follow ups", line: "Follow ups carry a type, a due date and an owner. Overdue ones show in Needs attention.", screen: "followups" },
-  referrals: { name: "Referrals", line: "A patient referral is recorded with its source and next step.", screen: "flow" },
+  referrals: { name: "Referrals", line: "A patient referral is recorded with its source and next step.", screen: "enquiryList" },
   campaigns: { name: "Campaigns", line: "Email and SMS campaigns by audience, sent through your own email or SMS provider, with eligibility checked before you schedule.", screen: "campaigns" },
   audience: { name: "Campaign audience", line: "The audience shows who agreed to hear from you and who is left out.", screen: "audience" },
   recall: { name: "Recall list", line: "EVI lists patients due back, and your team reviews the list.", screen: "agents" },

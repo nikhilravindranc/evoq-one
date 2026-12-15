@@ -40,6 +40,9 @@ const SOLUTIONS: { tab: string; ic: IconName; line: string; chip: string; card: 
   },
 ];
 
+/* the five approved solution lines, by name, for the clinic type pages */
+export const SOLUTION_LINE: Record<string, string> = Object.fromEntries(SOLUTIONS.map((d) => [d.tab, d.line]));
+
 export function HnSolutionsTabs() {
   return (
     <HnListShowcase

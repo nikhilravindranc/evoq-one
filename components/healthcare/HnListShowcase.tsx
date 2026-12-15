@@ -8,7 +8,7 @@ import { T, SURFACE } from "./hnTheme";
    The items play one after the other, a few seconds each; the cycle waits while the section is off screen or the visitor is pointing at it.
    Used by the Solutions section. An outcome card elsewhere on the page can select an item (data-solutions) and mark the others as related. */
 
-export type ListItem = { tab: string; desc: string; icon: ReactNode; chip: string; card: { face?: string; t: string; s: string }; screen: () => ReactNode };
+export type ListItem = { tab: string; desc: string; icon: ReactNode; chip: string; card?: { face?: string; t: string; s: string }; tag?: string; screen: () => ReactNode };
 
 export function HnListShowcase({ id, ariaLabel, head, items, deepLast = false, outcomes = false, compact = false }: { id: string; ariaLabel: string; head: ReactNode; items: ListItem[]; deepLast?: boolean; outcomes?: boolean; compact?: boolean }) {
   const [n, setN] = useState(0);
@@ -71,7 +71,7 @@ export function HnListShowcase({ id, ariaLabel, head, items, deepLast = false, o
             {items.map((x, i) => (
               <button key={x.tab} type="button" role="tab" id={`${id}-tab-${i}`} aria-selected={i === n} aria-controls={`${id}-panel`} tabIndex={i === n ? 0 : -1} className={`${i === n ? "on" : ""}${rel.includes(i) && i !== n ? " rel" : ""}`} onClick={() => { setRel([]); pick(i); }}>
                 <span className="ic">{x.icon}</span>
-                <span className="tx"><b>{x.tab}</b>{i === n ? <small>{x.desc}</small> : null}</span>
+                <span className="tx"><b>{x.tab}</b>{x.tag ? <em className="tg">{x.tag}</em> : null}{i === n ? <small>{x.desc}</small> : null}</span>
                 {i === n ? <span className="bar" aria-hidden="true"><i key={n} onAnimationEnd={() => pick((n + 1) % items.length)} /></span> : null}
               </button>
             ))}
@@ -81,7 +81,7 @@ export function HnListShowcase({ id, ariaLabel, head, items, deepLast = false, o
             <span className="hx-gridbg" aria-hidden="true" />
             <div className="hx-screen">{f.screen()}</div>
             <div className="hx-fl g1"><span>{f.chip}</span></div>
-            <div className="hx-fl g2">{f.card.face ? <Image src={`/healthcare/avatars/${f.card.face}.jpg`} alt="" width={30} height={30} className="hx-face" /> : null}<span><b>{f.card.t}</b><small>{f.card.s}</small></span></div>
+            {f.card ? <div className="hx-fl g2">{f.card.face ? <Image src={`/healthcare/avatars/${f.card.face}.jpg`} alt="" width={30} height={30} className="hx-face" /> : null}<span><b>{f.card.t}</b><small>{f.card.s}</small></span></div> : null}
           </div>
         </div>
       </div>
@@ -100,7 +100,7 @@ const css = `
   .hx-list button:focus-visible{outline:3px solid ${T.blue};outline-offset:2px}
   .hx-list .ic{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;flex:none;color:${T.slate}}
   .hx-list .on .ic{background:#fff;color:${T.blue};box-shadow:0 4px 12px -6px rgba(16,42,67,.4)}
-  .hx-list .tx{display:grid;gap:6px;padding-top:6px}.hx-list b{font-size:16px;font-weight:600}.hx-list small{font-size:14px;line-height:1.55;color:${T.soft}}
+  .hx-list .tx{display:grid;gap:6px;padding-top:6px}.hx-list b{font-size:16px;font-weight:600}.hx-list .tg{justify-self:start;font-style:normal;font-size:12px;font-weight:600;color:#1E7B47}.hx-list small{font-size:14px;line-height:1.55;color:${T.soft}}
   .hx-list .bar{position:absolute;left:16px;right:16px;bottom:0;height:3px;border-radius:3px;background:rgba(32,100,182,.14);overflow:hidden}
   .hx-list .bar i{display:block;width:100%;height:100%;background:${T.blue};transform:scaleX(0);transform-origin:left;animation:hxFill 6s linear forwards}
   .hx-grid.hold .bar i{animation-play-state:paused}
