@@ -1,6 +1,7 @@
 import { Face, Frame, Pill, ScreenStyles, type Tone } from "./HnScreens";
 import { T } from "./hnTheme";
 import { dentalCss } from "./HnScreensDental";
+import { clinicsCss } from "./HnScreensClinics";
 
 /* The rest of the screen kit (docs/healthcare-landing-plan.md, section 7), in the same frame as HnScreens.tsx. Every figure and name is read from
    the EVOQ demo app (https://healthcare-unified-platform.vercel.app/). Solutions tabs: Enquiries board, Campaigns, Billing. Feature tabs:
@@ -407,7 +408,7 @@ export function RolesScreen() {
 }
 
 export function AllScreenStyles() {
-  return <><ScreenStyles /><style>{css}</style><style>{dentalCss}</style></>;
+  return <><ScreenStyles /><style>{css}</style><style>{dentalCss}</style><style>{clinicsCss}</style></>;
 }
 
 const css = `

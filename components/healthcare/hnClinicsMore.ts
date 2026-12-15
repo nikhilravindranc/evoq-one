@@ -242,7 +242,7 @@ const MORE: View[] = [
     line: "The patient record holds photos and notes, and review visits carry a due date and an owner.",
     photo: { src: S("pm-tile-derm"), alt: "A dermatologist examining a patient's skin", ratio: "3/2" },
     heroCard: { title: "Today", sub: "10 appointments, 2 waiting", rows: [
-      row("10:00", "Marcus Lee", "Skin consultation · Dr. Rao", "Scheduled", "sch"), row("10:15", "Michael Thomas", "Skin check · Dr. Rao", "Waiting 5 min", "wait"),
+      row("10:00", "Marcus Lee", "Skin consultation · Dr. Bose", "Scheduled", "sch"), row("10:15", "Michael Thomas", "Skin check · Dr. Rao", "Waiting 5 min", "wait"),
       row("10:45", "Priya Menon", "Treatment review · Dr. Rao", "Arrived", "arr"), row("11:30", "Anita Shah", "Review visit · Dr. Rao", "Scheduled", "sch"),
     ] },
     icons: ["mirror", "heart", "calendar"], theme: "derm", flowTitle: "How a skin patient is seen in EVOQ.", flowRatio: "3/2", collage: ["record", "followups", "calendar"],
@@ -286,7 +286,7 @@ const MORE: View[] = [
     exTitle: "The features physiotherapy clinics use, by solution.",
     groups: [
       grp("Practice Operations", "begin", CH.ops, "calendar", "today", "record"),
-      grp("Patient Engagement", "begin", ["Missed list: missed appointments, for review", CH.eng[1]], "missed", "recall", "campaigns"),
+      grp("Patient Engagement", "begin", ["Missed list: missed appointments, for review", CH.eng[1]], "missedList", "recall", "campaigns"),
       grp("Patient Access & Payments", "later", CH.access, "booking", "billing"),
       grp("Patient Relationships", "later", CH.rel, "followups", "enquiries"),
       grp("Growth and Insights", "later", [CH.growth[1]], "analytics"),
@@ -295,7 +295,7 @@ const MORE: View[] = [
       { step: "Booking", t: "Assessments booked online", d: "Patients pick an assessment or a session from your booking page.", img: P("pl-cafe"), alt: "A woman looking at her phone outdoors", ui: slots("Assessment", "Dr. Mehta", "Tue, Oct 13"), open: "booking" },
       { step: "Assessment", t: "Notes inside the visit", d: "The assessment is written inside the visit and stays on the patient record.", img: P("pl-explain"), alt: "A clinician explaining to a patient at a desk", ui: VISIT("David Wilson, Dr. Mehta"), open: "record" },
       { step: "Sessions", t: "Sessions on the schedule", d: "The Calendar shows the sessions by provider.", img: S("pm-tile-physio"), alt: "A therapist guiding a patient through an exercise", ui: list("Calendar", "Today, Dr. Mehta", [["David Wilson", "Session, 10:00"], ["Daniel Cooper", "Session, 11:00"]]), open: "calendar" },
-      { step: "Missed", t: "Missed appointments reviewed", d: "EVI lists missed appointments for your team to review.", img: P("pl-calendar"), alt: "A calendar with red pins on several dates", ui: status("Missed list", "For review", "1 no show", "wait", "Rahul Verma, 9:45 AM."), open: "missed" },
+      { step: "Missed", t: "Missed appointments reviewed", d: "EVI lists missed appointments for your team to review.", img: P("pl-calendar"), alt: "A calendar with red pins on several dates", ui: status("Missed list", "For review", "1 no show", "wait", "Rahul Verma, 9:45 AM."), open: "missedList" },
       { step: "Review", t: "Programmes tracked on the record", d: "Care history and the programme stay on the patient record, with a review follow up and a due date.", img: P("out-solo-1"), alt: "A clinician holding a tablet beside a colleague", ui: status("Care history", "David Wilson", "Review due", "wait", "The programme and notes stay on the record."), open: "record" },
     ],
     qaTitle: "Questions from physiotherapy clinics.", qaLine: "Short answers on sessions, programmes and missed appointments.",

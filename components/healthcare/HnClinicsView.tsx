@@ -7,6 +7,7 @@ import { Ico } from "./HnIcons";
 import { Arrow, Demo } from "./HnUi";
 import { Face, TodayScreen, EnquiriesFlowScreen, EnquiriesListScreen, AnalyticsScreen } from "./HnScreens";
 import { AskEviScreen, RolesScreen, BillingScreen, CalendarScreen, CampaignAudienceScreen, CampaignsScreen, ConversionScreen, EnquiriesBoardScreen, FollowUpsScreen, OnlineBookingScreen, PatientRecordScreen } from "./HnScreensMore";
+import { DermBookingScreen, DermCalendarScreen, DermFollowUpsScreen, DermRecordScreen, DermTodayScreen, GeneralBookingScreen, GeneralCalendarScreen, GeneralFollowUpsScreen, GeneralTodayScreen, GeneralVisitScreen, PhysioBookingScreen, PhysioCalendarScreen, PhysioFollowUpsScreen, PhysioMissedScreen, PhysioTodayScreen, PhysioVisitScreen } from "./HnScreensClinics";
 import { DentalBillingScreen, DentalBookingScreen, DentalCalendarScreen, DentalClaimsScreen, DentalLabScreen, DentalPlansScreen, DentalRecallScreen, DentalRecordScreen, DentalTodayScreen } from "./HnScreensDental";
 import { retheme, type SampleTheme } from "./hnSampleTheme";
 import { C } from "./hcData";
@@ -30,16 +31,20 @@ const SCREENS: Record<ScreenKey, () => ReactNode> = {
   billing: BillingScreen, followups: FollowUpsScreen, enquiries: EnquiriesBoardScreen, enquiryList: EnquiriesListScreen, campaigns: CampaignsScreen,
   audience: CampaignAudienceScreen, agents: AskEviScreen, flow: EnquiriesFlowScreen, analytics: AnalyticsScreen,
   conversion: ConversionScreen, roles: RolesScreen,
-  dentalPlans: DentalPlansScreen, dentalClaims: DentalClaimsScreen, dentalLab: DentalLabScreen,
+  dentalPlans: DentalPlansScreen, dentalClaims: DentalClaimsScreen, dentalLab: DentalLabScreen, physioMissed: PhysioMissedScreen,
 };
 
-/* The dental profile of the app has its own screens (tooth chart, treatment plans, claims, lab cases), so a dental view draws those and does
-   not reword the aesthetics ones. Every other view still rewords the shared screens with retheme(). */
-const DENTAL: Partial<Record<ScreenKey, () => ReactNode>> = {
-  today: DentalTodayScreen, calendar: DentalCalendarScreen, record: DentalRecordScreen, booking: DentalBookingScreen, billing: DentalBillingScreen, followups: DentalRecallScreen,
+/* Some views draw their own screens instead of rewording the shared ones: dental from the dental profile of the app, and physiotherapy,
+   dermatology and general from the visit tools and labels the app defines for those types. Every other view still rewords the shared
+   screens with retheme(). */
+const OWN: Partial<Record<ViewId, Partial<Record<ScreenKey, () => ReactNode>>>> = {
+  dental: { today: DentalTodayScreen, calendar: DentalCalendarScreen, record: DentalRecordScreen, booking: DentalBookingScreen, billing: DentalBillingScreen, followups: DentalRecallScreen },
+  physiotherapy: { today: PhysioTodayScreen, calendar: PhysioCalendarScreen, record: PhysioVisitScreen, booking: PhysioBookingScreen, followups: PhysioFollowUpsScreen },
+  dermatology: { today: DermTodayScreen, calendar: DermCalendarScreen, record: DermRecordScreen, booking: DermBookingScreen, followups: DermFollowUpsScreen },
+  general: { today: GeneralTodayScreen, calendar: GeneralCalendarScreen, record: GeneralVisitScreen, booking: GeneralBookingScreen, followups: GeneralFollowUpsScreen },
 };
-function screenFor(key: ScreenKey, theme: SampleTheme): ReactNode {
-  const own = theme === "dental" ? DENTAL[key] : undefined;
+function screenFor(key: ScreenKey, view: ViewId, theme: SampleTheme): ReactNode {
+  const own = OWN[view]?.[key];
   return own ? own() : retheme(SCREENS[key](), theme);
 }
 
@@ -411,7 +416,7 @@ function ViewBody({ v }: { v: View }) {
         </div>
       </section>
 
-      <Closing id={v.id} title={v.closing.title} line={v.closing.line} where={`closing, clinics ${v.id}`} chip={v.chips[0]} collage={{ theme: v.theme, keys: v.collage }} />
+      <Closing id={v.id} title={v.closing.title} line={v.closing.line} where={`closing, clinics ${v.id}`} chip={v.chips[0]} collage={{ view: v.id, theme: v.theme, keys: v.collage }} />
     </>
   );
 }
@@ -461,10 +466,10 @@ function Bento({ v }: { v: View }) {
 }
 
 /* the closing banner shows three real app screens instead of a photo */
-function Collage({ theme, keys }: { theme: View["theme"]; keys: View["collage"] }) {
+function Collage({ view, theme, keys }: { view: ViewId; theme: View["theme"]; keys: View["collage"] }) {
   return (
     <div className="cx-col" aria-hidden="true">
-      {keys.map((k, i) => <div key={k} className={`cx-cs s${i + 1}`}>{screenFor(k, theme)}</div>)}
+      {keys.map((k, i) => <div key={k} className={`cx-cs s${i + 1}`}>{screenFor(k, view, theme)}</div>)}
     </div>
   );
 }
@@ -476,7 +481,7 @@ const CTA_IMG: Record<string, { src: string; alt: string }> = {
   overview: { src: "/healthcare/stock/org-team.jpg", alt: "Two clinic team members talking in a corridor" },
 };
 
-function Closing({ id, title, line, where, chip, collage }: { id: string; title: string; line: string; where: string; chip: string; collage?: { theme: View["theme"]; keys: View["collage"] } }) {
+function Closing({ id, title, line, where, chip, collage }: { id: string; title: string; line: string; where: string; chip: string; collage?: { view: ViewId; theme: View["theme"]; keys: View["collage"] } }) {
   const im = CTA_IMG[id] ?? CTA_IMG.overview;
   return (
     <section id="expert" className="cx-cta-sec scroll-mt-24">
@@ -487,7 +492,7 @@ function Closing({ id, title, line, where, chip, collage }: { id: string; title:
             <p>{line}</p>
             <div className="cx-cta-btn"><Demo where={where} variant="white" /></div>
           </div>
-          {collage ? <Collage theme={collage.theme} keys={collage.keys} /> : (
+          {collage ? <Collage view={collage.view} theme={collage.theme} keys={collage.keys} /> : (
           <div className="cx-cta-vis">
             <Image src={im.src} alt={im.alt} fill unoptimized sizes="(max-width:1000px) 100vw, 560px" style={{ objectFit: "cover" }} />
             <span className="cx-cta-chip">{chip}</span>
@@ -534,7 +539,7 @@ function ViewSolutions({ v }: { v: View }) {
         icon: <Ico n={SOLUTION_ICON[x.solution]} size={20} />,
         chip: x.chips[0],
         card: x.chips[1] ? { t: x.chips[1], s: x.features.map((f) => f.name).join(", ") } : undefined,
-        screen: () => screenFor(x.features[0].screen, v.theme),
+        screen: () => screenFor(x.features[0].screen, v.id, v.theme),
       }))}
     />
   );
@@ -567,7 +572,7 @@ function ViewFeatures({ v }: { v: View }) {
         icon: (size: number) => <Ico n={SOLUTION_ICON[g.solution]} size={size} />,
         solution: g.solution,
         line: f.line,
-        screen: () => screenFor(f.screen, v.theme),
+        screen: () => screenFor(f.screen, v.id, v.theme),
       }))}
     />
   );

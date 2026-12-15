@@ -9,10 +9,10 @@ import { SHAPES, isUpper, rootsFor, toothLabel, toothScale, toothType } from "./
    the way the app shows them. The teeth are drawn from the same geometry the app uses (hnTeeth.ts). */
 
 const DR = "Dr. Marsh";
-const Init = ({ name, big }: { name: string; big?: boolean }) => (
+export const Init = ({ name, big }: { name: string; big?: boolean }) => (
   <i className={`dn-ini${big ? " l" : ""}`} aria-hidden="true">{name.split(" ").slice(0, 2).map((w) => w[0]).join("")}</i>
 );
-const Head = ({ title, sub, chips }: { title: string; sub?: string; chips?: [string, string][] }) => (
+export const Head = ({ title, sub, chips }: { title: string; sub?: string; chips?: [string, string][] }) => (
   <div className="sk-head">
     <div><strong>{title}</strong>{sub ? <small>{sub}</small> : null}</div>
     {chips ? <div className="sk-chips">{chips.map(([n, l]) => <span key={l}><b>{n}</b>{l}</span>)}</div> : null}
@@ -21,7 +21,7 @@ const Head = ({ title, sub, chips }: { title: string; sub?: string; chips?: [str
 
 /* ---------- a small table that drops columns as the window narrows ---------- */
 type Col = { h: string; cls?: string };
-function Table({ cols, wide, mid, narrow, rows }: { cols: Col[]; wide: string; mid: string; narrow: string; rows: ReactNode[][] }) {
+export function Table({ cols, wide, mid, narrow, rows }: { cols: Col[]; wide: string; mid: string; narrow: string; rows: ReactNode[][] }) {
   const vars = { ["--cols" as string]: wide, ["--cols-m" as string]: mid, ["--cols-s" as string]: narrow } as CSSProperties;
   return (
     <div className="dn-tbl" style={vars}>
@@ -34,10 +34,10 @@ function Table({ cols, wide, mid, narrow, rows }: { cols: Col[]; wide: string; m
     </div>
   );
 }
-const Who = ({ name, sub, ini = true }: { name: string; sub?: string; ini?: boolean }) => (
+export const Who = ({ name, sub, ini = true }: { name: string; sub?: string; ini?: boolean }) => (
   <span className="dn-who">{ini ? <Init name={name} /> : null}<span><b>{name}</b>{sub ? <small>{sub}</small> : null}</span></span>
 );
-const Cell = ({ main, sub, tone }: { main: ReactNode; sub?: ReactNode; tone?: "od" }) => <span className="dn-cell"><b className={tone}>{main}</b>{sub ? <small className={tone}>{sub}</small> : null}</span>;
+export const Cell = ({ main, sub, tone }: { main: ReactNode; sub?: ReactNode; tone?: "od" }) => <span className="dn-cell"><b className={tone}>{main}</b>{sub ? <small className={tone}>{sub}</small> : null}</span>;
 
 /* ---------- the teeth ---------- */
 type Mark = { missing?: boolean; crown?: "done" | "planned"; rct?: "done" | "planned" };
@@ -441,14 +441,14 @@ const DENTAL_SERVICES: [string, string][] = [
   ["Teeth whitening", "2 providers"], ["Aligner consultation", "1 provider"], ["Emergency visit", "2 providers"],
 ];
 
-export function DentalBookingScreen() {
+export function ServicesBookingScreen({ services, user, label }: { services: [string, string][]; user: string; label: string }) {
   return (
-    <Frame page="Online booking" user={DR} label="The Online booking screen of the dental profile of the EVOQ app, redrawn with sample data: the dental services patients can book with the number of providers for each, the booking rules, and the snippet that puts the page on a website.">
+    <Frame page="Online booking" user={user} label={label}>
       <Head title="Online Bookings" sub="Let people book themselves, and see what they booked" />
       <div className="sk-two">
         <section className="sk-panel" aria-label="Services people can book">
           <h4>Services people can book</h4>
-          <ul className="sk-svc dn-svc">{DENTAL_SERVICES.map(([n, p]) => <li key={n}><span>{n}</span><small>{p}</small><i aria-hidden="true" /></li>)}</ul>
+          <ul className="sk-svc dn-svc">{services.map(([n, p]) => <li key={n}><span>{n}</span><small>{p}</small><i aria-hidden="true" /></li>)}</ul>
         </section>
         <div className="sk-stack">
           <section className="sk-panel" aria-label="Booking rules">
@@ -466,6 +466,10 @@ export function DentalBookingScreen() {
     </Frame>
   );
 }
+
+export const DentalBookingScreen = () => (
+  <ServicesBookingScreen services={DENTAL_SERVICES} user={DR} label="The Online booking screen of the dental profile of the EVOQ app, redrawn with sample data: the dental services patients can book with the number of providers for each, the booking rules, and the snippet that puts the page on a website." />
+);
 
 /* ---------- styles ---------- */
 export const dentalCss = `

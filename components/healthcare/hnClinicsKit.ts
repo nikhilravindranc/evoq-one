@@ -10,7 +10,7 @@ export type ViewId =
   | "general" | "dental" | "aesthetics" | "dermatology" | "physiotherapy" | "multi-specialty" | "more-specialties"
   | "owner" | "practice-manager" | "provider" | "front-desk" | "marketing";
 
-export type ScreenKey = "today" | "calendar" | "record" | "booking" | "billing" | "followups" | "enquiries" | "enquiryList" | "campaigns" | "audience" | "agents" | "flow" | "analytics" | "conversion" | "roles" | "dentalPlans" | "dentalClaims" | "dentalLab";
+export type ScreenKey = "today" | "calendar" | "record" | "booking" | "billing" | "followups" | "enquiries" | "enquiryList" | "campaigns" | "audience" | "agents" | "flow" | "analytics" | "conversion" | "roles" | "dentalPlans" | "dentalClaims" | "dentalLab" | "physioMissed";
 export type SolutionName = "Patient Relationships" | "Practice Operations" | "Patient Engagement" | "Patient Access & Payments" | "Growth and Insights";
 
 export const SOLUTION_ICON: Record<SolutionName, IconName> = {
@@ -92,6 +92,7 @@ export const FEAT = {
   audience: { name: "Campaign audience", line: "The audience shows who agreed to hear from you and who is left out.", screen: "audience" },
   recall: { name: "Recall list", line: "EVI lists patients due back, and your team reviews the list.", screen: "agents" },
   missed: { name: "Missed appointments", line: "EVI lists missed appointments for your team to review.", screen: "agents" },
+  missedList: { name: "Missed appointments", line: "EVI lists missed appointments for your team to review.", screen: "physioMissed" },
   prep: { name: "Visit preparation", line: "EVI lists what is documented before the visit. It does not diagnose, prescribe or recommend treatment.", screen: "agents" },
   analytics: { name: "Analytics", line: "Reports with a note under the figure on how it is worked out.", screen: "analytics" },
   insights: { name: "Marketing Insights", line: "Which sources send enquiries and how many become appointments.", screen: "conversion" },
