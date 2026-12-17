@@ -23,6 +23,13 @@ export function ConfigxHero() {
           <Eyebrow>{HERO.eyebrow}</Eyebrow>
           <h1>{HERO.title}</h1>
           <p className="cf-hero-lead">{HERO.lead}</p>
+          <div className="cf-caps-l cf-hero-caps">
+            {HERO.capabilities.map((c) => (
+              <div key={c.label} className="cf-cap">
+                <i><Glyph d={ICON[c.icon]} size={14} fill={NEUTRAL.ink} /></i>{c.label}
+              </div>
+            ))}
+          </div>
           <div className="cf-btns">
             <DemoButton where="hero" label={HERO.primary} />
           </div>
@@ -33,16 +40,6 @@ export function ConfigxHero() {
             {HERO.slides.map((s, i) => <button key={s.src} type="button" aria-label={`Show slide ${i + 1}`} aria-current={i === n} className={i === n ? "on" : ""} onClick={() => setN(i)} />)}
           </div>
         </div>
-      </div>
-      <div className="cf-caps">
-        <div className="cf-caps-l">
-          {HERO.capabilities.map((c) => (
-            <div key={c.label} className="cf-cap">
-              <i><Glyph d={ICON[c.icon]} size={14} fill={NEUTRAL.ink} /></i>{c.label}
-            </div>
-          ))}
-        </div>
-        <div className="cf-tag"><span>{HERO.tagline[0]}<br />{HERO.tagline[1]}</span></div>
       </div>
     </section>
   );

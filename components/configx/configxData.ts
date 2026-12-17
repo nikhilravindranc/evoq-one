@@ -27,7 +27,6 @@ export const HERO = {
     { icon: "document", label: "Pricing and quotes" },
     { icon: "cart", label: "Commerce" },
   ],
-  tagline: ["One platform.", "Endless possibilities."],
   primary: "Request a demo",
 };
 
@@ -40,7 +39,6 @@ export const CHALLENGE = {
     { key: "experts", who: "Product experts", text: "Become the bottleneck.", img: IMG("product-experts.jpg"), alt: "Colleagues examine product designs on a computer screen", pos: "50% 45%" },
     { key: "customers", who: "Customers", text: "Struggle to understand what they are buying.", img: IMG("customer.jpg"), alt: "A man works at a laptop at a table", pos: "50% 28%" },
   ],
-  link: { label: "See the solution", href: "#solution" },
 };
 
 export const SOLUTIONS = {

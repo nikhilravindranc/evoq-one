@@ -74,7 +74,6 @@ export function ConfigxChallenge() {
             </div>
           ))}
         </div>
-        <a href={c.link.href} className="cf-link">{c.link.label}<Glyph d={ARROW} size={14} /></a>
       </div>
     </section>
   );
